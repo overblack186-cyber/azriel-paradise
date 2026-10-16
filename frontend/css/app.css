@@ -528,3 +528,9 @@ table.data tr.clickable:hover td { background: var(--surface-strong); }
 .mini-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
 .swatch[data-accent="ocean"] { --sw: #3b82f6; } .swatch[data-accent="emerald"] { --sw: #10b981; } .swatch[data-accent="rose"] { --sw: #ec4899; }
 .swatch[data-accent="purple"] { --sw: #8b5cf6; } .swatch[data-accent="amber"] { --sw: #f59e0b; } .swatch[data-accent="pearl"] { --sw: #94a3b8; }
+
+/* ------------------------------------------------ Mode apercu (sans serveur) */
+.offline-banner { max-width: 1280px; margin: 12px auto 0; padding: 10px 14px; display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.85rem; line-height: 1.45; color: var(--text-soft); background: var(--accent-wash); border: 1px solid var(--border); border-radius: var(--radius); }
+.offline-banner .icon { color: var(--accent-soft); margin-top: 1px; }
+@media (max-width: 1311px) { .offline-banner { margin-left: 16px; margin-right: 16px; } }

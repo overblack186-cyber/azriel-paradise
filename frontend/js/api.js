@@ -16,7 +16,16 @@ const listeners = new Set();
 /** Notifie l'application quand la session a expire (401 sur une route privee). */
 export function onUnauthorized(fn) { listeners.add(fn); }
 
+import { OFFLINE, offlineRequest } from './offline.js';
+
 export async function api(method, url, body, { headers = {}, raw = false } = {}) {
+  // Fichier ouvert sans serveur : seules les lectures publiques repondent (voir offline.js).
+  if (OFFLINE) {
+    const r = offlineRequest(method, url);
+    if (r.status >= 400) throw new ApiError(r.status, r.body);
+    if (raw) throw new ApiError(503, { error: 'Indisponible en mode aperçu.' });
+    return r.body;
+  }
   const opts = { method, headers: { Accept: 'application/json', ...headers }, credentials: 'same-origin' };
   if (body instanceof FormData) {
     opts.body = body;

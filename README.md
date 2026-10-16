@@ -26,7 +26,36 @@ azriel paradise/
 
 ---
 
-## 1. Installation et lancement
+## 0. Ouvrir ou partager le site sans rien installer
+
+Double-cliquez sur **`Azriel Paradise.html`** (à la racine du dossier). Le site
+s’ouvre dans le navigateur, sans serveur et sans installation. Pour le partager,
+envoyez **le dossier entier** (par exemple compressé en .zip) : la personne
+l’ouvre de la même façon.
+
+Dans cet **aperçu**, un bandeau le signale, et voici ce qui fonctionne :
+* **Disponible** : le vrai catalogue de base, les catégories, les fiches produits,
+  la recherche, le panier (gardé dans le navigateur), et les réglages
+  d’apparence et d’accessibilité.
+* **Indisponible, avec un message clair** : comptes, connexion, favoris,
+  commandes, paiement, espace vendeur et **administration**. Ces fonctions
+  exigent un serveur et une base de données : elles marchent sur la version
+  publiée en ligne (section 4). Rien n’y est simulé.
+
+Si vous modifiez un fichier de `frontend/js/`, reconstruisez le fichier unique :
+`cd backend` puis `npm run build:front`.
+
+### Se connecter à l’administration
+L’administration n’existe que sur la **version en ligne**. Une fois le site publié :
+1. Créez le compte, une seule fois, dans l’onglet **Shell** de Render :
+   `ADMIN_USERNAME=Ismo ADMIN_EMAIL=votre@email.com npm run create-admin`
+   (puis la même commande avec `Evane`). Le mot de passe est demandé à l’écran.
+2. Sur le site : cliquez **Connexion** en bas à droite, puis tapez **`Ismo`** (ou l’e-mail)
+   et le mot de passe choisi. Vous arrivez directement dans **Administration**.
+
+---
+
+## 1. Installation et lancement (développeurs)
 
 Prérequis : **Node.js 20 ou plus récent** (testé avec Node 24).
 

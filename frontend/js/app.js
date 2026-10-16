@@ -11,6 +11,7 @@ import { settings } from './views/settings.js';
 import { seller, sellerProduct } from './views/seller.js';
 import { admin } from './views/admin.js';
 import { legal } from './views/legal.js';
+import { OFFLINE } from './offline.js';
 
 // ----------------------------------------------------------------- Routes
 route('/', shop.home, { navKey: 'home' });
@@ -182,6 +183,15 @@ onUnauthorized(() => {
 
 // ------------------------------------------------------------- Demarrage
 async function start() {
+  if (OFFLINE) {
+    // Bandeau permanent : le visiteur sait exactement ce qui fonctionne dans cet apercu.
+    const b = document.createElement('div');
+    b.className = 'offline-banner';
+    b.setAttribute('role', 'note');
+    b.innerHTML = `${icon('info')}<span><strong>Aperçu d’Azriel Paradise</strong> (fichier ouvert sans serveur) : catalogue, fiches produits, recherche, panier et réglages d’affichage fonctionnent. Comptes, commandes et administration sont disponibles sur la version en ligne.</span>`;
+    document.body.insertBefore(b, document.getElementById('view'));
+    document.body.classList.add('is-offline');
+  }
   hydrateIcons(document);
   initPrefs();
   // Ecran de demarrage "AP" de l'ancienne page : une fois par session, 1,2 s

@@ -2,7 +2,7 @@
 // passage de commande, commandes, notifications, a propos.
 import { get, post, put, del } from '../api.js';
 import { state, emit, toggleFavorite, addToCart, guestCart, setGuestQuantity, refreshCartCount, refreshNotifications, loadCategories, loadInfo } from '../store.js';
-import { html, raw, ic, esc, fcfa, fmtDate, safeImg, toast, toastError, pageHead, emptyState, busy, formData, showErrors, clearErrors, setTitle } from '../ui.js';
+import { html, raw, ic, esc, fcfa, fmtDate, safeImg, toast, toastError, pageHead, emptyState, busy, formData, showErrors, clearErrors, setTitle, confirmDialog } from '../ui.js';
 import { categoryIcon, icon } from '../icons.js';
 import { go } from '../router.js';
 import { currentPrefs } from '../prefs.js';
@@ -473,7 +473,6 @@ export async function orderDetail(view, { id }, query) {
   }));
   const cancelBtn = view.querySelector('#cancelBtn');
   if (cancelBtn) cancelBtn.addEventListener('click', async () => {
-    const { confirmDialog } = await import('../ui.js');
     const ok = await confirmDialog({ title: 'Annuler cette commande ?', message: 'Les articles seront remis en vente. Cette action est définitive.', confirmLabel: 'Annuler la commande', danger: true });
     if (!ok) return;
     busy(cancelBtn, async () => {
