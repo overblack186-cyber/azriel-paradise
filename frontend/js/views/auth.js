@@ -67,6 +67,14 @@ export function register(view, params, query) {
       if (!data.phone) delete data.phone;
       try {
         const me = await post('/api/auth/register', data);
+        if (me.needsConfirmation) {
+          // Supabase envoie un e-mail : le compte s'active au clic sur le lien.
+          view.innerHTML = String(html`<div class="auth-wrap">${pageHead('Vérifiez vos e-mails', '#/login')}
+            <div class="card stack"><p>${me.message}</p>
+            <p class="muted small">Adresse : ${data.email}. Pensez à regarder dans les indésirables. Après le clic sur le lien, vous serez connecté automatiquement.</p>
+            <a class="btn primary" href="#/login">Aller à la connexion</a></div></div>`);
+          return;
+        }
         await afterLogin(me);
         initPrefs();
         toast('Compte créé. Bienvenue sur Azriel Paradise !');

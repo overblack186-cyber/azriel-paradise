@@ -1,6 +1,6 @@
 // Point d'entree du frontend Azriel Paradise.
 import { hydrateIcons, icon } from './icons.js';
-import { onUnauthorized } from './api.js';
+import { onUnauthorized, post } from './api.js';
 import { state, subscribe, loadSession, clearSession, loadCategories, refreshNotifications, loadInfo } from './store.js';
 import { initPrefs } from './prefs.js';
 import { route, match, parseHash, go, back } from './router.js';
@@ -182,6 +182,28 @@ onUnauthorized(() => {
 });
 
 // ------------------------------------------------------------- Demarrage
+// Lien recu par e-mail (Supabase) : l'adresse contient des jetons dans l'ancre.
+// - type=recovery : page "nouveau mot de passe" ;
+// - confirmation d'inscription / connexion par lien : ouverture de la session.
+// Les jetons sont immediatement retires de la barre d'adresse.
+async function handleAuthRedirect() {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (!/(^|&)(access_token|error_description)=/.test(h)) return;
+  const p = new URLSearchParams(h);
+  history.replaceState(null, '', location.pathname + location.search);
+  if (p.get('error_description')) { toast(p.get('error_description').replace(/\+/g, ' '), 'error', 8000); location.hash = '#/login'; return; }
+  const at = p.get('access_token');
+  if (p.get('type') === 'recovery') { location.hash = `#/reset/${encodeURIComponent(at)}`; return; }
+  try {
+    await post('/api/auth/session', { accessToken: at, refreshToken: p.get('refresh_token') || '' });
+    toast('Adresse e-mail confirmée : vous êtes connecté.');
+    location.hash = '#/account';
+  } catch (e) {
+    toast(e.message, 'error', 8000);
+    location.hash = '#/login';
+  }
+}
+
 async function start() {
   if (OFFLINE) {
     // Bandeau permanent : le visiteur sait exactement ce qui fonctionne dans cet apercu.
@@ -204,6 +226,7 @@ async function start() {
   if (reduce || seen) splash.remove();
   else setTimeout(() => { splash.classList.add('hidden'); setTimeout(() => splash.remove(), 800); }, 1200);
 
+  await handleAuthRedirect();
   await Promise.all([loadSession(), loadInfo()]);
   initPrefs();
   updateChrome();

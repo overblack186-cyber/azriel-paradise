@@ -81,7 +81,7 @@ RENDER.users = async (body, query) => {
     go('#/admin?' + p.toString());
   });
   body.querySelectorAll('[data-user]').forEach(tr => {
-    const open = () => userModal(Number(tr.dataset.user), () => RENDER.users(body, query));
+    const open = () => userModal(tr.dataset.user, () => RENDER.users(body, query));
     tr.addEventListener('click', open);
     tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
   });
@@ -138,7 +138,7 @@ async function userModal(id, refresh) {
       } else if (act === 'reset') {
         const r = await post(`/api/admin/users/${id}/reset-link`);
         m.close();
-        const mm = openModal(html`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${r.expiresInHours} h, utilisable une seule fois. Transmettez-le uniquement à ${u.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
+        const mm = openModal(html`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${r.expiresInHours} h, utilisable une seule fois (lien Supabase). Transmettez-le uniquement à ${u.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
           <div class="field"><label for="rl">Lien</label><input id="rl" readonly value="${r.resetUrl}"></div>
           <div class="modal-actions"><button class="btn" data-close>Fermer</button><button class="btn primary" type="button" id="copyRl">Copier</button></div>`, { label: 'Lien de réinitialisation' });
         mm.el.querySelector('#copyRl').addEventListener('click', async () => { try { await navigator.clipboard.writeText(r.resetUrl); toast('Lien copié'); } catch { mm.el.querySelector('#rl').select(); } });

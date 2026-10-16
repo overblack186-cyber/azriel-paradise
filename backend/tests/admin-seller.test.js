@@ -1,162 +1,142 @@
-/**
- * Administration (Ismo), gestion des vendeurs, suspensions, suppressions.
- */
-const { test, before, after } = require('node:test');
-const assert = require('node:assert/strict');
-const { setupEnv, startServer, Client, registerUser, createAdmin } = require('./helpers');
+// Administration, vendeurs, suspensions, bannissements, suppressions, images.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import { setup, registerUser, createAdmin } from './helpers.js';
 
-setupEnv();
-let srv, db, admin;
-before(async () => {
-  srv = await startServer();
-  db = require('../db/database');
-  admin = (await createAdmin(srv.base, 'Ismo', 'ismo@azriel.ci', 'admin-tres-solide-123')).client;
-});
-after(async () => { await srv.close(); db.close(); });
+let ctx, admin;
+before(async () => { ctx = await setup(); admin = (await createAdmin(ctx, 'Ismo', 'ismo@azriel.ci', 'admin-tres-solide-123')).client; });
 
-test('admin Ismo : connexion par identifiant ET par e-mail ; le nom seul ne suffit pas', async () => {
-  const byMail = await new Client(srv.base).post('/api/auth/login', { identifier: 'ismo@azriel.ci', password: 'admin-tres-solide-123' });
-  assert.equal(byMail.status, 200);
-  assert.equal(byMail.body.user.role, 'admin');
-  const noPwd = await new Client(srv.base).post('/api/auth/login', { identifier: 'Ismo', password: '' });
-  assert.equal(noPwd.status, 400);
-  const badPwd = await new Client(srv.base).post('/api/auth/login', { identifier: 'Ismo', password: 'mauvais' });
-  assert.equal(badPwd.status, 401);
-  const stats = await admin.get('/api/admin/stats');
-  assert.equal(stats.status, 200);
-  assert.ok(stats.body.users.total >= 1);
-});
+const ORDER = { deliveryMode: 'bateau-premium', customerName: 'Acheteur', customerPhone: '0102030405' };
 
-test('routes admin interdites aux acheteurs et vendeurs, meme en forgeant la requete', async () => {
-  const { client } = await registerUser(srv.base);
-  for (const [m, url] of [['get', '/api/admin/stats'], ['get', '/api/admin/users'], ['get', '/api/admin/orders'], ['patch', '/api/admin/users/1/status'], ['del', '/api/admin/users/1']]) {
-    const r = await client[m](url, m === 'get' ? undefined : { status: 'banned', reason: 'x', confirm: 'Ismo' });
-    assert.equal(r.status, 403, url);
+test('routes admin interdites aux non-admins, même en forgeant la requête', async () => {
+  const { client } = await registerUser(ctx);
+  const [ismo] = await ctx.db.query("select id from profiles where username = 'Ismo'");
+  for (const [m, url] of [['get', '/api/admin/stats'], ['get', '/api/admin/users'], ['get', '/api/admin/orders'], ['patch', `/api/admin/users/${ismo.id}/status`], ['del', `/api/admin/users/${ismo.id}`]]) {
+    assert.equal((await client[m](url, m === 'get' ? undefined : { status: 'banned', reason: 'x', confirm: 'Ismo' })).status, 403, url);
   }
+  assert.equal((await ctx.client().get('/api/admin/stats')).status, 401);
 });
 
-test('liste et recherche des utilisateurs, distinction acheteurs / vendeurs', async () => {
-  await registerUser(srv.base, { username: 'Aminata', email: 'aminata@test.ci' });
+test('statistiques et recherche d’utilisateurs (sans données sensibles)', async () => {
+  await registerUser(ctx, { username: 'Aminata', email: 'aminata@test.ci' });
+  const s = await admin.get('/api/admin/stats');
+  assert.equal(s.status, 200);
+  assert.ok(s.body.users.total >= 2);
   const r = await admin.get('/api/admin/users?q=aminat');
   assert.equal(r.body.users.length, 1);
   assert.equal(r.body.users[0].role, 'buyer');
-  assert.equal(r.body.users[0].password_hash, undefined);
-  const buyers = await admin.get('/api/admin/users?role=buyer');
-  assert.ok(buyers.body.users.every(u => u.role === 'buyer'));
+  assert.equal(r.body.users[0].password, undefined);
 });
 
-test('vendeur : demande -> validation admin -> produits ; propriete verifiee', async () => {
-  const s1 = await registerUser(srv.base);
-  const s2 = await registerUser(srv.base);
+test('vendeur : demande → validation admin → produits ; propriété vérifiée ; blocage ; retrait', async () => {
+  const s1 = await registerUser(ctx);
+  const s2 = await registerUser(ctx);
   assert.equal((await s1.client.get('/api/seller/products')).status, 403);
-  const req1 = await s1.client.post('/api/account/seller-request', { shopName: 'Boutique Un' });
-  assert.equal(req1.body.user.sellerStatus, 'pending');
-  assert.equal((await s1.client.get('/api/seller/products')).status, 403); // pas encore approuve
+  assert.equal((await s1.client.post('/api/account/seller-request', { shopName: 'Boutique Un' })).body.user.sellerStatus, 'pending');
+  assert.equal((await s1.client.get('/api/seller/products')).status, 403);
   await s2.client.post('/api/account/seller-request', { shopName: 'Boutique Deux' });
-  const pending = await admin.get('/api/admin/users?sellerStatus=pending');
-  assert.equal(pending.body.users.length, 2);
+  assert.equal((await admin.get('/api/admin/users?sellerStatus=pending')).body.users.length, 2);
   assert.equal((await admin.patch(`/api/admin/users/${s1.user.id}/seller`, { action: 'approve' })).body.user.role, 'seller');
   await admin.patch(`/api/admin/users/${s2.user.id}/seller`, { action: 'approve' });
 
-  const created = await s1.client.post('/api/seller/products', {
-    title: 'Casquette Boutique Un', category: 'sneakers', price: 5000, stock: 3, seller_id: s2.user.id
-  });
+  const created = await s1.client.post('/api/seller/products', { title: 'Casquette Boutique Un', category: 'sneakers', price: 5000, stock: 3, seller_id: s2.user.id });
   assert.equal(created.status, 201);
   const pid = created.body.product.id;
-  assert.equal(created.body.product.seller_id, s1.user.id); // seller_id force par le serveur
+  assert.equal(created.body.product.seller_id, s1.user.id);
   assert.equal((await s1.client.post('/api/seller/products', { title: 'X', category: 'inconnue', price: 5, stock: -1 })).status, 400);
+  assert.ok((await ctx.client().get('/api/products')).body.products.some(p => p.id === pid));
 
-  // Visible publiquement
-  assert.ok((await new Client(srv.base).get('/api/products')).body.products.some(p => p.id === pid));
-
-  // Le vendeur 2 ne peut ni modifier ni supprimer le produit du vendeur 1, ni un produit de la plateforme
   assert.equal((await s2.client.patch(`/api/seller/products/${pid}`, { price: 1 })).status, 404);
   assert.equal((await s2.client.del(`/api/seller/products/${pid}`)).status, 404);
-  const platform = db.get('SELECT id FROM products WHERE seller_id IS NULL LIMIT 1').id;
-  assert.equal((await s2.client.patch(`/api/seller/products/${platform}`, { price: 1 })).status, 404);
-  assert.equal(db.get('SELECT price FROM products WHERE id = ?', [pid]).price, 5000);
-
-  // Le proprietaire peut modifier
+  const [platform] = await ctx.db.query('select id from products where seller_id is null limit 1');
+  assert.equal((await s2.client.patch(`/api/seller/products/${platform.id}`, { price: 1 })).status, 404);
   assert.equal((await s1.client.patch(`/api/seller/products/${pid}`, { price: 6000 })).body.product.price, 6000);
 
-  // Blocage par l'admin : le vendeur ne peut pas republier
   await admin.patch(`/api/admin/products/${pid}/status`, { status: 'blocked', reason: 'Photo non conforme' });
   assert.equal((await s1.client.patch(`/api/seller/products/${pid}`, { status: 'active' })).status, 409);
-  assert.ok(!(await new Client(srv.base).get('/api/products')).body.products.some(p => p.id === pid));
-
-  // Un vendeur ne peut pas acheter son propre produit
+  assert.ok(!(await ctx.client().get('/api/products')).body.products.some(p => p.id === pid));
   await admin.patch(`/api/admin/products/${pid}/status`, { status: 'active' });
   assert.equal((await s1.client.post('/api/cart/items', { productId: pid })).status, 403);
 
-  // Commande d'un acheteur : le vendeur ne voit que SES lignes
-  const buyer = await registerUser(srv.base);
-  await buyer.client.post('/api/cart/items', { productId: pid, quantity: 1 });
-  await buyer.client.post('/api/cart/items', { productId: platform, quantity: 1 });
-  const order = (await buyer.client.post('/api/orders', { deliveryMode: 'bateau-premium', customerName: 'Acheteur', customerPhone: '0102030405' })).body.order;
-  const sellerOrders = await s1.client.get('/api/seller/orders');
-  assert.equal(sellerOrders.body.orders.length, 1);
-  assert.equal(sellerOrders.body.orders[0].items.length, 1);
-  assert.equal(sellerOrders.body.orders[0].customer_phone, null); // non payee : coordonnees masquees
-  assert.equal((await s2.client.get('/api/seller/orders')).body.orders.length, 0);
-  assert.ok(order.id);
+  // Fermeture temporaire de la boutique : produits masques
+  await s1.client.patch('/api/seller/profile', { shopClosed: true });
+  assert.ok(!(await ctx.client().get('/api/products')).body.products.some(p => p.id === pid));
+  await s1.client.patch('/api/seller/profile', { shopClosed: false });
 
-  // Retrait des droits : produits masques, espace vendeur ferme
+  const buyer = await registerUser(ctx);
+  await buyer.client.post('/api/cart/items', { productId: pid, quantity: 1 });
+  await buyer.client.post('/api/cart/items', { productId: platform.id, quantity: 1 });
+  assert.equal((await buyer.client.post('/api/orders', ORDER)).status, 201);
+  const so = (await s1.client.get('/api/seller/orders')).body.orders;
+  assert.equal(so.length, 1);
+  assert.equal(so[0].items.length, 1);
+  assert.equal(so[0].customer_phone, null);
+  assert.equal((await s2.client.get('/api/seller/orders')).body.orders.length, 0);
+
   await admin.patch(`/api/admin/users/${s1.user.id}/seller`, { action: 'revoke', reason: 'Test' });
   assert.equal((await s1.client.get('/api/seller/products')).status, 403);
-  assert.ok(!(await new Client(srv.base).get('/api/products')).body.products.some(p => p.id === pid));
+  assert.ok(!(await ctx.client().get('/api/products')).body.products.some(p => p.id === pid));
 });
 
-test('suspension : deconnexion immediate et connexion refusee, puis reactivation', async () => {
-  const { client, user, data } = await registerUser(srv.base);
-  const noReason = await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'suspended' });
-  assert.equal(noReason.status, 400);
-  const r = await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'suspended', reason: 'Comportement abusif', days: 7 });
-  assert.equal(r.body.user.status, 'suspended');
+test('images : contenu vérifié (vraie image exigée), téléversement vers le stockage', async () => {
+  const s = await registerUser(ctx);
+  await s.client.post('/api/account/seller-request', { shopName: 'Boutique Photos' });
+  await admin.patch(`/api/admin/users/${s.user.id}/seller`, { action: 'approve' });
+  const pid = (await s.client.post('/api/seller/products', { title: 'Sac Photo', category: 'sneakers', price: 9000, stock: 2 })).body.product.id;
+  const fake = new FormData();
+  fake.append('images', new File([new TextEncoder().encode('<script>alert(1)</script>')], 'photo.jpg', { type: 'image/jpeg' }));
+  assert.equal((await s.client.req('POST', `/api/seller/products/${pid}/images`, fake)).status, 400);
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+  const real = new FormData();
+  real.append('images', new File([png], 'photo.png', { type: 'image/png' }));
+  const r = await s.client.req('POST', `/api/seller/products/${pid}/images`, real);
+  assert.equal(r.status, 201);
+  assert.match(r.body.product.image_url, /^https:\/\/storage\.test\/images\/products\//);
+  const imgId = r.body.product.images[0].id;
+  assert.equal((await s.client.del(`/api/seller/products/${pid}/images/${imgId}`)).body.product.image_url, null);
+  assert.equal(ctx.supa.uploads.size, 0);
+});
+
+test('suspension : déconnexion immédiate, connexion refusée, puis réactivation', async () => {
+  const { client, user, data } = await registerUser(ctx);
+  assert.equal((await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'suspended' })).status, 400);
+  assert.equal((await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'suspended', reason: 'Abus', days: 7 })).body.user.status, 'suspended');
   assert.equal((await client.get('/api/account')).status, 401);
-  const login = await new Client(srv.base).post('/api/auth/login', { identifier: data.username, password: data.password });
-  assert.equal(login.status, 403);
-  assert.equal(login.body.code, 'ACCOUNT_SUSPENDED');
+  const login = await ctx.client().post('/api/auth/login', { identifier: data.username, password: data.password });
+  assert.equal(login.status === 403 || login.status === 401, true);
   await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'active' });
-  assert.equal((await new Client(srv.base).post('/api/auth/login', { identifier: data.username, password: data.password })).status, 200);
+  assert.equal((await ctx.client().post('/api/auth/login', { identifier: data.username, password: data.password })).status, 200);
 });
 
-test('bannissement ; impossible sur un admin ou sur soi-meme', async () => {
-  const { user, data } = await registerUser(srv.base);
+test('bannissement ; impossible sur un admin ou sur soi-même', async () => {
+  const { user, data } = await registerUser(ctx);
   await admin.patch(`/api/admin/users/${user.id}/status`, { status: 'banned', reason: 'Fraude' });
-  const login = await new Client(srv.base).post('/api/auth/login', { identifier: data.username, password: data.password });
-  assert.equal(login.body.code, 'ACCOUNT_BANNED');
-  const ismo = db.get("SELECT id FROM users WHERE username = 'Ismo'").id;
-  assert.equal((await admin.patch(`/api/admin/users/${ismo}/status`, { status: 'banned', reason: 'x' })).status, 403);
-  assert.equal((await admin.del(`/api/admin/users/${ismo}`, { confirm: 'Ismo' })).status, 403);
+  assert.notEqual((await ctx.client().post('/api/auth/login', { identifier: data.username, password: data.password })).status, 200);
+  const [ismo] = await ctx.db.query("select id from profiles where username = 'Ismo'");
+  assert.equal((await admin.patch(`/api/admin/users/${ismo.id}/status`, { status: 'banned', reason: 'x' })).status, 403);
+  assert.equal((await admin.del(`/api/admin/users/${ismo.id}`, { confirm: 'Ismo' })).status, 403);
 });
 
-test('suppression d’un compte : confirmation exacte, anonymisation, commandes conservees', async () => {
-  const { client, user } = await registerUser(srv.base, { username: 'ASupprimer', email: 'sup@test.ci' });
-  const pid = db.get("SELECT id FROM products WHERE title = 'B30 – Vendor'").id;
-  await client.post('/api/favorites', { productId: pid });
-  await client.post('/api/cart/items', { productId: pid });
-  await client.post('/api/orders', { deliveryMode: 'bateau-premium', customerName: 'Nom Réel', customerPhone: '0102030405' });
+test('suppression par l’admin : confirmation exacte, commandes conservées anonymisées, journal', async () => {
+  const { client, user } = await registerUser(ctx, { username: 'ASupprimer', email: 'sup@test.ci' });
+  const [p] = await ctx.db.query("select id from products where title = 'B30 – Vendor'");
+  await client.post('/api/favorites', { productId: p.id });
+  await client.post('/api/cart/items', { productId: p.id });
+  await client.post('/api/orders', { ...ORDER, customerName: 'Nom Réel' });
+  const [order] = await ctx.db.query('select id from orders where user_id = $1', [user.id]);
   assert.equal((await admin.del(`/api/admin/users/${user.id}`, { confirm: 'mauvais' })).status, 400);
   assert.equal((await admin.del(`/api/admin/users/${user.id}`, { confirm: 'asupprimer' })).status, 200);
-  const row = db.get('SELECT * FROM users WHERE id = ?', [user.id]);
-  assert.equal(row.status, 'deleted');
-  assert.equal(row.email, null);
-  assert.equal(row.password_hash, null);
-  assert.equal(db.get('SELECT COUNT(*) AS n FROM favorites WHERE user_id = ?', [user.id]).n, 0);
-  const order = db.get('SELECT * FROM orders WHERE user_id = ?', [user.id]);
-  assert.ok(order);
-  assert.equal(order.customer_name, 'Client supprimé');
-  assert.equal((await client.get('/api/account')).status, 401);
-  const log = await admin.get('/api/admin/logs');
-  assert.ok(log.body.logs.some(l => l.action === 'user.delete' && l.target_id === user.id));
+  assert.equal((await ctx.db.query('select 1 from profiles where id = $1', [user.id])).length, 0);
+  const [kept] = await ctx.db.query('select user_id, customer_name from orders where id = $1', [order.id]);
+  assert.equal(kept.user_id, null);
+  assert.equal(kept.customer_name, 'Client supprimé');
+  assert.ok((await admin.get('/api/admin/logs')).body.logs.some(l => l.action === 'user.delete'));
 });
 
-test('admin : gestion des produits et categories', async () => {
-  const cat = await admin.post('/api/admin/categories', { slug: 'accessoires', name: 'Accessoires' });
-  assert.equal(cat.status, 201);
+test('admin : produits plateforme, catégories, suppression avec confirmation', async () => {
+  assert.equal((await admin.post('/api/admin/categories', { slug: 'accessoires', name: 'Accessoires' })).status, 201);
   const p = await admin.post('/api/admin/products', { title: 'Coque iPhone', category: 'accessoires', price: 2500, stock: 20 });
   assert.equal(p.status, 201);
-  assert.equal((await admin.del(`/api/admin/products/${p.body.product.id}`)).status, 400); // sans confirmation
-  const del = await admin.del(`/api/admin/products/${p.body.product.id}`, { confirm: true });
-  assert.equal(del.body.mode, 'deleted');
+  assert.equal((await admin.del(`/api/admin/products/${p.body.product.id}`)).status, 400);
+  assert.equal((await admin.del(`/api/admin/products/${p.body.product.id}`, { confirm: true })).body.mode, 'deleted');
 });

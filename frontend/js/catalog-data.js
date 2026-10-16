@@ -1,7 +1,7 @@
 // FICHIER GENERE par backend/scripts/build-frontend.js : ne pas modifier a la main.
-// Catalogue de base (identique au premier remplissage de la base de donnees).
+// Catalogue de base (identique au remplissage initial de la base de donnees).
 export const CATALOG = {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "supportWhatsapp": "2250103434830",
   "categories": [
     {
@@ -9,7 +9,7 @@ export const CATALOG = {
       "slug": "sneakers",
       "name": "Sneakers & Baskets",
       "position": 1,
-      "active": 1,
+      "active": true,
       "product_count": 2
     },
     {
@@ -17,15 +17,15 @@ export const CATALOG = {
       "slug": "montres-bijoux",
       "name": "Montres & Bijoux",
       "position": 2,
-      "active": 1,
-      "product_count": 2
+      "active": true,
+      "product_count": 0
     },
     {
       "id": 3,
       "slug": "iphone-apple",
       "name": "iPhone & Apple",
       "position": 3,
-      "active": 1,
+      "active": true,
       "product_count": 10
     },
     {
@@ -33,7 +33,7 @@ export const CATALOG = {
       "slug": "samsung",
       "name": "Samsung",
       "position": 4,
-      "active": 1,
+      "active": true,
       "product_count": 1
     }
   ],
@@ -88,58 +88,6 @@ export const CATALOG = {
       "length": 33,
       "width": 22,
       "height": 12,
-      "seller": null
-    },
-    {
-      "id": 3,
-      "title": "Rolex – Vendor",
-      "category": "montres-bijoux",
-      "subcategory": "restricted",
-      "brand": "Rolex",
-      "price": 29990,
-      "old_price": null,
-      "is_promo": 0,
-      "stock": 10,
-      "in_stock": 1,
-      "status": "active",
-      "description": "Montre Rolex réplique premium – Boîtier acier inoxydable 316L, verre saphir anti-rayures, mouvement automatique japonais précis, étanchéité 100m, bracelet ajustable. Look luxe discret et élégant.",
-      "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/rolex-1024x1024.png",
-      "images": [
-        {
-          "id": null,
-          "url": "https://resellparadise.fr/wp-content/uploads/2025/10/rolex-1024x1024.png"
-        }
-      ],
-      "weight": 0.15,
-      "length": 10,
-      "width": 10,
-      "height": 5,
-      "seller": null
-    },
-    {
-      "id": 4,
-      "title": "Bracelet LV – Vendor",
-      "category": "montres-bijoux",
-      "subcategory": "ordinary",
-      "brand": "Louis Vuitton",
-      "price": 4990,
-      "old_price": null,
-      "is_promo": 0,
-      "stock": 10,
-      "in_stock": 1,
-      "status": "active",
-      "description": "Bracelet style Louis Vuitton – Cuir véritable de qualité, logo gravé métallique, fermoir robuste en acier, finition premium. Taille ajustable 18-22 cm.",
-      "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/bracelet-LV-1024x1024.png",
-      "images": [
-        {
-          "id": null,
-          "url": "https://resellparadise.fr/wp-content/uploads/2025/10/bracelet-LV-1024x1024.png"
-        }
-      ],
-      "weight": 0.05,
-      "length": 20,
-      "width": 5,
-      "height": 5,
       "seller": null
     },
     {

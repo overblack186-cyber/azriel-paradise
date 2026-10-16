@@ -73,7 +73,7 @@
 
   // ../frontend/js/catalog-data.js
   var CATALOG = {
-    "version": "2.0.0",
+    "version": "3.0.0",
     "supportWhatsapp": "2250103434830",
     "categories": [
       {
@@ -81,7 +81,7 @@
         "slug": "sneakers",
         "name": "Sneakers & Baskets",
         "position": 1,
-        "active": 1,
+        "active": true,
         "product_count": 2
       },
       {
@@ -89,15 +89,15 @@
         "slug": "montres-bijoux",
         "name": "Montres & Bijoux",
         "position": 2,
-        "active": 1,
-        "product_count": 2
+        "active": true,
+        "product_count": 0
       },
       {
         "id": 3,
         "slug": "iphone-apple",
         "name": "iPhone & Apple",
         "position": 3,
-        "active": 1,
+        "active": true,
         "product_count": 10
       },
       {
@@ -105,7 +105,7 @@
         "slug": "samsung",
         "name": "Samsung",
         "position": 4,
-        "active": 1,
+        "active": true,
         "product_count": 1
       }
     ],
@@ -160,58 +160,6 @@
         "length": 33,
         "width": 22,
         "height": 12,
-        "seller": null
-      },
-      {
-        "id": 3,
-        "title": "Rolex – Vendor",
-        "category": "montres-bijoux",
-        "subcategory": "restricted",
-        "brand": "Rolex",
-        "price": 29990,
-        "old_price": null,
-        "is_promo": 0,
-        "stock": 10,
-        "in_stock": 1,
-        "status": "active",
-        "description": "Montre Rolex réplique premium – Boîtier acier inoxydable 316L, verre saphir anti-rayures, mouvement automatique japonais précis, étanchéité 100m, bracelet ajustable. Look luxe discret et élégant.",
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/rolex-1024x1024.png",
-        "images": [
-          {
-            "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/10/rolex-1024x1024.png"
-          }
-        ],
-        "weight": 0.15,
-        "length": 10,
-        "width": 10,
-        "height": 5,
-        "seller": null
-      },
-      {
-        "id": 4,
-        "title": "Bracelet LV – Vendor",
-        "category": "montres-bijoux",
-        "subcategory": "ordinary",
-        "brand": "Louis Vuitton",
-        "price": 4990,
-        "old_price": null,
-        "is_promo": 0,
-        "stock": 10,
-        "in_stock": 1,
-        "status": "active",
-        "description": "Bracelet style Louis Vuitton – Cuir véritable de qualité, logo gravé métallique, fermoir robuste en acier, finition premium. Taille ajustable 18-22 cm.",
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/bracelet-LV-1024x1024.png",
-        "images": [
-          {
-            "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/10/bracelet-LV-1024x1024.png"
-          }
-        ],
-        "weight": 0.05,
-        "length": 20,
-        "width": 5,
-        "height": 5,
         "seller": null
       },
       {
@@ -1748,6 +1696,13 @@ Preuve de paiement Wave jointe.`);
         if (!data.phone) delete data.phone;
         try {
           const me = await post("/api/auth/register", data);
+          if (me.needsConfirmation) {
+            view2.innerHTML = String(html`<div class="auth-wrap">${pageHead("Vérifiez vos e-mails", "#/login")}
+            <div class="card stack"><p>${me.message}</p>
+            <p class="muted small">Adresse : ${data.email}. Pensez à regarder dans les indésirables. Après le clic sur le lien, vous serez connecté automatiquement.</p>
+            <a class="btn primary" href="#/login">Aller à la connexion</a></div></div>`);
+            return;
+          }
           await afterLogin(me);
           initPrefs();
           toast("Compte créé. Bienvenue sur Azriel Paradise !");
@@ -2893,7 +2848,7 @@ Preuve de paiement Wave jointe.`);
       go("#/admin?" + p.toString());
     });
     body.querySelectorAll("[data-user]").forEach((tr) => {
-      const open = () => userModal(Number(tr.dataset.user), () => RENDER2.users(body, query));
+      const open = () => userModal(tr.dataset.user, () => RENDER2.users(body, query));
       tr.addEventListener("click", open);
       tr.addEventListener("keydown", (e) => {
         if (e.key === "Enter") open();
@@ -2955,7 +2910,7 @@ Preuve de paiement Wave jointe.`);
         } else if (act === "reset") {
           const r = await post(`/api/admin/users/${id}/reset-link`);
           m.close();
-          const mm = openModal(html`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${r.expiresInHours} h, utilisable une seule fois. Transmettez-le uniquement à ${u.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
+          const mm = openModal(html`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${r.expiresInHours} h, utilisable une seule fois (lien Supabase). Transmettez-le uniquement à ${u.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
           <div class="field"><label for="rl">Lien</label><input id="rl" readonly value="${r.resetUrl}"></div>
           <div class="modal-actions"><button class="btn" data-close>Fermer</button><button class="btn primary" type="button" id="copyRl">Copier</button></div>`, { label: "Lien de réinitialisation" });
           mm.el.querySelector("#copyRl").addEventListener("click", async () => {
@@ -3433,6 +3388,30 @@ Preuve de paiement Wave jointe.`);
       toast("Votre session a expiré. Reconnectez-vous.", "error");
     }
   });
+  async function handleAuthRedirect() {
+    const h = location.hash.replace(/^#\/?/, "");
+    if (!/(^|&)(access_token|error_description)=/.test(h)) return;
+    const p = new URLSearchParams(h);
+    history.replaceState(null, "", location.pathname + location.search);
+    if (p.get("error_description")) {
+      toast(p.get("error_description").replace(/\+/g, " "), "error", 8e3);
+      location.hash = "#/login";
+      return;
+    }
+    const at = p.get("access_token");
+    if (p.get("type") === "recovery") {
+      location.hash = `#/reset/${encodeURIComponent(at)}`;
+      return;
+    }
+    try {
+      await post("/api/auth/session", { accessToken: at, refreshToken: p.get("refresh_token") || "" });
+      toast("Adresse e-mail confirmée : vous êtes connecté.");
+      location.hash = "#/account";
+    } catch (e) {
+      toast(e.message, "error", 8e3);
+      location.hash = "#/login";
+    }
+  }
   async function start() {
     if (OFFLINE) {
       const b = document.createElement("div");
@@ -3458,6 +3437,7 @@ Preuve de paiement Wave jointe.`);
       splash.classList.add("hidden");
       setTimeout(() => splash.remove(), 800);
     }, 1200);
+    await handleAuthRedirect();
     await Promise.all([loadSession(), loadInfo()]);
     initPrefs();
     updateChrome();

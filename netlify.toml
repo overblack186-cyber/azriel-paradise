@@ -1,0 +1,16 @@
+# Netlify — Azriel Paradise (site + API a la meme adresse).
+# Mise en ligne depuis votre PC, sans GitHub :  npx netlify-cli deploy --prod
+# Aucun secret ici : les cles se saisissent dans Netlify > Site configuration > Environment variables.
+
+[build]
+  # Pas de compilation : le site est deja pret dans "frontend".
+  command = ""
+  publish = "frontend"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # postgres.js et jose sont inclus dans le paquet de la fonction.
+  included_files = []
+
+# Les en-tetes de securite des pages sont dans frontend/_headers.
