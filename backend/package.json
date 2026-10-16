@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
     "build:front": "node scripts/build-frontend.js",
-    "build:sql": "node scripts/build-sql.js"
+    "build:sql": "node scripts/build-sql.js",
+    "build:function": "node scripts/build-function.js"
   },
   "dependencies": {
     "hono": "^4.6.14",
