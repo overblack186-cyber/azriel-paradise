@@ -1,0 +1,37 @@
+# Deploiement sur Render (https://render.com) : "New > Blueprint" puis choisir ce depot.
+# Le disque persistant (base + images) necessite une offre payante "Starter" :
+# sans disque, toutes les donnees seraient perdues a chaque redemarrage.
+services:
+  - type: web
+    name: azriel-paradise
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    disk:
+      name: azriel-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: PUBLIC_URL
+        sync: false          # a renseigner : https://<votre-service>.onrender.com ou votre domaine
+      - key: WAVE_MERCHANT_LINK
+        value: https://pay.wave.com/m/M_ci_NOkZx4h4corO/c/ci/
+      - key: WHATSAPP_NUMBER
+        value: "2250103434830"
+      - key: WAVE_API_KEY
+        sync: false          # facultatif : paiement Wave automatique
+      - key: WAVE_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false          # facultatif : e-mails de reinitialisation
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false

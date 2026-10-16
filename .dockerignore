@@ -1,0 +1,10 @@
+**/node_modules
+backend/.env
+backend/db/*.sqlite
+backend/db/*.sqlite-*
+backend/uploads
+backend/scripts/preview-accounts.json
+backend/tests
+docs
+.claude
+.git

@@ -1,0 +1,27 @@
+{
+  "name": "azriel-paradise-backend",
+  "version": "2.0.0",
+  "description": "Backend Node.js + Express pour Azriel Paradise - comptes, sessions, vendeurs, administration, commandes, paiements Wave, IA locale",
+  "main": "server.js",
+  "type": "commonjs",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^2.0.2",
+    "nanoid": "^3.3.7",
+    "nodemailer": "^6.9.16",
+    "sharp": "^0.35.3"
+  }
+}
