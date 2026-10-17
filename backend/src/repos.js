@@ -98,7 +98,7 @@ export async function favoriteIds(db, userId) {
 // ---------------------------------------------------------------- Produits
 // Visible publiquement : publie ET (produit de la plateforme OU vendeur actif, approuve, boutique ouverte).
 export const PUBLIC_FILTER = `p.status = 'active' and (p.seller_id is null or exists (
-  select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role = 'seller' and not s.shop_closed))`;
+  select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role in ('seller', 'admin') and s.seller_status = 'approved' and not s.shop_closed))`;
 
 const SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username, u.shop_verified as seller_verified
   from products p left join profiles u on u.id = p.seller_id`;

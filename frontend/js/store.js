@@ -124,3 +124,6 @@ export async function loadCategories() {
 }
 
 export { put };
+
+/** Le compte tient une boutique validee (vendeur, ou administrateur qui vend aussi). */
+export const hasShop = (u) => !!(u && u.sellerStatus === 'approved' && (u.role === 'seller' || u.role === 'admin'));

@@ -93,7 +93,7 @@ admin.get('/users/:id', async (c) => {
   return c.json({
     ok: true, user: toPublicUser(user), activity,
     orders: (await orders.listForUser(db, user.id)).slice(0, 20),
-    products: user.role === 'seller' ? await productsBySeller(db, user.id) : [],
+    products: user.seller_status === 'approved' ? await productsBySeller(db, user.id) : [],
     logs: await listAdminLogs(db, { targetType: 'user', targetId: user.id, limit: 30 })
   });
 });

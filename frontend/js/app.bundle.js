@@ -175,11 +175,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'MacBook Pro 14" M4 – Écran Liquid Retina XDR 3024×1964, puce Apple M4 (10 cœurs CPU / 10 cœurs GPU), 16 Go RAM unifiée, 512 Go SSD ultra-rapide, autonomie jusqu’à 22 heures, caméra 12 Mpx Center Stage, système audio 6 haut-parleurs Spatial Audio, Thunderbolt 5, Wi-Fi 6E, Touch ID.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/10105_shopify_image_9F410D90-2A18-44B5-ADFC-4A4B8E5166C8-1024x1024.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/10105_shopify_image_9F410D90-2A18-44B5-ADFC-4A4B8E5166C8-1024x1024.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg"
           }
         ],
         "weight": 1.55,
@@ -201,11 +201,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 16 Pro Max 6.9" – Super Retina XDR OLED, puce A18 Pro, triple caméra 48 Mpx Fusion + ultra grand-angle + téléobjectif 5x optique, bouton Capture, Ceramic Shield, IP68, Face ID, USB-C, autonomie jusqu’à 33 heures vidéo, couleurs titane (Noir, Blanc, Naturel, Desert).',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/10104_shopify_image_y8uo7.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/10104_shopify_image_y8uo7.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg"
           }
         ],
         "weight": 0.227,
@@ -227,11 +227,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 16 Pro 6.3" – Super Retina XDR, puce A18 Pro, triple caméra 48 Mpx, bouton Action + Capture, cadre titane, IP68, autonomie exceptionnelle, design premium.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/10060_shopify_image_738431C1-19C1-4689-838B-39D3CA00BB86-1024x1024.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/10060_shopify_image_738431C1-19C1-4689-838B-39D3CA00BB86-1024x1024.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg"
           }
         ],
         "weight": 0.199,
@@ -253,11 +253,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 16 6.1" – Super Retina XDR, puce A18, double caméra 48 Mpx Fusion, bouton Capture, Ceramic Shield, IP68, couleurs vibrantes, USB-C.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/10030_shopify_image_iphone16-1024x1024.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/10030_shopify_image_iphone16-1024x1024.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16.jpg"
           }
         ],
         "weight": 0.17,
@@ -279,11 +279,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 15 Pro Max 6.7" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, USB-C, longue autonomie.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/10005_shopify_image_j.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/10005_shopify_image_j.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg"
           }
         ],
         "weight": 0.221,
@@ -305,11 +305,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 15 6.1" – Super Retina XDR, puce A16 Bionic, double caméra 48 Mpx, Dynamic Island, USB-C, design élégant.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/9998_shopify_image_y.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/9998_shopify_image_y.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15.jpg"
           }
         ],
         "weight": 0.171,
@@ -331,11 +331,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPhone 15 Pro 6.1" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, performances gaming.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/iphone-15-pro-noir-1024x1024.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/iphone-15-pro-noir-1024x1024.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg"
           }
         ],
         "weight": 0.187,
@@ -357,11 +357,11 @@
         "in_stock": 1,
         "status": "active",
         "description": "AirPods Pro 2 – Réduction active du bruit 2x plus efficace, mode Transparence adaptative, Audio spatial personnalisé, puce H2, 6h autonomie avec ANC (30h avec boîtier), recharge MagSafe/USB-C, résistance à la transpiration IP54.",
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/9993_shopify_image_Air.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/9993_shopify_image_Air.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg"
           }
         ],
         "weight": 0.061,
@@ -383,11 +383,11 @@
         "in_stock": 1,
         "status": "active",
         "description": "AirPods Max – Casque premium, réduction active du bruit, Audio spatial, puce H1 double, 20h autonomie, design aluminium anodisé, coussinets mémoire de forme, commande numérique couronne digitale.",
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/08/9992_shopify_image_p_9f171fc5-a085-4aea-af9f-47af2da51174.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/airpods-max.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/08/9992_shopify_image_p_9f171fc5-a085-4aea-af9f-47af2da51174.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/airpods-max.jpg"
           }
         ],
         "weight": 0.385,
@@ -409,11 +409,11 @@
         "in_stock": 1,
         "status": "active",
         "description": 'iPad Pro 11" ou 13" – Écran Ultra Retina XDR Tandem OLED, puce M4, stockage jusqu’à 2 To, caméra 12 Mpx ultra grand-angle, Wi-Fi 6E, Thunderbolt/USB 4, compatible Apple Pencil Pro et Magic Keyboard.',
-        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/ipad-noir-1024x1024.png",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg",
         "images": [
           {
             "id": null,
-            "url": "https://resellparadise.fr/wp-content/uploads/2025/10/ipad-noir-1024x1024.png"
+            "url": "https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg"
           }
         ],
         "weight": 0.68,
@@ -435,8 +435,13 @@
         "in_stock": 1,
         "status": "active",
         "description": "Samsung Galaxy Book4 – Ordinateur portable fin et léger, écran lumineux, autonomie journée complète.",
-        "image_url": null,
-        "images": [],
+        "image_url": "https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg"
+          }
+        ],
         "weight": 0,
         "length": 0,
         "width": 0,
@@ -721,6 +726,7 @@
     }
     return state.categories;
   }
+  var hasShop = (u) => !!(u && u.sellerStatus === "approved" && (u.role === "seller" || u.role === "admin"));
 
   // ../frontend/js/prefs.js
   var LOCAL_KEY = "ap_display_prefs";
@@ -1312,8 +1318,8 @@
       <div class="thumb">${img ? html`<img src="${img}" alt="" loading="lazy" decoding="async">` : ic(categoryIcon(p))}</div>
       <div class="body">
         <h3>${p.title}</h3>
-        <div><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}</div>
-        ${p.seller ? html`<span class="small muted">${p.seller.shopName} ${verifiedBadge(p.seller.verified)}</span>` : ""}
+        <div class="price-row"><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}</div>
+        <span class="small muted card-seller">${p.seller ? html`${p.seller.shopName} ${verifiedBadge(p.seller.verified)}` : "Azriel Paradise"}</span>
       </div>
     </a>
     <div class="badges">${out ? html`<span class="badge out">Rupture</span>` : html`<span class="badge stock">En stock</span>`}${p.old_price || p.is_promo ? html`<span class="badge promo">Promo</span>` : ""}</div>
@@ -1387,7 +1393,7 @@
   }
   function footer() {
     return html`<footer class="site-footer">
-    <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a></nav>
+    <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/credits">Crédits photos</a></nav>
     Azriel Paradise © 2026 – Créé par Diakité Ismaël
   </footer>`;
   }
@@ -2045,9 +2051,9 @@ Preuve de paiement Wave jointe.`);
         <a class="stat plain-link" href="#/favorites"><div class="v">${state.favoriteIds.size}</div><div class="k">Favoris</div></a></div>
       <div class="list">
         ${u.role === "admin" ? html`<a class="list-row" href="#/admin"><span class="lead">${ic("chart")}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
-        ${u.role === "seller" ? html`<a class="list-row" href="#/seller"><span class="lead">${ic("store")}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || "Ma boutique"}</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        ${hasShop(u) ? html`<a class="list-row" href="#/seller"><span class="lead">${ic("store")}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || "Ma boutique"}</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
         <a class="list-row" href="#/messages"><span class="lead">${ic("chat")}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${ic("chev")}</span></a>
-        ${u.role === "seller" ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic("eye")}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>` : ""}
+        ${hasShop(u) ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic("eye")}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>` : ""}
         <a class="list-row" href="#/orders"><span class="lead">${ic("box")}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${ic("chev")}</span></a>
         <a class="list-row" href="#/favorites"><span class="lead">${ic("heart")}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${ic("chev")}</span></a>
         <a class="list-row" href="#/notifications"><span class="lead">${ic("bell")}</span><span class="grow"><span class="title">Notifications</span>${state.unread ? html`<span class="sub sub-line">${state.unread} non lue(s)</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>
@@ -2078,7 +2084,7 @@ Preuve de paiement Wave jointe.`);
     { id: "accessibility", title: "Langue et accessibilité", sub: "Langue, fuseau, contraste", icon: "globe" },
     { id: "help", title: "Aide et assistance", sub: "FAQ, support, signalement", icon: "help" }
   ];
-  var isSeller = () => state.user && state.user.role === "seller";
+  var isSeller = () => hasShop(state.user);
   var visibleSections = () => SECTIONS.filter((s) => !s.sellerOnly || isSeller());
   var desktop = () => window.matchMedia("(min-width: 900px)").matches;
   var unavailable = (why = "Indisponible pour le moment") => html`<span class="unavailable">${ic("info")}${why}</span>`;
@@ -2459,7 +2465,7 @@ Preuve de paiement Wave jointe.`);
     <h2>Visibilité du profil</h2>
     <div class="settings-group">
       ${setting("Profil acheteur", "Votre profil acheteur n’est jamais public : seuls vous et l’administration y avez accès.", html`<span class="status active">Privé</span>`)}
-      ${u.role === "seller" ? setting("Boutique", `Le nom et la description de votre boutique (« ${u.shopName || ""} ») sont visibles sur vos produits.`, html`<a class="btn sm" href="#/settings/seller">Gérer</a>`) : ""}
+      ${hasShop(u) ? setting("Boutique", `Le nom et la description de votre boutique (« ${u.shopName || ""} ») sont visibles sur vos produits.`, html`<a class="btn sm" href="#/settings/seller">Gérer</a>`) : ""}
     </div>
     <h2>Consentements</h2>
     <div class="settings-group">
@@ -2609,7 +2615,7 @@ Preuve de paiement Wave jointe.`);
   };
   RENDER.seller = async (body) => {
     const u = state.user;
-    if (u.role !== "seller") {
+    if (!hasShop(u)) {
       if (u.role === "admin") {
         body.innerHTML = String(emptyState({ iconName: "store", title: "Compte administrateur", text: "Un compte administrateur ne peut pas ouvrir de boutique." }));
         return;
@@ -2829,7 +2835,7 @@ Preuve de paiement Wave jointe.`);
       go("#/login?next=%23%2Fseller");
       return;
     }
-    if (u.role !== "seller") {
+    if (!hasShop(u)) {
       go("#/settings/seller");
       return;
     }
@@ -2898,7 +2904,7 @@ Preuve de paiement Wave jointe.`);
     }
   };
   async function sellerProduct(view2, { id }) {
-    if (!state.user || state.user.role !== "seller") {
+    if (!hasShop(state.user)) {
       go("#/seller");
       return;
     }
@@ -3522,7 +3528,16 @@ Preuve de paiement Wave jointe.`);
 
   // ../frontend/js/views/legal.js
   var DRAFT = html`<p class="small muted">Document de base à faire valider par un professionnel du droit (mentions légales, identité de l’éditeur, droit applicable).</p>`;
+  var CREDITS = [["MacBook Pro M4", "MacBook Pro (16-inch, M4 Pro, Silver).jpg", "AzureSaturn", "CC0"], ["iPhone 16 Pro Max", "IPhone 16 Pro Max Desert Titanium Rear.png", "Padgriffin", "CC BY 4.0"], ["iPhone 16 Pro", "IPhone 16 Pro series.jpg", "Jakub CA", "CC BY 4.0"], ["iPhone 16", "Back view of iPhone 16 Ultramarine.jpg", "メイド理世", "CC BY-SA 4.0"], ["iPhone 15 Pro Max", "IPhone Pro (Max).jpg", "Ka Kit Pang", "CC BY-SA 4.0"], ["iPhone 15 Pro", "Apple iPhone 15 Pro.jpg", "IPHONE 15", "CC BY-SA 4.0"], ["iPhone 15", "Back of iPhone 15.jpg", "ThePhotoGraphIc", "CC BY-SA 4.0"], ["AirPods Pro", "AirPods Pro (2nd generation).jpg", "Hajoon0102", "CC BY-SA 4.0"], ["AirPods Max", "Apple airpods max with case.jpg", "Arne Müseler", "CC BY-SA 3.0 DE"], ["iPad Pro", "M4 iPad Pro series - 1.jpg", "Kyu3a", "CC BY-SA 4.0"], ["Galaxy Book4", "Samsung Galaxy Book.jpg", "Ben Miller", "CC BY 2.0"]];
   function legal(view2, { page }) {
+    if (page === "credits") {
+      setTitle("Crédits photos");
+      view2.innerHTML = String(html`${pageHead("Crédits photos", "#/about")}<div class="card narrow product-desc">
+      <p>Photos de produits issues de Wikimedia Commons, sous licences libres, recadrées au format carré.</p>
+      <ul>${CREDITS.map(([p, file, author, lic]) => html`<li><strong>${p}</strong> – <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}" target="_blank" rel="noopener">${author}</a>, ${lic}</li>`)}</ul>
+    </div>${footer()}`);
+      return;
+    }
     if (page === "privacy") {
       setTitle("Confidentialité");
       view2.innerHTML = String(html`${pageHead("Politique de confidentialité", "#/settings/privacy")}<div class="card narrow product-desc">${DRAFT}
@@ -3659,7 +3674,7 @@ Preuve de paiement Wave jointe.`);
   route("/messages/:id", thread, { navKey: "account" });
   route("/contact", contactTeam, { navKey: "account" });
   route("/vendre", () => {
-    go(state.user && state.user.role === "seller" ? "#/seller/product/new" : state.user ? "#/settings/seller" : "#/login?next=%23%2Fvendre");
+    go(hasShop(state.user) ? "#/seller/product/new" : state.user ? "#/settings/seller" : "#/login?next=%23%2Fvendre");
   }, { navKey: "sell" });
   var view = document.getElementById("view");
   var renderToken = 0;
@@ -3745,7 +3760,7 @@ Preuve de paiement Wave jointe.`);
       iconBox.innerHTML = icon("user");
     }
     document.getElementById("msgBtn").hidden = !u;
-    document.getElementById("sellNav").hidden = !(u && u.role === "seller");
+    document.getElementById("sellNav").hidden = !hasShop(u);
     const bell = document.getElementById("notifBtn");
     bell.hidden = !u;
     let dot = bell.querySelector(".dot-badge");

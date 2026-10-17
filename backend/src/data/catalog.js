@@ -55,59 +55,59 @@ export const PRODUCTS = [
   },
   {
     title: 'MacBook Pro M4 – Vendor', category: 'iphone-apple', subcategory: 'computer', brand: 'Apple', price: 39990,
-    image_url: `${IMG}/2025/08/10105_shopify_image_9F410D90-2A18-44B5-ADFC-4A4B8E5166C8-1024x1024.png`, weight: 1.55, length: 31.26, width: 22.12, height: 1.55,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg', weight: 1.55, length: 31.26, width: 22.12, height: 1.55,
     description: 'MacBook Pro 14" M4 – Écran Liquid Retina XDR 3024×1964, puce Apple M4 (10 cœurs CPU / 10 cœurs GPU), 16 Go RAM unifiée, 512 Go SSD ultra-rapide, autonomie jusqu’à 22 heures, caméra 12 Mpx Center Stage, système audio 6 haut-parleurs Spatial Audio, Thunderbolt 5, Wi-Fi 6E, Touch ID.'
   },
   {
     title: 'iPhone 16 Pro Max – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 23990,
-    image_url: `${IMG}/2025/08/10104_shopify_image_y8uo7.png`, weight: 0.227, length: 16.3, width: 7.76, height: 0.83,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg', weight: 0.227, length: 16.3, width: 7.76, height: 0.83,
     description: 'iPhone 16 Pro Max 6.9" – Super Retina XDR OLED, puce A18 Pro, triple caméra 48 Mpx Fusion + ultra grand-angle + téléobjectif 5x optique, bouton Capture, Ceramic Shield, IP68, Face ID, USB-C, autonomie jusqu’à 33 heures vidéo, couleurs titane (Noir, Blanc, Naturel, Desert).'
   },
   {
     title: 'iPhone 16 Pro – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 19990,
-    image_url: `${IMG}/2025/08/10060_shopify_image_738431C1-19C1-4689-838B-39D3CA00BB86-1024x1024.png`, weight: 0.199, length: 14.96, width: 7.15, height: 0.83,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg', weight: 0.199, length: 14.96, width: 7.15, height: 0.83,
     description: 'iPhone 16 Pro 6.3" – Super Retina XDR, puce A18 Pro, triple caméra 48 Mpx, bouton Action + Capture, cadre titane, IP68, autonomie exceptionnelle, design premium.'
   },
   {
     title: 'iPhone 16 – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 17990,
-    image_url: `${IMG}/2025/08/10030_shopify_image_iphone16-1024x1024.png`, weight: 0.17, length: 14.76, width: 7.16, height: 0.78,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-16.jpg', weight: 0.17, length: 14.76, width: 7.16, height: 0.78,
     description: 'iPhone 16 6.1" – Super Retina XDR, puce A18, double caméra 48 Mpx Fusion, bouton Capture, Ceramic Shield, IP68, couleurs vibrantes, USB-C.'
   },
   {
     title: 'iPhone 15 Pro Max – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 18990,
-    image_url: `${IMG}/2025/08/10005_shopify_image_j.png`, weight: 0.221, length: 15.99, width: 7.67, height: 0.83,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg', weight: 0.221, length: 15.99, width: 7.67, height: 0.83,
     description: 'iPhone 15 Pro Max 6.7" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, USB-C, longue autonomie.'
   },
   {
     title: 'iPhone 15 – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 15990,
-    image_url: `${IMG}/2025/08/9998_shopify_image_y.png`, weight: 0.171, length: 14.76, width: 7.16, height: 0.78,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-15.jpg', weight: 0.171, length: 14.76, width: 7.16, height: 0.78,
     description: 'iPhone 15 6.1" – Super Retina XDR, puce A16 Bionic, double caméra 48 Mpx, Dynamic Island, USB-C, design élégant.'
   },
   {
     title: 'iPhone 15 Pro – Vendor', category: 'iphone-apple', subcategory: 'phone', brand: 'Apple', price: 17990,
-    image_url: `${IMG}/2025/08/iphone-15-pro-noir-1024x1024.png`, weight: 0.187, length: 14.66, width: 7.06, height: 0.83,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg', weight: 0.187, length: 14.66, width: 7.06, height: 0.83,
     description: 'iPhone 15 Pro 6.1" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, performances gaming.'
   },
   {
     title: 'AirPods Pro – Vendor', category: 'iphone-apple', subcategory: 'restricted', brand: 'Apple', price: 4990,
-    image_url: `${IMG}/2025/08/9993_shopify_image_Air.png`, weight: 0.061, length: 6.06, width: 4.52, height: 2.17,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg', weight: 0.061, length: 6.06, width: 4.52, height: 2.17,
     description: 'AirPods Pro 2 – Réduction active du bruit 2x plus efficace, mode Transparence adaptative, Audio spatial personnalisé, puce H2, 6h autonomie avec ANC (30h avec boîtier), recharge MagSafe/USB-C, résistance à la transpiration IP54.'
   },
   {
     title: 'AirPods Max – Vendor', category: 'iphone-apple', subcategory: 'restricted', brand: 'Apple', price: 9990,
-    image_url: `${IMG}/2025/08/9992_shopify_image_p_9f171fc5-a085-4aea-af9f-47af2da51174.png`, weight: 0.385, length: 18.73, width: 16.86, height: 8.34,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/airpods-max.jpg', weight: 0.385, length: 18.73, width: 16.86, height: 8.34,
     description: 'AirPods Max – Casque premium, réduction active du bruit, Audio spatial, puce H1 double, 20h autonomie, design aluminium anodisé, coussinets mémoire de forme, commande numérique couronne digitale.'
   },
   {
     title: 'iPad Pro – Vendor', category: 'iphone-apple', subcategory: 'computer', brand: 'Apple', price: 11990,
-    image_url: `${IMG}/2025/10/ipad-noir-1024x1024.png`, weight: 0.68, length: 28.06, width: 21.49, height: 0.64,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg', weight: 0.68, length: 28.06, width: 21.49, height: 0.64,
     description: 'iPad Pro 11" ou 13" – Écran Ultra Retina XDR Tandem OLED, puce M4, stockage jusqu’à 2 To, caméra 12 Mpx ultra grand-angle, Wi-Fi 6E, Thunderbolt/USB 4, compatible Apple Pencil Pro et Magic Keyboard.'
   },
   {
     title: 'Galaxy Book4 – Vendor', category: 'samsung', subcategory: 'computer', brand: 'Samsung', price: 24990,
     // Pas d'image ni de dimensions connues : a completer depuis l'administration.
     // (Ordinateur : frais de livraison forfaitaires, les dimensions n'entrent pas dans le calcul.)
-    image_url: null, weight: 0, length: 0, width: 0, height: 0,
+    image_url: 'https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg', weight: 0, length: 0, width: 0, height: 0,
     description: 'Samsung Galaxy Book4 – Ordinateur portable fin et léger, écran lumineux, autonomie journée complète.'
   }
 ];

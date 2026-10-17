@@ -2,7 +2,7 @@
 // de l'interface (HTML, CSS, JS, icones) pour un demarrage rapide.
 // Les appels /api/* ne sont JAMAIS mis en cache : prix, stock, commandes et
 // messages viennent toujours du serveur.
-const CACHE = 'ap-shell-v3';
+const CACHE = 'ap-shell-v7';
 const SHELL = ['/', '/index.html', '/css/app.css', '/js/app.bundle.js', '/js/boot-theme.js', '/img/favicon.svg', '/img/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

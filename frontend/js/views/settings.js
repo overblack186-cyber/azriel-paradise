@@ -5,7 +5,7 @@
 // pour un compte, ou localement pour un visiteur), sinon il est clairement
 // marque "Indisponible" — aucun bouton factice.
 import { get, post, put, patch, del, api } from '../api.js';
-import { state, emit, applyMe, refreshNotifications, loadInfo, clearSession } from '../store.js';
+import { state, emit, applyMe, refreshNotifications, loadInfo, clearSession, hasShop } from '../store.js';
 import { currentPrefs, savePrefs, resetDisplayPrefs, initPrefs } from '../prefs.js';
 import { html, raw, ic, esc, fmtDate, toast, toastError, busy, formData, showErrors, clearErrors, confirmDialog, openModal, passwordField, setTitle, avatarHtml, emptyState, backButton } from '../ui.js';
 import { go } from '../router.js';
@@ -23,7 +23,7 @@ const SECTIONS = [
   { id: 'help', title: 'Aide et assistance', sub: 'FAQ, support, signalement', icon: 'help' }
 ];
 
-const isSeller = () => state.user && state.user.role === 'seller';
+const isSeller = () => hasShop(state.user);
 const visibleSections = () => SECTIONS.filter(s => !s.sellerOnly || isSeller());
 const desktop = () => window.matchMedia('(min-width: 900px)').matches;
 
@@ -319,7 +319,7 @@ RENDER.privacy = async (body) => {
     <h2>Visibilité du profil</h2>
     <div class="settings-group">
       ${setting('Profil acheteur', 'Votre profil acheteur n’est jamais public : seuls vous et l’administration y avez accès.', html`<span class="status active">Privé</span>`)}
-      ${u.role === 'seller' ? setting('Boutique', `Le nom et la description de votre boutique (« ${u.shopName || ''} ») sont visibles sur vos produits.`, html`<a class="btn sm" href="#/settings/seller">Gérer</a>`) : ''}
+      ${hasShop(u) ? setting('Boutique', `Le nom et la description de votre boutique (« ${u.shopName || ''} ») sont visibles sur vos produits.`, html`<a class="btn sm" href="#/settings/seller">Gérer</a>`) : ''}
     </div>
     <h2>Consentements</h2>
     <div class="settings-group">
@@ -431,7 +431,7 @@ RENDER.favorites = async (body) => {
 // ============================================================ 8. Vendeur
 RENDER.seller = async (body) => {
   const u = state.user;
-  if (u.role !== 'seller') {
+  if (!hasShop(u)) {
     // Non-vendeur : demande d'ouverture de boutique (validee par un administrateur).
     if (u.role === 'admin') { body.innerHTML = String(emptyState({ iconName: 'store', title: 'Compte administrateur', text: 'Un compte administrateur ne peut pas ouvrir de boutique.' })); return; }
     if (u.sellerStatus === 'pending') { body.innerHTML = String(emptyState({ iconName: 'clock', title: 'Demande en cours d’examen', text: `Boutique « ${u.shopName || ''} ». Vous serez notifié dès qu’un administrateur aura validé votre demande.` })); return; }

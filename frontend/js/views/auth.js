@@ -1,7 +1,7 @@
 // Connexion (e-mail OU nom d'utilisateur), inscription, mot de passe oublie,
 // reinitialisation, et espace Profil.
 import { post, get } from '../api.js';
-import { state, afterLogin, clearSession, loadInfo } from '../store.js';
+import { state, afterLogin, clearSession, loadInfo, hasShop } from '../store.js';
 import { initPrefs } from '../prefs.js';
 import { html, ic, pageHead, passwordField, formData, showErrors, clearErrors, busy, toast, toastError, setTitle, avatarHtml, emptyState } from '../ui.js';
 import { go } from '../router.js';
@@ -187,9 +187,9 @@ export async function account(view) {
         <a class="stat plain-link" href="#/favorites"><div class="v">${state.favoriteIds.size}</div><div class="k">Favoris</div></a></div>
       <div class="list">
         ${u.role === 'admin' ? html`<a class="list-row" href="#/admin"><span class="lead">${ic('chart')}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
-        ${u.role === 'seller' ? html`<a class="list-row" href="#/seller"><span class="lead">${ic('store')}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || 'Ma boutique'}</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
+        ${hasShop(u) ? html`<a class="list-row" href="#/seller"><span class="lead">${ic('store')}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || 'Ma boutique'}</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
         <a class="list-row" href="#/messages"><span class="lead">${ic('chat')}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${ic('chev')}</span></a>
-        ${u.role === 'seller' ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic('eye')}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ''}</span><span class="chev">${ic('chev')}</span></a>` : ''}
+        ${hasShop(u) ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic('eye')}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ''}</span><span class="chev">${ic('chev')}</span></a>` : ''}
         <a class="list-row" href="#/orders"><span class="lead">${ic('box')}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${ic('chev')}</span></a>
         <a class="list-row" href="#/favorites"><span class="lead">${ic('heart')}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${ic('chev')}</span></a>
         <a class="list-row" href="#/notifications"><span class="lead">${ic('bell')}</span><span class="grow"><span class="title">Notifications</span>${state.unread ? html`<span class="sub sub-line">${state.unread} non lue(s)</span>` : ''}</span><span class="chev">${ic('chev')}</span></a>

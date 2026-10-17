@@ -1869,7 +1869,7 @@ async function favoriteIds(db, userId) {
   return (await db.query("select product_id from favorites where user_id = $1 order by id desc", [userId])).map((r) => r.product_id);
 }
 var PUBLIC_FILTER = `p.status = 'active' and (p.seller_id is null or exists (
-  select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role = 'seller' and not s.shop_closed))`;
+  select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role in ('seller', 'admin') and s.seller_status = 'approved' and not s.shop_closed))`;
 var SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username, u.shop_verified as seller_verified
   from products p left join profiles u on u.id = p.seller_id`;
 async function withImages(db, rows) {
@@ -2068,7 +2068,7 @@ var requireSeller = async (c, next) => {
   await requireAuth(c, async () => {
   });
   const u = c.get("user");
-  if (u.role !== "seller" || u.seller_status !== "approved") throw forbidden("Espace r\xE9serv\xE9 aux vendeurs approuv\xE9s.");
+  if (!["seller", "admin"].includes(u.role) || u.seller_status !== "approved") throw forbidden("Espace r\xE9serv\xE9 aux vendeurs approuv\xE9s.");
   return next();
 };
 async function securityHeaders(c, next) {
@@ -4924,7 +4924,7 @@ seller.delete("/products/:id/images/:imageId", async (c) => {
 seller.get("/orders", async (c) => c.json({ ok: true, orders: await listForSeller(c.get("db"), c.get("user").id) }));
 
 // src/routes/community.js
-var PUBLIC_SELLER = `s.role = 'seller' and s.seller_status = 'approved' and s.status = 'active' and not s.shop_closed`;
+var PUBLIC_SELLER = `s.role in ('seller', 'admin') and s.seller_status = 'approved' and s.status = 'active' and not s.shop_closed`;
 var like2 = (q) => `%${q.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
 var toPublicSeller = (s) => ({
   id: s.id,
@@ -5204,7 +5204,7 @@ admin.get("/users/:id", async (c) => {
     user: toPublicUser(user),
     activity,
     orders: (await listForUser(db, user.id)).slice(0, 20),
-    products: user.role === "seller" ? await productsBySeller(db, user.id) : [],
+    products: user.seller_status === "approved" ? await productsBySeller(db, user.id) : [],
     logs: await listAdminLogs(db, { targetType: "user", targetId: user.id, limit: 30 })
   });
 });

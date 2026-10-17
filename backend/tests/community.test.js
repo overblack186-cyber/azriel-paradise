@@ -151,3 +151,16 @@ test('inscription : choix acheteur ou vendeur ; le vendeur reste en attente de v
   assert.equal(b.user.sellerStatus, 'none');
   assert.equal(b.user.shopName, null);
 });
+
+test('un administrateur peut aussi tenir une boutique (vendeur + admin)', async () => {
+  const s = await registerUser(ctx, { username: 'VendeurAdmin', email: 'va@test.ci', password: 'motdepasse-solide', accountType: 'seller', shopName: 'Shopify store' });
+  await admin.patch(`/api/admin/users/${s.user.id}/seller`, { action: 'approve' });
+  const pid2 = (await s.client.post('/api/seller/products', { title: 'Produit de VendeurAdmin', category: 'sneakers', price: 9000, stock: 2 })).body.product.id;
+  // Promotion comme le script supabase/promouvoir-administrateur-vendeur.sql
+  await ctx.db.query("update profiles set role = 'admin' where id = $1", [s.user.id]);
+  assert.equal((await s.client.get('/api/admin/stats')).status, 200);
+  assert.equal((await s.client.get('/api/seller/products')).status, 200);
+  assert.equal((await s.client.post('/api/seller/products', { title: 'Second produit VA', category: 'sneakers', price: 9000, stock: 2 })).status, 201);
+  assert.ok((await ctx.client().get('/api/products')).body.products.some(p => p.id === pid2));
+  assert.ok((await ctx.client().get('/api/sellers')).body.sellers.some(x => x.shopName === 'Shopify store'));
+});

@@ -1,7 +1,7 @@
 // Espace vendeur (vendeurs approuves). Toutes les verifications de droits et
 // de propriete sont faites par le serveur ; l'interface ne fait qu'afficher.
 import { get, post, patch, del } from '../api.js';
-import { state, loadCategories } from '../store.js';
+import { state, loadCategories, hasShop } from '../store.js';
 import { html, raw, ic, fcfa, fmtDate, safeImg, toast, toastError, busy, formData, showErrors, clearErrors, confirmDialog, pageHead, emptyState, setTitle } from '../ui.js';
 import { go } from '../router.js';
 
@@ -11,7 +11,7 @@ export async function seller(view, params, query) {
   setTitle('Espace vendeur');
   const u = state.user;
   if (!u) { go('#/login?next=%23%2Fseller'); return; }
-  if (u.role !== 'seller') { go('#/settings/seller'); return; }
+  if (!hasShop(u)) { go('#/settings/seller'); return; }
   const tab = query.get('tab') || 'dashboard';
   view.innerHTML = String(html`${pageHead(u.shopName || 'Espace vendeur', '#/account')}
     ${u.shopClosed ? html`<div class="form-error">Votre boutique est fermée temporairement : vos produits sont masqués. <a href="#/settings/seller">Rouvrir</a></div>` : ''}
@@ -71,7 +71,7 @@ const TABS = {
 
 // ------------------------------------------------------ Formulaire produit
 export async function sellerProduct(view, { id }) {
-  if (!state.user || state.user.role !== 'seller') { go('#/seller'); return; }
+  if (!hasShop(state.user)) { go('#/seller'); return; }
   const isNew = id === 'new';
   const cats = await loadCategories();
   let p = { subcategory: 'ordinary', stock: 1, status: 'active' };

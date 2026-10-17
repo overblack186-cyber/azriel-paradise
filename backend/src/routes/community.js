@@ -9,7 +9,7 @@ import { requireAuth, rateLimit } from '../middleware.js';
 import { publicProducts, publicProduct } from '../repos.js';
 import { notify } from '../services/audit.js';
 
-const PUBLIC_SELLER = `s.role = 'seller' and s.seller_status = 'approved' and s.status = 'active' and not s.shop_closed`;
+const PUBLIC_SELLER = `s.role in ('seller', 'admin') and s.seller_status = 'approved' and s.status = 'active' and not s.shop_closed`;
 const like = (q) => `%${q.replace(/[%_\\]/g, m => '\\' + m)}%`;
 
 const toPublicSeller = (s) => ({

@@ -26,8 +26,8 @@ export function productCard(p) {
       <div class="thumb">${img ? html`<img src="${img}" alt="" loading="lazy" decoding="async">` : ic(categoryIcon(p))}</div>
       <div class="body">
         <h3>${p.title}</h3>
-        <div><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ''}</div>
-        ${p.seller ? html`<span class="small muted">${p.seller.shopName} ${verifiedBadge(p.seller.verified)}</span>` : ''}
+        <div class="price-row"><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ''}</div>
+        <span class="small muted card-seller">${p.seller ? html`${p.seller.shopName} ${verifiedBadge(p.seller.verified)}` : 'Azriel Paradise'}</span>
       </div>
     </a>
     <div class="badges">${out ? html`<span class="badge out">Rupture</span>` : html`<span class="badge stock">En stock</span>`}${p.old_price || p.is_promo ? html`<span class="badge promo">Promo</span>` : ''}</div>
@@ -104,7 +104,7 @@ export async function home(view, params, query) {
 
 export function footer() {
   return html`<footer class="site-footer">
-    <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a></nav>
+    <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/credits">Crédits photos</a></nav>
     Azriel Paradise © 2026 – Créé par Diakité Ismaël
   </footer>`;
 }

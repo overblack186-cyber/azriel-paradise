@@ -1,7 +1,7 @@
 // Point d'entree du frontend Azriel Paradise.
 import { hydrateIcons, icon } from './icons.js';
 import { onUnauthorized, post } from './api.js';
-import { state, subscribe, loadSession, clearSession, loadCategories, refreshNotifications, loadInfo } from './store.js';
+import { state, subscribe, loadSession, clearSession, loadCategories, refreshNotifications, loadInfo, hasShop } from './store.js';
 import { initPrefs } from './prefs.js';
 import { route, match, parseHash, go, back } from './router.js';
 import { html, raw, safeImg, initials, toast, esc } from './ui.js';
@@ -43,7 +43,7 @@ route('/boutique/:id', community.shopPage, { navKey: 'home' });
 route('/messages', community.inbox, { navKey: 'account' });
 route('/messages/:id', community.thread, { navKey: 'account' });
 route('/contact', community.contactTeam, { navKey: 'account' });
-route('/vendre', () => { go(state.user && state.user.role === 'seller' ? '#/seller/product/new' : state.user ? '#/settings/seller' : '#/login?next=%23%2Fvendre'); }, { navKey: 'sell' });
+route('/vendre', () => { go(hasShop(state.user) ? '#/seller/product/new' : state.user ? '#/settings/seller' : '#/login?next=%23%2Fvendre'); }, { navKey: 'sell' });
 
 const view = document.getElementById('view');
 let renderToken = 0;
@@ -139,7 +139,7 @@ function updateChrome() {
   }
   document.getElementById('msgBtn').hidden = !u;
   // Bouton + (style TikTok) : ajouter un produit, visible pour les vendeurs approuves.
-  document.getElementById('sellNav').hidden = !(u && u.role === 'seller');
+  document.getElementById('sellNav').hidden = !hasShop(u);
   const bell = document.getElementById('notifBtn');
   bell.hidden = !u;
   let dot = bell.querySelector('.dot-badge');

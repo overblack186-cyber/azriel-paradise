@@ -92,7 +92,8 @@ export const requireAdmin = async (c, next) => {
 export const requireSeller = async (c, next) => {
   await requireAuth(c, async () => {});
   const u = c.get('user');
-  if (u.role !== 'seller' || u.seller_status !== 'approved') throw forbidden('Espace réservé aux vendeurs approuvés.');
+  // Un administrateur peut aussi tenir une boutique (seller_status approuve).
+  if (!['seller', 'admin'].includes(u.role) || u.seller_status !== 'approved') throw forbidden('Espace réservé aux vendeurs approuvés.');
   return next();
 };
 

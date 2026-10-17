@@ -6,7 +6,17 @@ import { footer } from './shop.js';
 
 const DRAFT = html`<p class="small muted">Document de base à faire valider par un professionnel du droit (mentions légales, identité de l’éditeur, droit applicable).</p>`;
 
+const CREDITS = [["MacBook Pro M4","MacBook Pro (16-inch, M4 Pro, Silver).jpg","AzureSaturn","CC0"],["iPhone 16 Pro Max","IPhone 16 Pro Max Desert Titanium Rear.png","Padgriffin","CC BY 4.0"],["iPhone 16 Pro","IPhone 16 Pro series.jpg","Jakub CA","CC BY 4.0"],["iPhone 16","Back view of iPhone 16 Ultramarine.jpg","メイド理世","CC BY-SA 4.0"],["iPhone 15 Pro Max","IPhone Pro (Max).jpg","Ka Kit Pang","CC BY-SA 4.0"],["iPhone 15 Pro","Apple iPhone 15 Pro.jpg","IPHONE 15","CC BY-SA 4.0"],["iPhone 15","Back of iPhone 15.jpg","ThePhotoGraphIc","CC BY-SA 4.0"],["AirPods Pro","AirPods Pro (2nd generation).jpg","Hajoon0102","CC BY-SA 4.0"],["AirPods Max","Apple airpods max with case.jpg","Arne Müseler","CC BY-SA 3.0 DE"],["iPad Pro","M4 iPad Pro series - 1.jpg","Kyu3a","CC BY-SA 4.0"],["Galaxy Book4","Samsung Galaxy Book.jpg","Ben Miller","CC BY 2.0"]];
+
 export function legal(view, { page }) {
+  if (page === 'credits') {
+    setTitle('Crédits photos');
+    view.innerHTML = String(html`${pageHead('Crédits photos', '#/about')}<div class="card narrow product-desc">
+      <p>Photos de produits issues de Wikimedia Commons, sous licences libres, recadrées au format carré.</p>
+      <ul>${CREDITS.map(([p, file, author, lic]) => html`<li><strong>${p}</strong> – <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}" target="_blank" rel="noopener">${author}</a>, ${lic}</li>`)}</ul>
+    </div>${footer()}`);
+    return;
+  }
   if (page === 'privacy') {
     setTitle('Confidentialité');
     view.innerHTML = String(html`${pageHead('Politique de confidentialité', '#/settings/privacy')}<div class="card narrow product-desc">${DRAFT}
