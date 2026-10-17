@@ -3,3 +3,4 @@
 .netlify/
 backend/.wrangler*/
 node_modules/
+variables-netlify.env

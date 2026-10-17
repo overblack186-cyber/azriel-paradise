@@ -17,6 +17,11 @@ const ENV_KEYS = [
 function readEnv() {
   const env = {};
   for (const k of ENV_KEYS) if (process.env[k] !== undefined) env[k] = process.env[k];
+  // Extension officielle "Supabase" de Netlify : elle cree SUPABASE_DATABASE_URL, qui
+  // contient selon les cas l'adresse du projet (https://...) ou une connexion postgres://.
+  const extra = process.env.SUPABASE_DATABASE_URL;
+  if (extra && !env.SUPABASE_URL && /^https:\/\//.test(extra)) env.SUPABASE_URL = extra;
+  if (extra && !env.DATABASE_URL && /^postgres(ql)?:\/\//.test(extra)) env.DATABASE_URL = extra;
   // Adresse publique fournie automatiquement par Netlify si PUBLIC_URL n'est pas defini.
   if (!env.PUBLIC_URL && process.env.URL) env.PUBLIC_URL = process.env.URL;
   return env;

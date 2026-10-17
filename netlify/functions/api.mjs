@@ -7675,6 +7675,9 @@ var ENV_KEYS = [
 function readEnv() {
   const env = {};
   for (const k of ENV_KEYS) if (process.env[k] !== void 0) env[k] = process.env[k];
+  const extra = process.env.SUPABASE_DATABASE_URL;
+  if (extra && !env.SUPABASE_URL && /^https:\/\//.test(extra)) env.SUPABASE_URL = extra;
+  if (extra && !env.DATABASE_URL && /^postgres(ql)?:\/\//.test(extra)) env.DATABASE_URL = extra;
   if (!env.PUBLIC_URL && process.env.URL) env.PUBLIC_URL = process.env.URL;
   return env;
 }
