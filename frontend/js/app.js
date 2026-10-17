@@ -48,6 +48,22 @@ route('/vendre', () => { go(state.user && state.user.role === 'seller' ? '#/sell
 const view = document.getElementById('view');
 let renderToken = 0;
 
+// Barre de chargement discrete en haut de l'ecran pendant le changement de page.
+// Elle n'apparait qu'au-dela de 150 ms : aucun clignotement sur les pages rapides.
+const loader = document.getElementById('pageLoader');
+let loaderTimer = null;
+function startLoading() {
+  clearTimeout(loaderTimer);
+  loader.classList.remove('done');
+  loaderTimer = setTimeout(() => loader.classList.add('on'), 150);
+}
+function stopLoading() {
+  clearTimeout(loaderTimer);
+  if (!loader.classList.contains('on')) return;
+  loader.classList.add('done');
+  loaderTimer = setTimeout(() => loader.classList.remove('on', 'done'), 350);
+}
+
 async function render() {
   const { path, query } = parseHash();
   const r = match(path);
@@ -60,12 +76,14 @@ async function render() {
     if (r && a.dataset.nav === r.navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   if (!r) {
+    stopLoading();
     view.innerHTML = String(html`<div class="empty-state"><h2>Page introuvable</h2><p>Cette adresse n’existe pas.</p><a class="btn primary" href="#/">Retour à l’accueil</a></div>`);
     return;
   }
   view.classList.remove('view-enter');
   void view.offsetWidth;
   view.classList.add('view-enter');
+  startLoading();
   try {
     await r.handler(view, r.params, query);
   } catch (e) {
@@ -74,6 +92,7 @@ async function render() {
     view.innerHTML = String(html`<div class="empty-state"><h2>Un problème est survenu</h2><p>${e.message || 'Réessayez dans un instant.'}</p><a class="btn primary" href="#/">Accueil</a></div>`);
   }
   if (token !== renderToken) return;
+  stopLoading();
   hydrateIcons(view);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   // Accessibilite : focus sur le contenu apres navigation (sauf premier affichage)

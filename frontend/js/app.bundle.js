@@ -3663,6 +3663,19 @@ Preuve de paiement Wave jointe.`);
   }, { navKey: "sell" });
   var view = document.getElementById("view");
   var renderToken = 0;
+  var loader = document.getElementById("pageLoader");
+  var loaderTimer = null;
+  function startLoading() {
+    clearTimeout(loaderTimer);
+    loader.classList.remove("done");
+    loaderTimer = setTimeout(() => loader.classList.add("on"), 150);
+  }
+  function stopLoading() {
+    clearTimeout(loaderTimer);
+    if (!loader.classList.contains("on")) return;
+    loader.classList.add("done");
+    loaderTimer = setTimeout(() => loader.classList.remove("on", "done"), 350);
+  }
   async function render2() {
     const { path, query } = parseHash();
     const r = match(path);
@@ -3675,12 +3688,14 @@ Preuve de paiement Wave jointe.`);
       else a.removeAttribute("aria-current");
     });
     if (!r) {
+      stopLoading();
       view.innerHTML = String(html`<div class="empty-state"><h2>Page introuvable</h2><p>Cette adresse n’existe pas.</p><a class="btn primary" href="#/">Retour à l’accueil</a></div>`);
       return;
     }
     view.classList.remove("view-enter");
     void view.offsetWidth;
     view.classList.add("view-enter");
+    startLoading();
     try {
       await r.handler(view, r.params, query);
     } catch (e) {
@@ -3689,6 +3704,7 @@ Preuve de paiement Wave jointe.`);
       view.innerHTML = String(html`<div class="empty-state"><h2>Un problème est survenu</h2><p>${e.message || "Réessayez dans un instant."}</p><a class="btn primary" href="#/">Accueil</a></div>`);
     }
     if (token !== renderToken) return;
+    stopLoading();
     hydrateIcons(view);
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
     if (rendered) view.focus({ preventScroll: true });
