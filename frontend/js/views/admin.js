@@ -4,6 +4,7 @@ import { get, post, patch, del } from '../api.js';
 import { state, loadCategories } from '../store.js';
 import { html, raw, ic, fcfa, fmtDate, safeImg, toast, toastError, busy, formData, showErrors, clearErrors, confirmDialog, openModal, pageHead, emptyState, setTitle } from '../ui.js';
 import { go } from '../router.js';
+import { bubble } from './community.js';
 
 const ROLE = { buyer: 'Acheteur', seller: 'Vendeur', admin: 'Administrateur' };
 const USTATUS = { active: 'Actif', suspended: 'Suspendu', banned: 'Banni' };
@@ -12,7 +13,7 @@ const PSTATUS = { active: 'Publié', hidden: 'Masqué', blocked: 'Bloqué', remo
 const OSTATUS = { pending_payment: 'En attente de paiement', paid: 'Payée', processing: 'En préparation', shipped: 'Expédiée', delivered: 'Livrée', cancelled: 'Annulée' };
 const NEXT = { paid: ['processing', 'cancelled'], processing: ['shipped', 'cancelled'], shipped: ['delivered'], pending_payment: ['cancelled'] };
 
-const TABS = [['overview', 'Vue d’ensemble'], ['users', 'Utilisateurs'], ['products', 'Produits'], ['orders', 'Commandes'], ['categories', 'Catégories'], ['reports', 'Signalements'], ['payments', 'Paiements'], ['logs', 'Journal']];
+const TABS = [['overview', 'Vue d’ensemble'], ['users', 'Utilisateurs'], ['products', 'Produits'], ['messages', 'Messages'], ['orders', 'Commandes'], ['categories', 'Catégories'], ['reports', 'Signalements'], ['payments', 'Paiements'], ['logs', 'Journal']];
 
 export async function admin(view, params, query) {
   setTitle('Administration');
@@ -33,6 +34,86 @@ export async function admin(view, params, query) {
 }
 
 const RENDER = {};
+
+// Messagerie : support (utilisateurs <-> equipe) et moderation des conversations acheteur-vendeur.
+RENDER.messages = async (body, query) => {
+  const kind = query.get('kind') === 'shop' ? 'shop' : 'support';
+  const open = query.get('c');
+  body.innerHTML = String(html`<div class="segmented mt-8" role="group" aria-label="Type de conversation">
+      <button type="button" data-kind="support" aria-pressed="${kind === 'support'}">Support (écrits à l’équipe)</button>
+      <button type="button" data-kind="shop" aria-pressed="${kind === 'shop'}">Acheteurs ↔ vendeurs</button>
+    </div>
+    <p class="small muted">${kind === 'support' ? 'Les messages que les acheteurs et vendeurs envoient à l’équipe. Tous les administrateurs les voient et peuvent répondre.' : 'Lecture seule, pour vérifier les échanges en cas de signalement. Pour intervenir, écrivez à l’utilisateur depuis sa fiche.'}</p>
+    <div id="convList"><div class="skeleton"></div></div>`);
+  body.querySelectorAll('[data-kind]').forEach(b => b.addEventListener('click', () => go(`#/admin?tab=messages&kind=${b.dataset.kind}`)));
+  const { conversations } = await get(`/api/admin/conversations?kind=${kind}`);
+  const box = body.querySelector('#convList');
+  box.innerHTML = conversations.length ? String(html`<div class="list">${conversations.map(c => html`<button class="list-row" type="button" data-conv="${c.id}">
+      <span class="lead">${ic(c.kind === 'support' ? 'help' : 'chat')}</span>
+      <span class="grow"><span class="title">${c.kind === 'support' ? html`${c.buyer.username} <span class="small muted">(${ROLE[c.buyer.role]})</span>` : html`${c.buyer.username} → ${c.seller.shopName || c.seller.username}`}${c.unread ? html` <span class="status open">${c.unread} nouveau(x)</span>` : ''}</span>
+        <span class="sub sub-line">${(c.lastMessage || '').slice(0, 100)}</span><span class="sub sub-line">${fmtDate(c.lastMessageAt)} · ${c.total} message(s)</span></span>
+      <span class="chev">${ic('chev')}</span></button>`)}</div>`)
+    : String(emptyState({ iconName: 'chat', title: 'Aucune conversation', text: kind === 'support' ? 'Aucun utilisateur n’a encore écrit à l’équipe.' : 'Aucun échange entre acheteurs et vendeurs pour le moment.' }));
+  box.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => openConversation(Number(b.dataset.conv))));
+  if (open) openConversation(Number(open));
+};
+
+async function openConversation(id) {
+  let r;
+  try { r = await get(`/api/admin/conversations/${id}`); } catch (e) { toastError(e); return; }
+  const c = r.conversation;
+  const title = c.kind === 'support' ? `Support – ${c.other.name}` : `${c.participants.buyer.username} → ${c.participants.seller.shopName || c.participants.seller.username}`;
+  const m = openModal(html`<h2>${title}</h2>
+    <div class="chat chat-modal">${r.messages.map(msg => bubble(msg, true))}</div>
+    ${c.kind === 'support' ? html`<form class="chat-form" novalidate>
+        <label class="sr-only" for="admReply">Réponse</label>
+        <textarea id="admReply" class="input" maxlength="2000" rows="2" placeholder="Répondre au nom de l’équipe…" required></textarea>
+        <button class="btn primary" type="submit">${ic('chat')} Envoyer</button>
+      </form>` : html`<p class="small muted">Lecture seule.</p>`}
+    <div class="modal-actions"><button type="button" class="btn" data-close>Fermer</button></div>`, { label: title });
+  const chat = m.el.querySelector('.chat');
+  chat.lastElementChild?.scrollIntoView({ block: 'end' });
+  const form = m.el.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = form.querySelector('textarea');
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    busy(form.querySelector('[type=submit]'), async () => {
+      try {
+        const { message } = await post(`/api/admin/conversations/${id}`, { body: text });
+        chat.insertAdjacentHTML('beforeend', String(bubble({ mine: true, team: true, author: 'Vous (équipe)', body: message.body, createdAt: message.created_at }, true)));
+        input.value = '';
+        chat.lastElementChild.scrollIntoView({ block: 'end' });
+      } catch (err) { toastError(err); }
+    });
+  });
+}
+
+/** Ecrire a un utilisateur au nom de l'equipe (certification, probleme signale...). */
+function writeToUser(u) {
+  const m = openModal(html`<h2>Écrire à ${u.username}</h2>
+    <p class="muted small">Le message arrive dans sa messagerie, signé « Équipe Azriel Paradise ». Il pourra vous répondre au même endroit.</p>
+    <form class="stack" novalidate>
+      <div class="field"><label for="wuBody">Message</label><textarea id="wuBody" maxlength="2000" required></textarea></div>
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${ic('chat')} Envoyer</button></div>
+    </form>`, { label: `Écrire à ${u.username}` });
+  const form = m.el.querySelector('form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = form.querySelector('textarea').value.trim();
+    if (!text) { form.querySelector('textarea').focus(); return; }
+    busy(form.querySelector('[type=submit]'), async () => {
+      try {
+        const r = await post(`/api/admin/users/${u.id}/message`, { body: text });
+        m.close();
+        toast('Message envoyé');
+        go(`#/admin?tab=messages&kind=support&c=${r.conversationId}`);
+      } catch (err) { toastError(err); }
+    });
+  });
+}
 
 RENDER.overview = async (body) => {
   const s = await get('/api/admin/stats');
@@ -96,7 +177,7 @@ async function userModal(id, refresh) {
   const m = openModal(html`
     <div class="row"><h2 class="grow-1">${u.username}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${ic('x')}</button></div>
     <p class="small muted">${u.name || ''} · ${u.email || 'sans e-mail'} · ${u.phone || 'sans téléphone'}</p>
-    <div class="row"><span class="status">${ROLE[u.role]}</span><span class="status ${u.status}">${USTATUS[u.status]}</span>${u.sellerStatus !== 'none' ? html`<span class="status ${u.sellerStatus}">Vendeur : ${SELLER[u.sellerStatus]}</span>` : ''}</div>
+    <div class="row"><span class="status">${ROLE[u.role]}</span><span class="status ${u.status}">${USTATUS[u.status]}</span>${u.sellerStatus !== 'none' ? html`<span class="status ${u.sellerStatus}">Vendeur : ${SELLER[u.sellerStatus]}</span>` : ''}${u.shopVerified ? html`<span class="badge verified">Certifié</span>` : ''}</div>
     ${u.statusReason ? html`<p class="small">Motif : ${u.statusReason}${u.suspendedUntil ? ' · jusqu’au ' + fmtDate(u.suspendedUntil) : ''}</p>` : ''}
     ${u.shopName ? html`<p class="small">Boutique : <strong>${u.shopName}</strong>${u.shopDescription ? ' – ' + u.shopDescription : ''}</p>` : ''}
     <div class="stats my-12">
@@ -111,7 +192,8 @@ async function userModal(id, refresh) {
       <div class="row">
         ${u.sellerStatus === 'pending' ? html`<button class="btn sm success" data-act="seller-approve">Approuver le vendeur</button><button class="btn sm" data-act="seller-reject">Refuser</button>` : ''}
         ${['rejected', 'revoked'].includes(u.sellerStatus) ? html`<button class="btn sm" data-act="seller-approve">Rétablir vendeur</button>` : ''}
-        ${u.role === 'seller' ? html`<button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>` : ''}
+        ${u.role === 'seller' ? html`<button class="btn sm ${u.shopVerified ? '' : 'success'}" data-act="${u.shopVerified ? 'unverify' : 'verify'}">${u.shopVerified ? 'Retirer la certification' : 'Certifier le vendeur'}</button><button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>` : ''}
+        <button class="btn sm" data-act="message">${ic('chat')} Écrire</button>
         ${u.status !== 'active' ? html`<button class="btn sm success" data-act="activate">Réactiver</button>` : ''}
         ${u.status === 'active' ? html`<button class="btn sm" data-act="suspend">Suspendre</button>` : ''}
         ${u.status !== 'banned' ? html`<button class="btn sm danger" data-act="ban">Bannir</button>` : ''}
@@ -125,7 +207,9 @@ async function userModal(id, refresh) {
   m.el.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
     const act = b.dataset.act;
     try {
+      if (act === 'message') { m.close(); writeToUser(u); return; }
       if (act === 'seller-approve') await patch(`/api/admin/users/${id}/seller`, { action: 'approve' });
+      else if (act === 'verify' || act === 'unverify') await patch(`/api/admin/users/${id}/verified`, { verified: act === 'verify' });
       else if (act === 'seller-reject' || act === 'seller-revoke') {
         const c = await confirmDialog({ title: act === 'seller-reject' ? 'Refuser la demande vendeur ?' : 'Retirer les droits vendeur ?', message: act === 'seller-revoke' ? 'Ses produits seront masqués du catalogue.' : 'L’utilisateur sera notifié.', withReason: true, confirmLabel: 'Confirmer', danger: true });
         if (!c) return;

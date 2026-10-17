@@ -11,6 +11,8 @@ import { settings } from './views/settings.js';
 import { seller, sellerProduct } from './views/seller.js';
 import { admin } from './views/admin.js';
 import { legal } from './views/legal.js';
+import * as community from './views/community.js';
+import { initInstall, installButtonHtml } from './install.js';
 import { OFFLINE } from './offline.js';
 
 // ----------------------------------------------------------------- Routes
@@ -36,6 +38,12 @@ route('/seller', seller, { navKey: 'account' });
 route('/seller/product/:id', sellerProduct, { navKey: 'account' });
 route('/admin', admin, { navKey: 'account' });
 route('/legal/:page', legal, { navKey: 'account' });
+route('/vendeurs', community.sellersPage, { navKey: 'home' });
+route('/boutique/:id', community.shopPage, { navKey: 'home' });
+route('/messages', community.inbox, { navKey: 'account' });
+route('/messages/:id', community.thread, { navKey: 'account' });
+route('/contact', community.contactTeam, { navKey: 'account' });
+route('/vendre', () => { go(state.user && state.user.role === 'seller' ? '#/seller/product/new' : state.user ? '#/settings/seller' : '#/login?next=%23%2Fvendre'); }, { navKey: 'sell' });
 
 const view = document.getElementById('view');
 let renderToken = 0;
@@ -110,6 +118,9 @@ function updateChrome() {
   } else {
     iconBox.innerHTML = icon('user');
   }
+  document.getElementById('msgBtn').hidden = !u;
+  // Bouton + (style TikTok) : ajouter un produit, visible pour les vendeurs approuves.
+  document.getElementById('sellNav').hidden = !(u && u.role === 'seller');
   const bell = document.getElementById('notifBtn');
   bell.hidden = !u;
   let dot = bell.querySelector('.dot-badge');
@@ -136,6 +147,9 @@ async function openMenu() {
     <a class="list-row" href="#/">${raw(icon('home'))}<span class="grow title">Accueil</span></a>
     ${cats.map(c => html`<a class="list-row" href="#/?cat=${c.slug}"><span class="grow title">${c.name}</span><span class="chev">${raw(icon('chev'))}</span></a>`)}
     <a class="list-row" href="#/?cat=promo"><span class="grow title">Promotions</span><span class="chev">${raw(icon('chev'))}</span></a>
+    <a class="list-row" href="#/vendeurs">${raw(icon('store'))}<span class="grow title">Vendeurs et boutiques</span><span class="chev">${raw(icon('chev'))}</span></a>
+    ${state.user ? html`<a class="list-row" href="#/messages">${raw(icon('chat'))}<span class="grow title">Messages</span></a>` : ''}
+    ${raw(installButtonHtml())}
     <a class="list-row" href="#/about"><span class="grow title">À propos</span></a>
     <a class="list-row" href="#/settings/help"><span class="grow title">Aide et assistance</span></a>
     ${wa ? html`<a class="list-row" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, '')}?text=${encodeURIComponent('Bonjour Azriel Paradise !')}"><span class="grow title">Contactez-nous sur WhatsApp</span></a>` : ''}
@@ -216,6 +230,7 @@ async function start() {
   }
   hydrateIcons(document);
   initPrefs();
+  initInstall();
   // Ecran de demarrage "AP" de l'ancienne page : une fois par session, 1,2 s
   // maximum, jamais si les animations sont reduites. Independant du chargement.
   const splash = document.getElementById('splash');

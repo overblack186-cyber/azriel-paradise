@@ -49,22 +49,38 @@ export function register(view, params, query) {
   view.innerHTML = String(html`<div class="auth-wrap">
     ${pageHead('Créer un compte', '#/login')}
     <form class="card" id="regForm" novalidate>
+      <fieldset class="field account-type"><legend>Je m’inscris en tant que</legend>
+        <label class="type-card"><input type="radio" name="accountType" value="buyer" checked><span>${ic('bag')}<strong>Acheteur</strong><span class="small muted">J’achète des produits</span></span></label>
+        <label class="type-card"><input type="radio" name="accountType" value="seller"><span>${ic('store')}<strong>Vendeur</strong><span class="small muted">Je vends mes produits</span></span></label>
+      </fieldset>
+      <div id="shopFields" hidden>
+        <div class="field"><label for="shopName">Nom de votre boutique</label><input id="shopName" name="shopName" maxlength="80"></div>
+        <div class="field"><label for="shopDescription">Ce que vous vendez (facultatif)</label><textarea id="shopDescription" name="shopDescription" maxlength="1000"></textarea></div>
+      </div>
       <div class="field"><label for="username">Nom d’utilisateur</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30">
         <span class="hint">3 à 30 caractères : lettres, chiffres, point, tiret.</span></div>
       <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="phone">Téléphone (facultatif)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+225 01 02 03 04 05"></div>
       ${passwordField({ name: 'password', label: 'Mot de passe (8 caractères minimum)', autocomplete: 'new-password', minlength: 8 })}
       <button class="btn primary block" type="submit">Créer mon compte</button>
-      <p class="small muted center">Vous créez un compte acheteur. Pour vendre, faites une demande depuis votre profil après inscription.</p>
+      <p class="small muted center" id="typeHint">Vous pourrez aussi devenir vendeur plus tard depuis votre profil.</p>
     </form></div>`);
   const form = view.querySelector('#regForm');
   form.username.focus();
+  const shopBox = form.querySelector('#shopFields');
+  form.querySelectorAll('[name=accountType]').forEach(r => r.addEventListener('change', () => {
+    const seller = form.querySelector('[name=accountType]:checked').value === 'seller';
+    shopBox.hidden = !seller;
+    form.querySelector('#typeHint').textContent = seller ? 'Votre boutique sera ouverte dès qu’un administrateur aura validé votre demande. Vous pourrez acheter en attendant.' : 'Vous pourrez aussi devenir vendeur plus tard depuis votre profil.';
+  }));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     busy(form.querySelector('[type=submit]'), async () => {
       clearErrors(form);
       const data = formData(form);
       if (!data.phone) delete data.phone;
+      if (data.accountType !== 'seller') { delete data.shopName; delete data.shopDescription; }
+      else if (!data.shopDescription) delete data.shopDescription;
       try {
         const me = await post('/api/auth/register', data);
         if (me.needsConfirmation) {
@@ -152,6 +168,7 @@ export async function account(view) {
         action: html`<a class="btn primary" href="#/login">Se connecter</a><a class="btn" href="#/register">Créer un compte</a>` })}
       <div class="list narrow">
         <a class="list-row" href="#/settings"><span class="lead">${ic('settings')}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Apparence, accessibilité, aide</span></span><span class="chev">${ic('chev')}</span></a>
+        ${u.role !== 'admin' ? html`<a class="list-row" href="#/contact"><span class="lead">${ic('help')}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
         <a class="list-row" href="#/help"><span class="lead">${ic('help')}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${ic('chev')}</span></a>
       </div>`);
     return;
@@ -171,6 +188,8 @@ export async function account(view) {
       <div class="list">
         ${u.role === 'admin' ? html`<a class="list-row" href="#/admin"><span class="lead">${ic('chart')}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
         ${u.role === 'seller' ? html`<a class="list-row" href="#/seller"><span class="lead">${ic('store')}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || 'Ma boutique'}</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
+        <a class="list-row" href="#/messages"><span class="lead">${ic('chat')}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${ic('chev')}</span></a>
+        ${u.role === 'seller' ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic('eye')}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ''}</span><span class="chev">${ic('chev')}</span></a>` : ''}
         <a class="list-row" href="#/orders"><span class="lead">${ic('box')}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${ic('chev')}</span></a>
         <a class="list-row" href="#/favorites"><span class="lead">${ic('heart')}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${ic('chev')}</span></a>
         <a class="list-row" href="#/notifications"><span class="lead">${ic('bell')}</span><span class="grow"><span class="title">Notifications</span>${state.unread ? html`<span class="sub sub-line">${state.unread} non lue(s)</span>` : ''}</span><span class="chev">${ic('chev')}</span></a>

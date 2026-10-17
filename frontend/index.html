@@ -7,6 +7,12 @@
   <meta name="description" content="Azriel Paradise – votre passerelle vers les meilleurs fournisseurs. Paiement via Wave, livraison en Côte d’Ivoire.">
   <title>Azriel Paradise – Fournisseurs</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Azriel Paradise">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="css/app.css">
   <!-- Applique le theme enregistre AVANT l'affichage (evite un flash de couleur). -->
   <script src="js/boot-theme.js"></script>
@@ -23,6 +29,7 @@
       </div>
       <a class="logo" href="#/">Azriel Paradise</a>
       <div class="header-actions">
+        <a class="icon-btn" id="msgBtn" href="#/messages" aria-label="Messages" data-icon="chat" hidden></a>
         <a class="icon-btn" id="notifBtn" href="#/notifications" aria-label="Notifications" data-icon="bell" hidden></a>
         <a class="icon-btn bordered" id="searchBtn" href="#/search" aria-label="Rechercher" data-icon="search"></a>
       </div>
@@ -34,6 +41,7 @@
   <nav class="bottom-nav" aria-label="Navigation principale">
     <a class="nav-item" href="#/" data-nav="home" aria-label="Accueil"><span data-icon="home"></span><span class="lbl">Accueil</span></a>
     <a class="nav-item" href="#/favorites" data-nav="favorites" aria-label="Favoris"><span data-icon="heart"></span><span class="lbl">Favoris</span></a>
+    <a class="nav-item nav-plus" href="#/vendre" data-nav="sell" id="sellNav" aria-label="Ajouter un produit" hidden><span class="plus-pill" data-icon="plus"></span><span class="lbl">Vendre</span></a>
     <a class="nav-item" href="#/cart" data-nav="cart" aria-label="Panier" id="cartNav"><span data-icon="cart"></span><span class="lbl">Panier</span><span class="count" id="cartCount" hidden>0</span></a>
     <a class="nav-item" href="#/account" data-nav="account" id="profileNav"><span id="profileNavIcon" data-icon="user"></span><span class="lbl">Profil</span></a>
   </nav>

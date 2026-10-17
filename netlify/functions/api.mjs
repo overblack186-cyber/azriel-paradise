@@ -1750,6 +1750,7 @@ function toPublicUser(u) {
     shopEmail: u.shop_email || null,
     shopLogoUrl: u.shop_logo_url || null,
     shopClosed: !!u.shop_closed,
+    shopVerified: !!u.shop_verified,
     shopPreparationDays: u.shop_preparation_days ?? null,
     preferredDelivery: u.preferred_delivery || null,
     lastLoginAt: u.last_login_at || null,
@@ -1780,6 +1781,7 @@ var PROFILE_COLUMNS = [
   "shop_logo_url",
   "shop_closed",
   "shop_preparation_days",
+  "shop_verified",
   "role",
   "seller_status",
   "status",
@@ -1868,7 +1870,7 @@ async function favoriteIds(db, userId) {
 }
 var PUBLIC_FILTER = `p.status = 'active' and (p.seller_id is null or exists (
   select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role = 'seller' and not s.shop_closed))`;
-var SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username
+var SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username, u.shop_verified as seller_verified
   from products p left join profiles u on u.id = p.seller_id`;
 async function withImages(db, rows) {
   if (!rows.length) return [];
@@ -1883,13 +1885,13 @@ async function withImages(db, rows) {
     (map[i.product_id] = map[i.product_id] || []).push({ id: i.id, url: i.url });
   });
   return rows.map((r) => {
-    const { seller_shop, seller_username, ...p } = r;
+    const { seller_shop, seller_username, seller_verified, ...p } = r;
     return {
       ...p,
       is_promo: p.is_promo ? 1 : 0,
       in_stock: p.stock > 0 ? 1 : 0,
       images: map[r.id] || (r.image_url ? [{ id: null, url: r.image_url }] : []),
-      seller: r.seller_id ? { id: r.seller_id, shopName: seller_shop || seller_username } : null
+      seller: r.seller_id ? { id: r.seller_id, shopName: seller_shop || seller_username, verified: !!seller_verified } : null
     };
   });
 }
@@ -3795,8 +3797,13 @@ auth.post("/register", rateLimit({ windowMs: 36e5, max: 15 }), async (c) => {
     username: v.string({ min: 3, max: 30, pattern: USERNAME_RE, label: "3 \xE0 30 caract\xE8res : lettres, chiffres, point, tiret ou tiret bas." }),
     email: v.string({ max: 254, pattern: EMAIL_RE, label: "Adresse e-mail invalide.", lower: true }),
     password: PASSWORD_RULE,
-    phone: v.string({ max: 20, pattern: PHONE_RE, optional: true, label: "Num\xE9ro invalide (8 \xE0 20 chiffres)." })
+    phone: v.string({ max: 20, pattern: PHONE_RE, optional: true, label: "Num\xE9ro invalide (8 \xE0 20 chiffres)." }),
+    accountType: v.string({ oneOf: ["buyer", "seller"], optional: true }),
+    shopName: v.string({ min: 2, max: 80, optional: true }),
+    shopDescription: v.string({ max: 1e3, optional: true })
   });
+  const wantsShop = data.accountType === "seller";
+  if (wantsShop && !data.shopName) throw badRequest("Indiquez le nom de votre boutique.", { shopName: "Nom de boutique requis (2 caract\xE8res minimum)." });
   const fields = {};
   const [u1] = await db.query("select 1 from profiles where lower(username) = lower($1)", [data.username]);
   if (u1) fields.username = "Ce nom d\u2019utilisateur est d\xE9j\xE0 pris.";
@@ -3813,8 +3820,8 @@ auth.post("/register", rateLimit({ windowMs: 36e5, max: 15 }), async (c) => {
   try {
     await db.tx(async (tx) => {
       await tx.query(
-        "insert into profiles (id, username, email, phone, role) values ($1, $2, $3, $4, $5)",
-        [res.userId, data.username, data.email, data.phone || null, "buyer"]
+        "insert into profiles (id, username, email, phone, role, seller_status, shop_name, shop_description) values ($1, $2, $3, $4, $5, $6, $7, $8)",
+        [res.userId, data.username, data.email, data.phone || null, "buyer", wantsShop ? "pending" : "none", wantsShop ? data.shopName : null, wantsShop ? data.shopDescription || null : null]
       );
       await tx.query("insert into user_preferences (user_id) values ($1) on conflict do nothing", [res.userId]);
     });
@@ -3823,6 +3830,11 @@ auth.post("/register", rateLimit({ windowMs: 36e5, max: 15 }), async (c) => {
     });
     if (e && e.code === "23505") throw new HttpError(409, "Compte d\xE9j\xE0 existant.", "ALREADY_EXISTS", { username: "Ce nom d\u2019utilisateur est d\xE9j\xE0 pris." });
     throw e;
+  }
+  if (wantsShop) {
+    for (const a of await db.query("select id from profiles where role = 'admin' and status = 'active'")) {
+      await notify(db, a.id, { type: "seller", title: "Nouvelle demande vendeur", body: `${data.username} \u2013 boutique \xAB ${data.shopName} \xBB`, link: "#/admin?tab=users&sellerStatus=pending" });
+    }
   }
   if (!res.session) {
     return c.json({ ok: true, needsConfirmation: true, message: "Compte cr\xE9\xE9. Ouvrez l\u2019e-mail de confirmation que nous venons de vous envoyer pour activer votre compte." }, 201);
@@ -4212,11 +4224,11 @@ async function applyStatus(tx, order, toStatus, { by, source, note }) {
   }
   if (toStatus === "paid") {
     await tx.query("update orders set status = 'paid', payment_status = 'paid', paid_at = now(), updated_at = now() where id = $1", [order.id]);
-    const sellers = await tx.query(
+    const sellers2 = await tx.query(
       "select seller_id, sum(unit_price * quantity)::float8 as amount, sum(quantity)::int as qty from order_items where order_id = $1 and seller_id is not null group by seller_id",
       [order.id]
     );
-    for (const s of sellers) {
+    for (const s of sellers2) {
       await notify(tx, s.seller_id, { type: "seller_sale", title: `Nouvelle vente pay\xE9e (${order.reference})`, body: `${s.qty} article(s) \u2013 ${s.amount.toLocaleString("fr-FR")} FCFA`, link: "#/seller" });
     }
   } else {
@@ -4911,6 +4923,191 @@ seller.delete("/products/:id/images/:imageId", async (c) => {
 });
 seller.get("/orders", async (c) => c.json({ ok: true, orders: await listForSeller(c.get("db"), c.get("user").id) }));
 
+// src/routes/community.js
+var PUBLIC_SELLER = `s.role = 'seller' and s.seller_status = 'approved' and s.status = 'active' and not s.shop_closed`;
+var like2 = (q) => `%${q.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
+var toPublicSeller = (s) => ({
+  id: s.id,
+  username: s.username,
+  shopName: s.shop_name || s.username,
+  description: s.shop_description || null,
+  logoUrl: s.shop_logo_url || null,
+  verified: !!s.shop_verified,
+  productCount: Number(s.product_count || 0),
+  since: s.created_at
+});
+async function publicSeller(db, id) {
+  const [s] = await db.query(
+    `select s.*, (select count(*) from products p where p.seller_id = s.id and p.status = 'active') as product_count
+       from profiles s where s.id = $1 and ${PUBLIC_SELLER}`,
+    [id]
+  );
+  return s || null;
+}
+var sellers = new Hono2();
+sellers.get("/", async (c) => {
+  const q = (c.req.query("q") || "").trim().slice(0, 100);
+  const params = [];
+  let where = PUBLIC_SELLER;
+  if (q) {
+    params.push(like2(q));
+    where += ` and (s.shop_name ilike $1 or s.username ilike $1 or s.shop_description ilike $1)`;
+  }
+  const rows = await c.get("db").query(
+    `select s.*, (select count(*) from products p where p.seller_id = s.id and p.status = 'active') as product_count
+       from profiles s where ${where}
+      order by s.shop_verified desc, product_count desc, lower(coalesce(s.shop_name, s.username)) limit 50`,
+    params
+  );
+  return c.json({ ok: true, sellers: rows.map(toPublicSeller) });
+});
+sellers.get("/:id", async (c) => {
+  const db = c.get("db");
+  const s = await publicSeller(db, parseUuid(c.req.param("id")));
+  if (!s) throw notFound("Boutique introuvable.");
+  return c.json({ ok: true, seller: toPublicSeller(s), products: await publicProducts(db, " and p.seller_id = $1", [s.id]) });
+});
+var TEAM_NAME = "\xC9quipe Azriel Paradise";
+var messages = new Hono2();
+messages.use("*", requireAuth);
+var sending = rateLimit({ windowMs: 6e5, max: 40, key: (c) => `u${c.get("user").id}` });
+var bodySchema = { body: v.string({ min: 1, max: 2e3 }) };
+async function ownConversation(c) {
+  const [conv] = await c.get("db").query(
+    "select * from conversations where id = $1 and (buyer_id = $2 or seller_id = $2)",
+    [parseId(c.req.param("id")), c.get("user").id]
+  );
+  if (!conv) throw notFound("Conversation introuvable.");
+  return conv;
+}
+async function addMessage(c, conv, text, { asTeam = false } = {}) {
+  const db = c.get("db");
+  const me = c.get("user");
+  const [m] = await db.query(
+    "insert into messages (conversation_id, sender_id, body) values ($1, $2, $3) returning id, sender_id, body, created_at",
+    [conv.id, me.id, text]
+  );
+  const fromBuyerSide = !asTeam && conv.buyer_id === me.id;
+  await db.query(`update conversations set last_message_at = now(), ${fromBuyerSide ? "buyer_read_at" : "seller_read_at"} = now() where id = $1`, [conv.id]);
+  let to;
+  if (conv.kind === "support") to = fromBuyerSide ? (await db.query("select id from profiles where role = 'admin' and status = 'active'")).map((r) => r.id) : [conv.buyer_id];
+  else to = [fromBuyerSide ? conv.seller_id : conv.buyer_id];
+  const sender = asTeam ? TEAM_NAME : conv.kind === "shop" && conv.seller_id === me.id ? me.shop_name || me.username : me.username;
+  const link = conv.kind === "support" && fromBuyerSide ? `#/admin?tab=messages&c=${conv.id}` : `#/messages/${conv.id}`;
+  for (const uid2 of to) {
+    const [pending] = await db.query("select 1 from notifications where user_id = $1 and link = $2 and read_at is null", [uid2, link]);
+    if (!pending) await notify(db, uid2, { type: "message", title: `Nouveau message de ${sender}`, body: text.slice(0, 120), link });
+  }
+  return m;
+}
+async function supportConversation(db, userId) {
+  await db.query("insert into conversations (kind, buyer_id) values ('support', $1) on conflict (buyer_id) where kind = 'support' do nothing", [userId]);
+  const [conv] = await db.query("select * from conversations where kind = 'support' and buyer_id = $1", [userId]);
+  return conv;
+}
+messages.get("/", async (c) => {
+  const me = c.get("user").id;
+  const rows = await c.get("db").query(
+    `select c.id, c.kind, c.buyer_id, c.seller_id, c.last_message_at,
+            s.shop_name as s_shop, s.username as s_username, s.shop_logo_url as s_logo, s.shop_verified as s_verified,
+            b.username as b_username, b.avatar_url as b_avatar,
+            (select body from messages m where m.conversation_id = c.id order by m.id desc limit 1) as last_body,
+            (select count(*) from messages m where m.conversation_id = c.id and m.sender_id <> $1
+               and m.created_at > coalesce(case when c.buyer_id = $1 then c.buyer_read_at else c.seller_read_at end, '-infinity'::timestamptz)) as unread
+       from conversations c left join profiles s on s.id = c.seller_id join profiles b on b.id = c.buyer_id
+      where (c.buyer_id = $1 or c.seller_id = $1) and exists (select 1 from messages m where m.conversation_id = c.id)
+      order by c.last_message_at desc limit 100`,
+    [me]
+  );
+  const conversations = rows.map((r) => {
+    const isBuyer = r.buyer_id === me;
+    const other = r.kind === "support" ? { id: null, name: TEAM_NAME, image: null, verified: true, team: true } : isBuyer ? { id: r.seller_id, name: r.s_shop || r.s_username, image: r.s_logo || null, verified: !!r.s_verified } : { id: r.buyer_id, name: r.b_username, image: r.b_avatar || null, verified: false };
+    return { id: r.id, kind: r.kind, role: isBuyer ? "buyer" : "seller", lastMessageAt: r.last_message_at, lastMessage: r.last_body, unread: Number(r.unread), other };
+  });
+  return c.json({ ok: true, conversations, unread: conversations.reduce((n, x) => n + x.unread, 0) });
+});
+messages.post("/support", sending, async (c) => {
+  const { body } = validate(await readJson(c), bodySchema);
+  if (c.get("user").role === "admin") throw badRequest("Les administrateurs r\xE9pondent depuis l\u2019onglet Messages de l\u2019administration.");
+  const conv = await supportConversation(c.get("db"), c.get("user").id);
+  const message2 = await addMessage(c, conv, body);
+  return c.json({ ok: true, conversationId: conv.id, message: message2 }, 201);
+});
+messages.post("/", sending, async (c) => {
+  const db = c.get("db");
+  const me = c.get("user");
+  const data = validate(await readJson(c), { sellerId: v.string({ max: 40 }), productId: v.int({ min: 1, optional: true }), ...bodySchema });
+  const sellerId = parseUuid(data.sellerId);
+  if (sellerId === me.id) throw badRequest("Vous ne pouvez pas vous \xE9crire \xE0 vous-m\xEAme.");
+  if (!await publicSeller(db, sellerId)) throw notFound("Boutique introuvable.");
+  let product = null;
+  if (data.productId) {
+    const p = await publicProduct(db, data.productId);
+    if (p && p.seller_id === sellerId) product = p;
+  }
+  await db.query(
+    `insert into conversations (kind, buyer_id, seller_id, product_id) values ('shop', $1, $2, $3)
+     on conflict (buyer_id, seller_id) where kind = 'shop' do update set product_id = coalesce(excluded.product_id, conversations.product_id)`,
+    [me.id, sellerId, product ? product.id : null]
+  );
+  const [conv] = await db.query("select * from conversations where kind = 'shop' and buyer_id = $1 and seller_id = $2", [me.id, sellerId]);
+  const message2 = await addMessage(c, conv, product ? `[Produit : ${product.title}]
+${data.body}` : data.body);
+  return c.json({ ok: true, conversationId: conv.id, message: message2 }, 201);
+});
+async function threadPayload(db, conv, viewerId, { asAdmin = false } = {}) {
+  const ids = [conv.buyer_id, conv.seller_id].filter(Boolean);
+  const people = await db.query("select id, username, role, shop_name, shop_logo_url, avatar_url, shop_verified from profiles where id = any($1::uuid[])", [`{${ids.join(",")}}`]);
+  const byId = Object.fromEntries(people.map((p) => [p.id, p]));
+  const buyer = byId[conv.buyer_id];
+  const seller2 = conv.seller_id ? byId[conv.seller_id] : null;
+  const list = await db.query(
+    `select m.id, m.sender_id, m.body, m.created_at, p.username as sender_username
+       from messages m left join profiles p on p.id = m.sender_id where m.conversation_id = $1 order by m.id desc limit 200`,
+    [conv.id]
+  );
+  const isBuyer = conv.buyer_id === viewerId;
+  let other;
+  if (conv.kind === "support") other = asAdmin ? { id: buyer.id, name: buyer.username, image: buyer.avatar_url || null, role: buyer.role } : { id: null, name: TEAM_NAME, team: true, verified: true };
+  else if (isBuyer) other = { id: seller2.id, name: seller2.shop_name || seller2.username, image: seller2.shop_logo_url || null, verified: !!seller2.shop_verified, isShop: true };
+  else other = { id: buyer.id, name: buyer.username, image: buyer.avatar_url || null };
+  return {
+    conversation: {
+      id: conv.id,
+      kind: conv.kind,
+      role: isBuyer ? "buyer" : "seller",
+      other,
+      // Vue moderation : les deux participants d'une conversation boutique.
+      participants: asAdmin ? { buyer: { id: buyer.id, username: buyer.username }, seller: seller2 ? { id: seller2.id, username: seller2.username, shopName: seller2.shop_name } : null } : void 0
+    },
+    messages: list.reverse().map((m) => {
+      const team = conv.kind === "support" && m.sender_id !== conv.buyer_id;
+      return {
+        id: m.id,
+        body: m.body,
+        createdAt: m.created_at,
+        team,
+        mine: asAdmin ? team : m.sender_id === viewerId,
+        author: team ? asAdmin ? `${TEAM_NAME} (${m.sender_username || "admin"})` : TEAM_NAME : m.sender_username || "Compte supprim\xE9"
+      };
+    })
+  };
+}
+messages.get("/:id", async (c) => {
+  const db = c.get("db");
+  const me = c.get("user").id;
+  const conv = await ownConversation(c);
+  const payload = await threadPayload(db, conv, me);
+  await db.query(`update conversations set ${conv.buyer_id === me ? "buyer_read_at" : "seller_read_at"} = now() where id = $1`, [conv.id]);
+  await db.query("update notifications set read_at = now() where user_id = $1 and link = $2 and read_at is null", [me, `#/messages/${conv.id}`]);
+  return c.json({ ok: true, ...payload });
+});
+messages.post("/:id", sending, async (c) => {
+  const conv = await ownConversation(c);
+  const { body } = validate(await readJson(c), bodySchema);
+  return c.json({ ok: true, message: await addMessage(c, conv, body) }, 201);
+});
+
 // src/routes/admin.js
 var admin = new Hono2();
 admin.use("*", requireAdmin);
@@ -4918,7 +5115,7 @@ var page = (c) => ({
   limit: Math.min(200, Math.max(1, parseInt(c.req.query("limit"), 10) || 50)),
   offset: Math.max(0, parseInt(c.req.query("offset"), 10) || 0)
 });
-var like2 = (q) => `%${q.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
+var like3 = (q) => `%${q.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
 var qparam = (c) => typeof c.req.query("q") === "string" ? c.req.query("q").trim().slice(0, 100) : "";
 async function targetUser(c) {
   const user = await getProfile(c.get("db"), parseUuid(c.req.param("id")));
@@ -4962,7 +5159,7 @@ admin.get("/users", async (c) => {
   const params = [];
   const q = qparam(c);
   if (q) {
-    params.push(like2(q));
+    params.push(like3(q));
     const n = params.length;
     where.push(`(username ilike $${n} or email ilike $${n} or name ilike $${n} or phone ilike $${n})`);
   }
@@ -5048,11 +5245,20 @@ admin.patch("/users/:id/seller", async (c) => {
     await notify(db, user.id, { type: "seller", title: "Demande vendeur refus\xE9e", body: reason || null });
   } else {
     if (user.role !== "seller") throw conflict("Cet utilisateur n\u2019est pas vendeur.");
-    updated = await updateProfile(db, user.id, { seller_status: "revoked", role: "buyer" });
+    updated = await updateProfile(db, user.id, { seller_status: "revoked", role: "buyer", shop_verified: false });
     await db.query("update products set status = 'hidden' where seller_id = $1 and status = 'active'", [user.id]);
     await notify(db, user.id, { type: "seller", title: "Droits vendeur retir\xE9s", body: reason || null });
   }
   await logAdmin(c, `seller.${action}`, "user", user.id, { username: user.username, reason: reason || null });
+  return c.json({ ok: true, user: toPublicUser(updated) });
+});
+admin.patch("/users/:id/verified", async (c) => {
+  const user = await targetUser(c);
+  const { verified } = validate(await readJson(c), { verified: v.bool() });
+  if (verified && user.role !== "seller") throw conflict("Seul un vendeur approuv\xE9 peut \xEAtre certifi\xE9.");
+  const updated = await updateProfile(c.get("db"), user.id, { shop_verified: verified });
+  if (verified) await notify(c.get("db"), user.id, { type: "seller", title: "Votre boutique est certifi\xE9e", body: "Le badge \xAB Vendeur certifi\xE9 \xBB appara\xEEt sur votre boutique.", link: "#/boutique/" + user.id });
+  await logAdmin(c, verified ? "seller.verify" : "seller.unverify", "user", user.id, { username: user.username });
   return c.json({ ok: true, user: toPublicUser(updated) });
 });
 admin.post("/users/:id/reset-link", async (c) => {
@@ -5076,7 +5282,7 @@ admin.get("/products", async (c) => {
   const params = [];
   const q = qparam(c);
   if (q) {
-    params.push(like2(q));
+    params.push(like3(q));
     where.push(`(p.title ilike $${params.length} or p.brand ilike $${params.length})`);
   }
   const st = c.req.query("status");
@@ -5235,6 +5441,70 @@ admin.get("/payments", async (c) => {
       [limit, offset]
     )
   });
+});
+admin.get("/conversations", async (c) => {
+  const kind = c.req.query("kind") === "shop" ? "shop" : "support";
+  const q = qparam(c);
+  const params = [kind];
+  let extra = "";
+  if (q) {
+    params.push(like3(q));
+    extra = ` and (b.username ilike $2 or s.username ilike $2 or s.shop_name ilike $2)`;
+  }
+  const rows = await c.get("db").query(
+    `select c.id, c.kind, c.last_message_at, c.seller_read_at, b.id as buyer_id, b.username as buyer_username, b.role as buyer_role,
+            s.id as seller_id, s.username as seller_username, s.shop_name,
+            (select body from messages m where m.conversation_id = c.id order by m.id desc limit 1) as last_body,
+            (select count(*) from messages m where m.conversation_id = c.id) as total,
+            (select count(*) from messages m where m.conversation_id = c.id and m.sender_id = c.buyer_id
+               and m.created_at > coalesce(c.seller_read_at, '-infinity'::timestamptz)) as unread
+       from conversations c join profiles b on b.id = c.buyer_id left join profiles s on s.id = c.seller_id
+      where c.kind = $1 ${extra} and exists (select 1 from messages m where m.conversation_id = c.id)
+      order by c.last_message_at desc limit 200`,
+    params
+  );
+  return c.json({
+    ok: true,
+    conversations: rows.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      lastMessageAt: r.last_message_at,
+      lastMessage: r.last_body,
+      total: Number(r.total),
+      unread: r.kind === "support" ? Number(r.unread) : 0,
+      buyer: { id: r.buyer_id, username: r.buyer_username, role: r.buyer_role },
+      seller: r.seller_id ? { id: r.seller_id, username: r.seller_username, shopName: r.shop_name } : null
+    }))
+  });
+});
+async function anyConversation(c) {
+  const [conv] = await c.get("db").query("select * from conversations where id = $1", [parseId(c.req.param("id"))]);
+  if (!conv) throw notFound("Conversation introuvable.");
+  return conv;
+}
+admin.get("/conversations/:id", async (c) => {
+  const db = c.get("db");
+  const conv = await anyConversation(c);
+  const payload = await threadPayload(db, conv, c.get("user").id, { asAdmin: true });
+  if (conv.kind === "support") await db.query("update conversations set seller_read_at = now() where id = $1", [conv.id]);
+  await db.query("update notifications set read_at = now() where user_id = $1 and link = $2 and read_at is null", [c.get("user").id, `#/admin?tab=messages&c=${conv.id}`]);
+  return c.json({ ok: true, ...payload });
+});
+admin.post("/conversations/:id", sending, async (c) => {
+  const conv = await anyConversation(c);
+  if (conv.kind !== "support") throw forbidden("Les conversations entre acheteurs et vendeurs sont en lecture seule. \xC9crivez directement \xE0 l\u2019utilisateur.");
+  const { body } = validate(await readJson(c), bodySchema);
+  const message2 = await addMessage(c, conv, body, { asTeam: true });
+  await logAdmin(c, "message.reply", "user", conv.buyer_id, null);
+  return c.json({ ok: true, message: message2 }, 201);
+});
+admin.post("/users/:id/message", sending, async (c) => {
+  const user = await targetUser(c);
+  const { body } = validate(await readJson(c), bodySchema);
+  const conv = await supportConversation(c.get("db"), user.id);
+  const message2 = await addMessage(c, conv, body, { asTeam: true });
+  await logAdmin(c, "message.send", "user", user.id, { username: user.username });
+  return c.json({ ok: true, conversationId: conv.id, message: message2 }, 201);
 });
 admin.get("/reports", async (c) => {
   const st = c.req.query("status");
@@ -5537,6 +5807,8 @@ function createApp({ getDb, getAuth }) {
   app2.route("/api/products", products);
   app2.route("/api/search", searchRoute);
   app2.route("/api/memory", memory);
+  app2.route("/api/sellers", sellers);
+  app2.route("/api/messages", messages);
   app2.all("/api/*", (c) => c.json({ ok: false, error: "Route API inconnue.", code: "NOT_FOUND" }, 404));
   return app2;
 }
@@ -6072,7 +6344,7 @@ function Queue(initial = []) {
 // node_modules/postgres/src/bytes.js
 var size = 256;
 var buffer = Buffer.allocUnsafe(size);
-var messages = "BCcDdEFfHPpQSX".split("").reduce((acc, x) => {
+var messages2 = "BCcDdEFfHPpQSX".split("").reduce((acc, x) => {
   const v2 = x.charCodeAt(0);
   acc[x] = () => {
     buffer[0] = v2;
@@ -6081,7 +6353,7 @@ var messages = "BCcDdEFfHPpQSX".split("").reduce((acc, x) => {
   };
   return acc;
 }, {});
-var b = Object.assign(reset, messages, {
+var b = Object.assign(reset, messages2, {
   N: String.fromCharCode(0),
   i: 0,
   inc(x) {

@@ -1077,6 +1077,219 @@
     b.innerHTML = icon(show ? "eyeOff" : "eye");
   });
 
+  // ../frontend/js/views/community.js
+  var verifiedBadge = (on) => on ? html`<span class="badge verified" title="Vendeur certifié par Azriel Paradise">${ic("check")} Certifié</span>` : "";
+  function shopLogo(s, cls = "") {
+    if (s.team) return html`<span class="avatar team ${cls}">AP</span>`;
+    const src = safeImg(s.logoUrl || s.image);
+    return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="">` : initials({ username: s.shopName || s.name || "?" })}</span>`;
+  }
+  function sellerRow(s) {
+    return html`<a class="list-row" href="#/boutique/${s.id}">${shopLogo(s, "sm")}
+    <span class="grow"><span class="title">${s.shopName} ${verifiedBadge(s.verified)}</span>
+      <span class="sub sub-line">${s.productCount} produit(s)${s.description ? " · " + s.description.slice(0, 80) : ""}</span></span>
+    <span class="chev">${ic("chev")}</span></a>`;
+  }
+  async function sellersPage(view2, params, query) {
+    setTitle("Vendeurs");
+    const q = query.get("q") || "";
+    view2.innerHTML = String(html`${pageHead("Vendeurs", "#/")}
+    <form class="toolbar" role="search" id="sellerSearch">
+      <label class="sr-only" for="sq">Rechercher un vendeur</label>
+      <input class="input" id="sq" name="q" type="search" value="${q}" placeholder="Nom de boutique, vendeur…" autocomplete="off" enterkeyhint="search">
+      <button class="btn primary" type="submit">${ic("search")} Rechercher</button>
+    </form>
+    <div id="sellerBox"><div class="skeleton"></div></div>`);
+    const input = view2.querySelector("#sq");
+    view2.querySelector("#sellerSearch").addEventListener("submit", (e) => {
+      e.preventDefault();
+      go(`#/vendeurs?q=${encodeURIComponent(input.value.trim())}`);
+    });
+    const box = view2.querySelector("#sellerBox");
+    try {
+      const { sellers } = await get(`/api/sellers${q ? "?q=" + encodeURIComponent(q) : ""}`);
+      box.innerHTML = sellers.length ? String(html`<div class="list">${sellers.map(sellerRow)}</div>`) : String(emptyState({ iconName: "store", title: q ? "Aucun vendeur trouvé" : "Aucun vendeur pour le moment", text: q ? "Essayez un autre nom." : "Les boutiques validées par Azriel Paradise apparaîtront ici." }));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Indisponible", text: e.message }));
+    }
+  }
+  async function shopPage(view2, { id }) {
+    view2.innerHTML = String(html`${pageHead("Boutique", "#/vendeurs")}<div class="skeleton"></div>`);
+    let r;
+    try {
+      r = await get(`/api/sellers/${encodeURIComponent(id)}`);
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Boutique", "#/vendeurs")}${emptyState({ iconName: "store", title: "Boutique introuvable", text: e.message, action: html`<a class="btn" href="#/vendeurs">Voir les vendeurs</a>` })}`);
+      return;
+    }
+    const s = r.seller;
+    setTitle(s.shopName);
+    const own = state.user && state.user.id === s.id;
+    view2.innerHTML = String(html`${pageHead(s.shopName, "#/vendeurs")}
+    <div class="stack">
+      <div class="card profile-head">${shopLogo(s, "lg")}
+        <div class="min-0"><div class="title name-lg">${s.shopName} ${verifiedBadge(s.verified)}</div>
+          <div class="muted small">@${s.username} · vendeur depuis ${fmtDate(s.since, { time: false })}</div>
+          ${s.description ? html`<p class="product-desc">${s.description}</p>` : ""}
+          <div class="row mt-6">
+            ${own ? html`<a class="btn" href="#/seller">${ic("store")} Gérer ma boutique</a><a class="btn primary" href="#/seller/product/new">${ic("plus")} Ajouter un produit</a>` : html`<button class="btn primary" type="button" id="contactBtn">${ic("chat")} Envoyer un message</button>`}
+          </div></div></div>
+      <h2 class="section-title">Produits (${r.products.length})</h2>
+      ${r.products.length ? html`<div class="grid">${r.products.map(productCard)}</div>` : emptyState({ iconName: "bag", title: "Aucun produit publié", text: "Ce vendeur n’a pas encore de produit en ligne." })}
+    </div>`);
+    view2.querySelector("#contactBtn")?.addEventListener("click", () => contactSeller(s));
+  }
+  function contactSeller(s, product2 = null) {
+    if (!state.user) {
+      toast("Connectez-vous pour écrire au vendeur.", "error");
+      go("#/login?next=" + encodeURIComponent(location.hash));
+      return;
+    }
+    const m = openModal(html`<h2>Message à ${s.shopName}</h2>
+    ${product2 ? html`<p class="muted small">À propos de : ${product2.title}</p>` : ""}
+    <form class="stack" novalidate>
+      <div class="field"><label for="msgBody">Votre message</label><textarea id="msgBody" maxlength="2000" required placeholder="Bonjour, ce produit est-il disponible ?"></textarea></div>
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${ic("chat")} Envoyer</button></div>
+    </form>`, { label: `Message à ${s.shopName}` });
+    const form = m.el.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = m.el.querySelector("#msgBody").value.trim();
+      if (!body) {
+        m.el.querySelector("#msgBody").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post("/api/messages", { sellerId: s.id, body, ...product2 ? { productId: product2.id } : {} });
+          m.close();
+          toast("Message envoyé");
+          go(`#/messages/${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  async function inbox(view2) {
+    setTitle("Messages");
+    if (!state.user) {
+      go("#/login?next=%23%2Fmessages");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Messages", "#/account")}<div id="convBox"><div class="skeleton"></div></div>`);
+    const box = view2.querySelector("#convBox");
+    try {
+      const { conversations } = await get("/api/messages");
+      box.innerHTML = conversations.length ? String(html`<div class="list">${conversations.map((c) => html`<a class="list-row" href="#/messages/${c.id}">
+        ${shopLogo({ name: c.other.name, image: c.other.image, team: c.other.team }, "sm")}
+        <span class="grow"><span class="title">${c.other.name} ${verifiedBadge(c.other.verified)}${c.unread ? html` <span class="status open">${c.unread} nouveau(x)</span>` : ""}</span>
+          <span class="sub sub-line">${c.role === "seller" ? "Client · " : ""}${(c.lastMessage || "").replace(/^\[Produit : [^\]]*\]\n/, "").slice(0, 90)}</span>
+          <span class="sub sub-line">${fmtDate(c.lastMessageAt)}</span></span>
+        <span class="chev">${ic("chev")}</span></a>`)}</div>`) : String(emptyState({ iconName: "chat", title: "Aucune conversation", text: "Trouvez un vendeur et écrivez-lui depuis sa boutique ou une fiche produit.", action: html`<a class="btn primary" href="#/vendeurs">Voir les vendeurs</a>` }));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Indisponible", text: e.message }));
+    }
+  }
+  async function thread(view2, { id }) {
+    setTitle("Conversation");
+    if (!state.user) {
+      go("#/login?next=" + encodeURIComponent(location.hash));
+      return;
+    }
+    let r;
+    try {
+      r = await get(`/api/messages/${encodeURIComponent(id)}`);
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Conversation", "#/messages")}${emptyState({ iconName: "chat", title: "Conversation introuvable", text: e.message })}`);
+      return;
+    }
+    const o = r.conversation.other;
+    view2.innerHTML = String(html`${pageHead(o.name, "#/messages")}
+    <div class="narrow stack">
+      ${o.team ? html`<p class="muted small">${ic("shield")} Conversation privée avec l’équipe Azriel Paradise. Nous vous répondons ici, sur la plateforme.</p>` : o.isShop ? html`<a class="btn sm" href="#/boutique/${o.id}">${ic("store")} Voir la boutique ${verifiedBadge(o.verified)}</a>` : html`<p class="muted small">Client de votre boutique</p>`}
+      <p class="small muted">Pour votre sécurité, restez sur Azriel Paradise : ne payez jamais en dehors de la plateforme. L’équipe peut consulter les conversations en cas de signalement.</p>
+      <div class="chat" id="chat" aria-live="polite">${r.messages.map((m) => bubble(m))}</div>
+      <form class="chat-form" id="chatForm" novalidate>
+        <label class="sr-only" for="reply">Votre message</label>
+        <textarea id="reply" class="input" maxlength="2000" rows="2" placeholder="Écrire un message…" required></textarea>
+        <button class="btn primary" type="submit" aria-label="Envoyer">${ic("chat")} Envoyer</button>
+      </form>
+    </div>`);
+    const chat = view2.querySelector("#chat");
+    chat.lastElementChild?.scrollIntoView({ block: "end" });
+    const form = view2.querySelector("#chatForm");
+    const input = form.querySelector("#reply");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = input.value.trim();
+      if (!body) {
+        input.focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const { message } = await post(`/api/messages/${encodeURIComponent(id)}`, { body });
+          chat.insertAdjacentHTML("beforeend", String(bubble({ mine: true, body: message.body, createdAt: message.created_at })));
+          input.value = "";
+          chat.lastElementChild.scrollIntoView({ block: "end", behavior: "smooth" });
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    refreshNotifications();
+  }
+  async function contactTeam(view2) {
+    setTitle("Contacter l’équipe");
+    if (!state.user) {
+      go("#/login?next=%23%2Fcontact");
+      return;
+    }
+    if (state.user.role === "admin") {
+      go("#/admin?tab=messages");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Écrire à l’équipe", "#/account")}
+    <form class="card narrow stack" id="teamForm" novalidate>
+      <p class="muted">Un problème avec une commande, un vendeur, un paiement ? Une question sur la certification ? Écrivez-nous : un administrateur vous répond ici, dans vos messages.</p>
+      <div class="field"><label for="teamBody">Votre message</label><textarea id="teamBody" maxlength="2000" required></textarea></div>
+      <button class="btn primary" type="submit">${ic("chat")} Envoyer à l’équipe</button>
+    </form>`);
+    const form = view2.querySelector("#teamForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = form.querySelector("#teamBody").value.trim();
+      if (!body) {
+        form.querySelector("#teamBody").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post("/api/messages/support", { body });
+          toast("Message envoyé à l’équipe");
+          go(`#/messages/${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  function bubble(m, showAuthor = false) {
+    const product2 = /^\[Produit : ([^\]]*)\]\n/.exec(m.body);
+    const text = product2 ? m.body.slice(product2[0].length) : m.body;
+    return html`<div class="bubble ${m.mine ? "mine" : ""} ${m.team ? "team" : ""}">
+    ${(showAuthor || m.team) && m.author ? html`<span class="bubble-author">${m.author}</span>` : ""}
+    ${product2 ? html`<span class="bubble-ref">${ic("bag")} ${product2[1]}</span>` : ""}
+    <span class="bubble-text">${text}</span><span class="bubble-time">${fmtDate(m.createdAt)}</span></div>`;
+  }
+
   // ../frontend/js/views/shop.js
   var sessionId = (() => {
     try {
@@ -1100,7 +1313,7 @@
       <div class="body">
         <h3>${p.title}</h3>
         <div><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}</div>
-        ${p.seller ? html`<span class="small muted">${p.seller.shopName}</span>` : ""}
+        ${p.seller ? html`<span class="small muted">${p.seller.shopName} ${verifiedBadge(p.seller.verified)}</span>` : ""}
       </div>
     </a>
     <div class="badges">${out ? html`<span class="badge out">Rupture</span>` : html`<span class="badge stock">En stock</span>`}${p.old_price || p.is_promo ? html`<span class="badge promo">Promo</span>` : ""}</div>
@@ -1175,7 +1388,7 @@
   function footer() {
     return html`<footer class="site-footer">
     <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a></nav>
-    Azriel Paradise © 2026 – Créé par Evane GNAGBO
+    Azriel Paradise © 2026 – Créé par Diakité Ismaël
   </footer>`;
   }
   async function product(view2, { id }) {
@@ -1205,7 +1418,7 @@
       <div class="stack">
         <div class="row"><span class="price price-lg">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}
           <span class="spacer"></span>${p.stock > 0 ? html`<span class="badge stock">En stock (${p.stock})</span>` : html`<span class="badge out">Rupture de stock</span>`}</div>
-        ${p.seller ? html`<p class="small muted">Vendu par ${p.seller.shopName}</p>` : html`<p class="small muted">Vendu par Azriel Paradise</p>`}
+        ${p.seller ? html`<div class="row"><span class="small muted">Vendu par</span> <a class="seller-link" href="#/boutique/${p.seller.id}">${ic("store")} ${p.seller.shopName}</a>${verifiedBadge(p.seller.verified)}${!state.user || state.user.id !== p.seller.id ? html`<button class="btn sm" type="button" id="contactSeller">${ic("chat")} Écrire au vendeur</button>` : ""}</div>` : html`<p class="small muted">Vendu par Azriel Paradise</p>`}
         <p class="product-desc">${p.description || "Produit premium sourcé en Chine – qualité garantie."}</p>
         <div class="row">
           <span class="label">Quantité</span>
@@ -1228,6 +1441,7 @@
       qty = Math.max(1, Math.min(maxQty, qty + Number(b.dataset.q)));
       out.textContent = qty;
     }));
+    view2.querySelector("#contactSeller")?.addEventListener("click", () => contactSeller({ id: p.seller.id, shopName: p.seller.shopName }, p));
     const addBtn = view2.querySelector("#addCart");
     addBtn.addEventListener("click", () => busy(addBtn, async () => {
       try {
@@ -1259,7 +1473,7 @@
     ${pageHead("Recherche", "#/")}
     <form class="toolbar" role="search" id="searchForm">
       <label class="sr-only" for="q">Rechercher un produit</label>
-      <input class="input" id="q" name="q" type="search" value="${q}" placeholder="iPhone, sneakers, montre…" autocomplete="off" enterkeyhint="search">
+      <input class="input" id="q" name="q" type="search" value="${q}" placeholder="Produit ou vendeur : iPhone, montre…" autocomplete="off" enterkeyhint="search">
       <button class="btn primary" type="submit">${ic("search")} Rechercher</button>
     </form>
     <div id="results"></div>`);
@@ -1276,8 +1490,9 @@
       return;
     }
     try {
-      const r = await get(`/api/search?q=${encodeURIComponent(q)}${sessionId ? "&sessionId=" + sessionId : ""}`);
+      const [r, sr] = await Promise.all([get(`/api/search?q=${encodeURIComponent(q)}${sessionId ? "&sessionId=" + sessionId : ""}`), get(`/api/sellers?q=${encodeURIComponent(q)}`).catch(() => ({ sellers: [] }))]);
       box.innerHTML = String(html`
+      ${sr.sellers.length ? html`<h2 class="section-title">Vendeurs (${sr.sellers.length})</h2><div class="list">${sr.sellers.slice(0, 5).map(sellerRow)}</div>${sr.sellers.length > 5 ? html`<a class="link-btn" href="#/vendeurs?q=${encodeURIComponent(q)}">Voir tous les vendeurs</a>` : ""}<h2 class="section-title">Produits</h2>` : ""}
       ${r.correctedFrom ? html`<p class="muted">Résultats pour « ${r.effectiveQuery} » (au lieu de « ${q} »)</p>` : ""}
       <p class="muted small">${r.count} résultat(s)</p>
       ${r.results.length ? html`<div class="grid">${r.results.map(productCard)}</div>` : emptyState({ iconName: "search", title: "Aucun résultat", text: "Essayez un autre mot ou parcourez les catégories.", action: html`<a class="btn" href="#/">Voir le catalogue</a>` })}`);
@@ -1621,7 +1836,7 @@ Preuve de paiement Wave jointe.`);
   function about(view2) {
     setTitle("À propos");
     view2.innerHTML = String(html`${pageHead("À propos d’Azriel Paradise", "#/")}<div class="card narrow product-desc">
-    <p>Azriel Paradise est votre passerelle privilégiée vers les meilleurs fournisseurs chinois. Fondée par Evane GNAGBO, notre mission est de démocratiser l’accès aux produits de qualité pour les revendeurs en Côte d’Ivoire et en Afrique.</p>
+    <p>Azriel Paradise est votre passerelle privilégiée vers les meilleurs fournisseurs chinois. Fondée par Diakité Ismaël, notre mission est de démocratiser l’accès aux produits de qualité pour les revendeurs en Côte d’Ivoire et en Afrique.</p>
     <p>Nous sélectionnons rigoureusement nos partenaires pour vous garantir des produits authentiques et durables. Que vous soyez un revendeur débutant ou expérimenté, notre plateforme vous offre un accès direct à des fournisseurs fiables et testés.</p>
     <p><strong>Nos valeurs :</strong> transparence, qualité et accompagnement personnalisé.</p>
     <p><strong>Notre équipe :</strong> une petite équipe passionnée basée à Abidjan, disponible pour vous aider.</p>
@@ -1678,22 +1893,40 @@ Preuve de paiement Wave jointe.`);
     view2.innerHTML = String(html`<div class="auth-wrap">
     ${pageHead("Créer un compte", "#/login")}
     <form class="card" id="regForm" novalidate>
+      <fieldset class="field account-type"><legend>Je m’inscris en tant que</legend>
+        <label class="type-card"><input type="radio" name="accountType" value="buyer" checked><span>${ic("bag")}<strong>Acheteur</strong><span class="small muted">J’achète des produits</span></span></label>
+        <label class="type-card"><input type="radio" name="accountType" value="seller"><span>${ic("store")}<strong>Vendeur</strong><span class="small muted">Je vends mes produits</span></span></label>
+      </fieldset>
+      <div id="shopFields" hidden>
+        <div class="field"><label for="shopName">Nom de votre boutique</label><input id="shopName" name="shopName" maxlength="80"></div>
+        <div class="field"><label for="shopDescription">Ce que vous vendez (facultatif)</label><textarea id="shopDescription" name="shopDescription" maxlength="1000"></textarea></div>
+      </div>
       <div class="field"><label for="username">Nom d’utilisateur</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30">
         <span class="hint">3 à 30 caractères : lettres, chiffres, point, tiret.</span></div>
       <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="phone">Téléphone (facultatif)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+225 01 02 03 04 05"></div>
       ${passwordField({ name: "password", label: "Mot de passe (8 caractères minimum)", autocomplete: "new-password", minlength: 8 })}
       <button class="btn primary block" type="submit">Créer mon compte</button>
-      <p class="small muted center">Vous créez un compte acheteur. Pour vendre, faites une demande depuis votre profil après inscription.</p>
+      <p class="small muted center" id="typeHint">Vous pourrez aussi devenir vendeur plus tard depuis votre profil.</p>
     </form></div>`);
     const form = view2.querySelector("#regForm");
     form.username.focus();
+    const shopBox = form.querySelector("#shopFields");
+    form.querySelectorAll("[name=accountType]").forEach((r) => r.addEventListener("change", () => {
+      const seller2 = form.querySelector("[name=accountType]:checked").value === "seller";
+      shopBox.hidden = !seller2;
+      form.querySelector("#typeHint").textContent = seller2 ? "Votre boutique sera ouverte dès qu’un administrateur aura validé votre demande. Vous pourrez acheter en attendant." : "Vous pourrez aussi devenir vendeur plus tard depuis votre profil.";
+    }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       busy(form.querySelector("[type=submit]"), async () => {
         clearErrors(form);
         const data = formData(form);
         if (!data.phone) delete data.phone;
+        if (data.accountType !== "seller") {
+          delete data.shopName;
+          delete data.shopDescription;
+        } else if (!data.shopDescription) delete data.shopDescription;
         try {
           const me = await post("/api/auth/register", data);
           if (me.needsConfirmation) {
@@ -1793,6 +2026,7 @@ Preuve de paiement Wave jointe.`);
       })}
       <div class="list narrow">
         <a class="list-row" href="#/settings"><span class="lead">${ic("settings")}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Apparence, accessibilité, aide</span></span><span class="chev">${ic("chev")}</span></a>
+        ${u.role !== "admin" ? html`<a class="list-row" href="#/contact"><span class="lead">${ic("help")}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
         <a class="list-row" href="#/help"><span class="lead">${ic("help")}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${ic("chev")}</span></a>
       </div>`);
       return;
@@ -1812,6 +2046,8 @@ Preuve de paiement Wave jointe.`);
       <div class="list">
         ${u.role === "admin" ? html`<a class="list-row" href="#/admin"><span class="lead">${ic("chart")}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
         ${u.role === "seller" ? html`<a class="list-row" href="#/seller"><span class="lead">${ic("store")}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || "Ma boutique"}</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        <a class="list-row" href="#/messages"><span class="lead">${ic("chat")}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${ic("chev")}</span></a>
+        ${u.role === "seller" ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic("eye")}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>` : ""}
         <a class="list-row" href="#/orders"><span class="lead">${ic("box")}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${ic("chev")}</span></a>
         <a class="list-row" href="#/favorites"><span class="lead">${ic("heart")}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${ic("chev")}</span></a>
         <a class="list-row" href="#/notifications"><span class="lead">${ic("bell")}</span><span class="grow"><span class="title">Notifications</span>${state.unread ? html`<span class="sub sub-line">${state.unread} non lue(s)</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>
@@ -2777,7 +3013,7 @@ Preuve de paiement Wave jointe.`);
   var PSTATUS = { active: "Publié", hidden: "Masqué", blocked: "Bloqué", removed: "Retiré" };
   var OSTATUS = { pending_payment: "En attente de paiement", paid: "Payée", processing: "En préparation", shipped: "Expédiée", delivered: "Livrée", cancelled: "Annulée" };
   var NEXT = { paid: ["processing", "cancelled"], processing: ["shipped", "cancelled"], shipped: ["delivered"], pending_payment: ["cancelled"] };
-  var TABS2 = [["overview", "Vue d’ensemble"], ["users", "Utilisateurs"], ["products", "Produits"], ["orders", "Commandes"], ["categories", "Catégories"], ["reports", "Signalements"], ["payments", "Paiements"], ["logs", "Journal"]];
+  var TABS2 = [["overview", "Vue d’ensemble"], ["users", "Utilisateurs"], ["products", "Produits"], ["messages", "Messages"], ["orders", "Commandes"], ["categories", "Catégories"], ["reports", "Signalements"], ["payments", "Paiements"], ["logs", "Journal"]];
   async function admin(view2, params, query) {
     setTitle("Administration");
     if (!state.user) {
@@ -2803,6 +3039,95 @@ Preuve de paiement Wave jointe.`);
     }
   }
   var RENDER2 = {};
+  RENDER2.messages = async (body, query) => {
+    const kind = query.get("kind") === "shop" ? "shop" : "support";
+    const open = query.get("c");
+    body.innerHTML = String(html`<div class="segmented mt-8" role="group" aria-label="Type de conversation">
+      <button type="button" data-kind="support" aria-pressed="${kind === "support"}">Support (écrits à l’équipe)</button>
+      <button type="button" data-kind="shop" aria-pressed="${kind === "shop"}">Acheteurs ↔ vendeurs</button>
+    </div>
+    <p class="small muted">${kind === "support" ? "Les messages que les acheteurs et vendeurs envoient à l’équipe. Tous les administrateurs les voient et peuvent répondre." : "Lecture seule, pour vérifier les échanges en cas de signalement. Pour intervenir, écrivez à l’utilisateur depuis sa fiche."}</p>
+    <div id="convList"><div class="skeleton"></div></div>`);
+    body.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => go(`#/admin?tab=messages&kind=${b.dataset.kind}`)));
+    const { conversations } = await get(`/api/admin/conversations?kind=${kind}`);
+    const box = body.querySelector("#convList");
+    box.innerHTML = conversations.length ? String(html`<div class="list">${conversations.map((c) => html`<button class="list-row" type="button" data-conv="${c.id}">
+      <span class="lead">${ic(c.kind === "support" ? "help" : "chat")}</span>
+      <span class="grow"><span class="title">${c.kind === "support" ? html`${c.buyer.username} <span class="small muted">(${ROLE[c.buyer.role]})</span>` : html`${c.buyer.username} → ${c.seller.shopName || c.seller.username}`}${c.unread ? html` <span class="status open">${c.unread} nouveau(x)</span>` : ""}</span>
+        <span class="sub sub-line">${(c.lastMessage || "").slice(0, 100)}</span><span class="sub sub-line">${fmtDate(c.lastMessageAt)} · ${c.total} message(s)</span></span>
+      <span class="chev">${ic("chev")}</span></button>`)}</div>`) : String(emptyState({ iconName: "chat", title: "Aucune conversation", text: kind === "support" ? "Aucun utilisateur n’a encore écrit à l’équipe." : "Aucun échange entre acheteurs et vendeurs pour le moment." }));
+    box.querySelectorAll("[data-conv]").forEach((b) => b.addEventListener("click", () => openConversation(Number(b.dataset.conv))));
+    if (open) openConversation(Number(open));
+  };
+  async function openConversation(id) {
+    let r;
+    try {
+      r = await get(`/api/admin/conversations/${id}`);
+    } catch (e) {
+      toastError(e);
+      return;
+    }
+    const c = r.conversation;
+    const title = c.kind === "support" ? `Support – ${c.other.name}` : `${c.participants.buyer.username} → ${c.participants.seller.shopName || c.participants.seller.username}`;
+    const m = openModal(html`<h2>${title}</h2>
+    <div class="chat chat-modal">${r.messages.map((msg) => bubble(msg, true))}</div>
+    ${c.kind === "support" ? html`<form class="chat-form" novalidate>
+        <label class="sr-only" for="admReply">Réponse</label>
+        <textarea id="admReply" class="input" maxlength="2000" rows="2" placeholder="Répondre au nom de l’équipe…" required></textarea>
+        <button class="btn primary" type="submit">${ic("chat")} Envoyer</button>
+      </form>` : html`<p class="small muted">Lecture seule.</p>`}
+    <div class="modal-actions"><button type="button" class="btn" data-close>Fermer</button></div>`, { label: title });
+    const chat = m.el.querySelector(".chat");
+    chat.lastElementChild?.scrollIntoView({ block: "end" });
+    const form = m.el.querySelector("form");
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = form.querySelector("textarea");
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const { message } = await post(`/api/admin/conversations/${id}`, { body: text });
+          chat.insertAdjacentHTML("beforeend", String(bubble({ mine: true, team: true, author: "Vous (équipe)", body: message.body, createdAt: message.created_at }, true)));
+          input.value = "";
+          chat.lastElementChild.scrollIntoView({ block: "end" });
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  function writeToUser(u) {
+    const m = openModal(html`<h2>Écrire à ${u.username}</h2>
+    <p class="muted small">Le message arrive dans sa messagerie, signé « Équipe Azriel Paradise ». Il pourra vous répondre au même endroit.</p>
+    <form class="stack" novalidate>
+      <div class="field"><label for="wuBody">Message</label><textarea id="wuBody" maxlength="2000" required></textarea></div>
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${ic("chat")} Envoyer</button></div>
+    </form>`, { label: `Écrire à ${u.username}` });
+    const form = m.el.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = form.querySelector("textarea").value.trim();
+      if (!text) {
+        form.querySelector("textarea").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post(`/api/admin/users/${u.id}/message`, { body: text });
+          m.close();
+          toast("Message envoyé");
+          go(`#/admin?tab=messages&kind=support&c=${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
   RENDER2.overview = async (body) => {
     const s = await get("/api/admin/stats");
     const stat = (v, k, href) => html`<a class="stat plain-link" href="${href}"><div class="v">${v ?? 0}</div><div class="k">${k}</div></a>`;
@@ -2869,7 +3194,7 @@ Preuve de paiement Wave jointe.`);
     const m = openModal(html`
     <div class="row"><h2 class="grow-1">${u.username}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${ic("x")}</button></div>
     <p class="small muted">${u.name || ""} · ${u.email || "sans e-mail"} · ${u.phone || "sans téléphone"}</p>
-    <div class="row"><span class="status">${ROLE[u.role]}</span><span class="status ${u.status}">${USTATUS[u.status]}</span>${u.sellerStatus !== "none" ? html`<span class="status ${u.sellerStatus}">Vendeur : ${SELLER[u.sellerStatus]}</span>` : ""}</div>
+    <div class="row"><span class="status">${ROLE[u.role]}</span><span class="status ${u.status}">${USTATUS[u.status]}</span>${u.sellerStatus !== "none" ? html`<span class="status ${u.sellerStatus}">Vendeur : ${SELLER[u.sellerStatus]}</span>` : ""}${u.shopVerified ? html`<span class="badge verified">Certifié</span>` : ""}</div>
     ${u.statusReason ? html`<p class="small">Motif : ${u.statusReason}${u.suspendedUntil ? " · jusqu’au " + fmtDate(u.suspendedUntil) : ""}</p>` : ""}
     ${u.shopName ? html`<p class="small">Boutique : <strong>${u.shopName}</strong>${u.shopDescription ? " – " + u.shopDescription : ""}</p>` : ""}
     <div class="stats my-12">
@@ -2884,7 +3209,8 @@ Preuve de paiement Wave jointe.`);
       <div class="row">
         ${u.sellerStatus === "pending" ? html`<button class="btn sm success" data-act="seller-approve">Approuver le vendeur</button><button class="btn sm" data-act="seller-reject">Refuser</button>` : ""}
         ${["rejected", "revoked"].includes(u.sellerStatus) ? html`<button class="btn sm" data-act="seller-approve">Rétablir vendeur</button>` : ""}
-        ${u.role === "seller" ? html`<button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>` : ""}
+        ${u.role === "seller" ? html`<button class="btn sm ${u.shopVerified ? "" : "success"}" data-act="${u.shopVerified ? "unverify" : "verify"}">${u.shopVerified ? "Retirer la certification" : "Certifier le vendeur"}</button><button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>` : ""}
+        <button class="btn sm" data-act="message">${ic("chat")} Écrire</button>
         ${u.status !== "active" ? html`<button class="btn sm success" data-act="activate">Réactiver</button>` : ""}
         ${u.status === "active" ? html`<button class="btn sm" data-act="suspend">Suspendre</button>` : ""}
         ${u.status !== "banned" ? html`<button class="btn sm danger" data-act="ban">Bannir</button>` : ""}
@@ -2897,7 +3223,13 @@ Preuve de paiement Wave jointe.`);
     m.el.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", async () => {
       const act = b.dataset.act;
       try {
+        if (act === "message") {
+          m.close();
+          writeToUser(u);
+          return;
+        }
         if (act === "seller-approve") await patch(`/api/admin/users/${id}/seller`, { action: "approve" });
+        else if (act === "verify" || act === "unverify") await patch(`/api/admin/users/${id}/verified`, { verified: act === "verify" });
         else if (act === "seller-reject" || act === "seller-revoke") {
           const c = await confirmDialog({ title: act === "seller-reject" ? "Refuser la demande vendeur ?" : "Retirer les droits vendeur ?", message: act === "seller-revoke" ? "Ses produits seront masqués du catalogue." : "L’utilisateur sera notifié.", withReason: true, confirmLabel: "Confirmer", danger: true });
           if (!c) return;
@@ -3218,6 +3550,84 @@ Preuve de paiement Wave jointe.`);
   </div>${footer()}`);
   }
 
+  // ../frontend/js/install.js
+  var deferred = null;
+  var standalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  function initInstall() {
+    if (OFFLINE) return;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {
+        });
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      showBanner();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferred = null;
+      document.getElementById("installBanner")?.remove();
+      toast("Azriel Paradise est installée sur votre appareil.");
+    });
+    if (isIos() && !standalone()) setTimeout(showBanner, 4e3);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-install]")) {
+        e.preventDefault();
+        install();
+      }
+    });
+  }
+  function installButtonHtml() {
+    if (OFFLINE || standalone()) return "";
+    return `<button class="list-row" type="button" data-install>${icon("download")}<span class="grow title">Installer l’application</span></button>`;
+  }
+  async function install() {
+    if (deferred) {
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice;
+      if (outcome === "accepted") deferred = null;
+      document.getElementById("installBanner")?.remove();
+      return;
+    }
+    const ios = isIos();
+    openModal(html`<h2>Installer Azriel Paradise</h2>
+    ${ios ? html`<ol class="install-steps">
+        <li>Touchez le bouton <strong>Partager</strong> (carré avec une flèche) en bas de Safari.</li>
+        <li>Choisissez <strong>Sur l’écran d’accueil</strong>.</li>
+        <li>Touchez <strong>Ajouter</strong> : l’icône AP apparaît sur votre écran.</li></ol>` : html`<ol class="install-steps">
+        <li>Ouvrez le menu du navigateur (⋮ en haut à droite, ou l’icône d’installation dans la barre d’adresse).</li>
+        <li>Choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</li>
+        <li>Confirmez : l’icône AP apparaît sur votre téléphone ou votre ordinateur.</li></ol>`}
+    <div class="modal-actions"><button type="button" class="btn primary" data-close>Compris</button></div>`, { label: "Installer l’application" });
+  }
+  function showBanner() {
+    if (standalone() || document.getElementById("installBanner")) return;
+    try {
+      if (localStorage.getItem("ap_install_dismissed")) return;
+    } catch {
+    }
+    const b = document.createElement("div");
+    b.id = "installBanner";
+    b.className = "install-banner";
+    b.setAttribute("role", "region");
+    b.setAttribute("aria-label", "Installer l’application");
+    b.innerHTML = `<span class="install-logo" aria-hidden="true">AP</span>
+    <span class="grow"><strong>Azriel Paradise</strong><span class="small muted">Installez l’application sur votre appareil</span></span>
+    <button class="btn primary sm" type="button" data-install>Installer</button>
+    <button class="remove-x" type="button" aria-label="Plus tard">${icon("x")}</button>`;
+    b.querySelector(".remove-x").addEventListener("click", () => {
+      b.remove();
+      try {
+        localStorage.setItem("ap_install_dismissed", "1");
+      } catch {
+      }
+    });
+    document.body.appendChild(b);
+  }
+
   // ../frontend/js/app.js
   route("/", home, { navKey: "home" });
   route("/product/:id", product, { navKey: "home" });
@@ -3243,6 +3653,14 @@ Preuve de paiement Wave jointe.`);
   route("/seller/product/:id", sellerProduct, { navKey: "account" });
   route("/admin", admin, { navKey: "account" });
   route("/legal/:page", legal, { navKey: "account" });
+  route("/vendeurs", sellersPage, { navKey: "home" });
+  route("/boutique/:id", shopPage, { navKey: "home" });
+  route("/messages", inbox, { navKey: "account" });
+  route("/messages/:id", thread, { navKey: "account" });
+  route("/contact", contactTeam, { navKey: "account" });
+  route("/vendre", () => {
+    go(state.user && state.user.role === "seller" ? "#/seller/product/new" : state.user ? "#/settings/seller" : "#/login?next=%23%2Fvendre");
+  }, { navKey: "sell" });
   var view = document.getElementById("view");
   var renderToken = 0;
   async function render2() {
@@ -3310,6 +3728,8 @@ Preuve de paiement Wave jointe.`);
     } else {
       iconBox.innerHTML = icon("user");
     }
+    document.getElementById("msgBtn").hidden = !u;
+    document.getElementById("sellNav").hidden = !(u && u.role === "seller");
     const bell = document.getElementById("notifBtn");
     bell.hidden = !u;
     let dot = bell.querySelector(".dot-badge");
@@ -3337,6 +3757,9 @@ Preuve de paiement Wave jointe.`);
     <a class="list-row" href="#/">${raw(icon("home"))}<span class="grow title">Accueil</span></a>
     ${cats.map((c) => html`<a class="list-row" href="#/?cat=${c.slug}"><span class="grow title">${c.name}</span><span class="chev">${raw(icon("chev"))}</span></a>`)}
     <a class="list-row" href="#/?cat=promo"><span class="grow title">Promotions</span><span class="chev">${raw(icon("chev"))}</span></a>
+    <a class="list-row" href="#/vendeurs">${raw(icon("store"))}<span class="grow title">Vendeurs et boutiques</span><span class="chev">${raw(icon("chev"))}</span></a>
+    ${state.user ? html`<a class="list-row" href="#/messages">${raw(icon("chat"))}<span class="grow title">Messages</span></a>` : ""}
+    ${raw(installButtonHtml())}
     <a class="list-row" href="#/about"><span class="grow title">À propos</span></a>
     <a class="list-row" href="#/settings/help"><span class="grow title">Aide et assistance</span></a>
     ${wa ? html`<a class="list-row" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour Azriel Paradise !")}"><span class="grow title">Contactez-nous sur WhatsApp</span></a>` : ""}
@@ -3423,6 +3846,7 @@ Preuve de paiement Wave jointe.`);
     }
     hydrateIcons(document);
     initPrefs();
+    initInstall();
     const splash = document.getElementById("splash");
     const root = document.documentElement;
     const reduce = root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "allow";

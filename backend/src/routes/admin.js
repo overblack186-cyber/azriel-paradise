@@ -11,6 +11,7 @@ import * as orders from '../services/orders.js';
 import { productSchema, checkProductData } from './seller.js';
 import { deleteAccount } from './account.js';
 import { siteUrl } from './auth.js';
+import { threadPayload, addMessage, supportConversation, sending, bodySchema } from './community.js';
 
 export const admin = new Hono();
 admin.use('*', requireAdmin);
@@ -135,11 +136,22 @@ admin.patch('/users/:id/seller', async (c) => {
     await notify(db, user.id, { type: 'seller', title: 'Demande vendeur refusée', body: reason || null });
   } else {
     if (user.role !== 'seller') throw conflict('Cet utilisateur n’est pas vendeur.');
-    updated = await updateProfile(db, user.id, { seller_status: 'revoked', role: 'buyer' });
+    updated = await updateProfile(db, user.id, { seller_status: 'revoked', role: 'buyer', shop_verified: false });
     await db.query("update products set status = 'hidden' where seller_id = $1 and status = 'active'", [user.id]);
     await notify(db, user.id, { type: 'seller', title: 'Droits vendeur retirés', body: reason || null });
   }
   await logAdmin(c, `seller.${action}`, 'user', user.id, { username: user.username, reason: reason || null });
+  return c.json({ ok: true, user: toPublicUser(updated) });
+});
+
+// Badge « vendeur certifié » : visible par tous sur la boutique et les produits.
+admin.patch('/users/:id/verified', async (c) => {
+  const user = await targetUser(c);
+  const { verified } = validate(await readJson(c), { verified: v.bool() });
+  if (verified && user.role !== 'seller') throw conflict('Seul un vendeur approuvé peut être certifié.');
+  const updated = await updateProfile(c.get('db'), user.id, { shop_verified: verified });
+  if (verified) await notify(c.get('db'), user.id, { type: 'seller', title: 'Votre boutique est certifiée', body: 'Le badge « Vendeur certifié » apparaît sur votre boutique.', link: '#/boutique/' + user.id });
+  await logAdmin(c, verified ? 'seller.verify' : 'seller.unverify', 'user', user.id, { username: user.username });
   return c.json({ ok: true, user: toPublicUser(updated) });
 });
 
@@ -319,6 +331,70 @@ admin.get('/payments', async (c) => {
        from payments p join orders o on o.id = p.order_id left join profiles u on u.id = p.confirmed_by
        order by p.id desc limit $1 offset $2`, [limit, offset])
   });
+});
+
+// --------------------------------------------------------------- Messagerie
+// Support : conversations entre un utilisateur et l'equipe (tous les admins y repondent).
+// Moderation : lecture seule des conversations acheteur <-> vendeur.
+admin.get('/conversations', async (c) => {
+  const kind = c.req.query('kind') === 'shop' ? 'shop' : 'support';
+  const q = qparam(c);
+  const params = [kind];
+  let extra = '';
+  if (q) { params.push(like(q)); extra = ` and (b.username ilike $2 or s.username ilike $2 or s.shop_name ilike $2)`; }
+  const rows = await c.get('db').query(
+    `select c.id, c.kind, c.last_message_at, c.seller_read_at, b.id as buyer_id, b.username as buyer_username, b.role as buyer_role,
+            s.id as seller_id, s.username as seller_username, s.shop_name,
+            (select body from messages m where m.conversation_id = c.id order by m.id desc limit 1) as last_body,
+            (select count(*) from messages m where m.conversation_id = c.id) as total,
+            (select count(*) from messages m where m.conversation_id = c.id and m.sender_id = c.buyer_id
+               and m.created_at > coalesce(c.seller_read_at, '-infinity'::timestamptz)) as unread
+       from conversations c join profiles b on b.id = c.buyer_id left join profiles s on s.id = c.seller_id
+      where c.kind = $1 ${extra} and exists (select 1 from messages m where m.conversation_id = c.id)
+      order by c.last_message_at desc limit 200`, params);
+  return c.json({
+    ok: true,
+    conversations: rows.map(r => ({
+      id: r.id, kind: r.kind, lastMessageAt: r.last_message_at, lastMessage: r.last_body, total: Number(r.total),
+      unread: r.kind === 'support' ? Number(r.unread) : 0,
+      buyer: { id: r.buyer_id, username: r.buyer_username, role: r.buyer_role },
+      seller: r.seller_id ? { id: r.seller_id, username: r.seller_username, shopName: r.shop_name } : null
+    }))
+  });
+});
+
+async function anyConversation(c) {
+  const [conv] = await c.get('db').query('select * from conversations where id = $1', [parseId(c.req.param('id'))]);
+  if (!conv) throw notFound('Conversation introuvable.');
+  return conv;
+}
+
+admin.get('/conversations/:id', async (c) => {
+  const db = c.get('db');
+  const conv = await anyConversation(c);
+  const payload = await threadPayload(db, conv, c.get('user').id, { asAdmin: true });
+  if (conv.kind === 'support') await db.query('update conversations set seller_read_at = now() where id = $1', [conv.id]);
+  await db.query('update notifications set read_at = now() where user_id = $1 and link = $2 and read_at is null', [c.get('user').id, `#/admin?tab=messages&c=${conv.id}`]);
+  return c.json({ ok: true, ...payload });
+});
+
+admin.post('/conversations/:id', sending, async (c) => {
+  const conv = await anyConversation(c);
+  if (conv.kind !== 'support') throw forbidden('Les conversations entre acheteurs et vendeurs sont en lecture seule. Écrivez directement à l’utilisateur.');
+  const { body } = validate(await readJson(c), bodySchema);
+  const message = await addMessage(c, conv, body, { asTeam: true });
+  await logAdmin(c, 'message.reply', 'user', conv.buyer_id, null);
+  return c.json({ ok: true, message }, 201);
+});
+
+// Ecrire a un acheteur ou un vendeur (certification, probleme signale...).
+admin.post('/users/:id/message', sending, async (c) => {
+  const user = await targetUser(c);
+  const { body } = validate(await readJson(c), bodySchema);
+  const conv = await supportConversation(c.get('db'), user.id);
+  const message = await addMessage(c, conv, body, { asTeam: true });
+  await logAdmin(c, 'message.send', 'user', user.id, { username: user.username });
+  return c.json({ ok: true, conversationId: conv.id, message }, 201);
 });
 
 // ----------------------------------------------------------- Signalements

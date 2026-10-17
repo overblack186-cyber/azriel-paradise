@@ -6,6 +6,7 @@ import { html, raw, ic, esc, fcfa, fmtDate, safeImg, toast, toastError, pageHead
 import { categoryIcon, icon } from '../icons.js';
 import { go } from '../router.js';
 import { currentPrefs } from '../prefs.js';
+import { contactSeller, verifiedBadge, sellerRow } from './community.js';
 
 const sessionId = (() => {
   try {
@@ -26,7 +27,7 @@ export function productCard(p) {
       <div class="body">
         <h3>${p.title}</h3>
         <div><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ''}</div>
-        ${p.seller ? html`<span class="small muted">${p.seller.shopName}</span>` : ''}
+        ${p.seller ? html`<span class="small muted">${p.seller.shopName} ${verifiedBadge(p.seller.verified)}</span>` : ''}
       </div>
     </a>
     <div class="badges">${out ? html`<span class="badge out">Rupture</span>` : html`<span class="badge stock">En stock</span>`}${p.old_price || p.is_promo ? html`<span class="badge promo">Promo</span>` : ''}</div>
@@ -104,7 +105,7 @@ export async function home(view, params, query) {
 export function footer() {
   return html`<footer class="site-footer">
     <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a></nav>
-    Azriel Paradise © 2026 – Créé par Evane GNAGBO
+    Azriel Paradise © 2026 – Créé par Diakité Ismaël
   </footer>`;
 }
 
@@ -133,7 +134,7 @@ export async function product(view, { id }) {
       <div class="stack">
         <div class="row"><span class="price price-lg">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ''}
           <span class="spacer"></span>${p.stock > 0 ? html`<span class="badge stock">En stock (${p.stock})</span>` : html`<span class="badge out">Rupture de stock</span>`}</div>
-        ${p.seller ? html`<p class="small muted">Vendu par ${p.seller.shopName}</p>` : html`<p class="small muted">Vendu par Azriel Paradise</p>`}
+        ${p.seller ? html`<div class="row"><span class="small muted">Vendu par</span> <a class="seller-link" href="#/boutique/${p.seller.id}">${ic('store')} ${p.seller.shopName}</a>${verifiedBadge(p.seller.verified)}${!state.user || state.user.id !== p.seller.id ? html`<button class="btn sm" type="button" id="contactSeller">${ic('chat')} Écrire au vendeur</button>` : ''}</div>` : html`<p class="small muted">Vendu par Azriel Paradise</p>`}
         <p class="product-desc">${p.description || 'Produit premium sourcé en Chine – qualité garantie.'}</p>
         <div class="row">
           <span class="label">Quantité</span>
@@ -157,6 +158,7 @@ export async function product(view, { id }) {
     qty = Math.max(1, Math.min(maxQty, qty + Number(b.dataset.q)));
     out.textContent = qty;
   }));
+  view.querySelector('#contactSeller')?.addEventListener('click', () => contactSeller({ id: p.seller.id, shopName: p.seller.shopName }, p));
   const addBtn = view.querySelector('#addCart');
   addBtn.addEventListener('click', () => busy(addBtn, async () => {
     try {
@@ -184,7 +186,7 @@ export async function search(view, params, query) {
     ${pageHead('Recherche', '#/')}
     <form class="toolbar" role="search" id="searchForm">
       <label class="sr-only" for="q">Rechercher un produit</label>
-      <input class="input" id="q" name="q" type="search" value="${q}" placeholder="iPhone, sneakers, montre…" autocomplete="off" enterkeyhint="search">
+      <input class="input" id="q" name="q" type="search" value="${q}" placeholder="Produit ou vendeur : iPhone, montre…" autocomplete="off" enterkeyhint="search">
       <button class="btn primary" type="submit">${ic('search')} Rechercher</button>
     </form>
     <div id="results"></div>`);
@@ -198,8 +200,9 @@ export async function search(view, params, query) {
     return;
   }
   try {
-    const r = await get(`/api/search?q=${encodeURIComponent(q)}${sessionId ? '&sessionId=' + sessionId : ''}`);
+    const [r, sr] = await Promise.all([get(`/api/search?q=${encodeURIComponent(q)}${sessionId ? '&sessionId=' + sessionId : ''}`), get(`/api/sellers?q=${encodeURIComponent(q)}`).catch(() => ({ sellers: [] }))]);
     box.innerHTML = String(html`
+      ${sr.sellers.length ? html`<h2 class="section-title">Vendeurs (${sr.sellers.length})</h2><div class="list">${sr.sellers.slice(0, 5).map(sellerRow)}</div>${sr.sellers.length > 5 ? html`<a class="link-btn" href="#/vendeurs?q=${encodeURIComponent(q)}">Voir tous les vendeurs</a>` : ''}<h2 class="section-title">Produits</h2>` : ''}
       ${r.correctedFrom ? html`<p class="muted">Résultats pour « ${r.effectiveQuery} » (au lieu de « ${q} »)</p>` : ''}
       <p class="muted small">${r.count} résultat(s)</p>
       ${r.results.length ? html`<div class="grid">${r.results.map(productCard)}</div>` : emptyState({ iconName: 'search', title: 'Aucun résultat', text: 'Essayez un autre mot ou parcourez les catégories.', action: html`<a class="btn" href="#/">Voir le catalogue</a>` })}`);
@@ -503,7 +506,7 @@ export async function notifications(view) {
 export function about(view) {
   setTitle('À propos');
   view.innerHTML = String(html`${pageHead('À propos d’Azriel Paradise', '#/')}<div class="card narrow product-desc">
-    <p>Azriel Paradise est votre passerelle privilégiée vers les meilleurs fournisseurs chinois. Fondée par Evane GNAGBO, notre mission est de démocratiser l’accès aux produits de qualité pour les revendeurs en Côte d’Ivoire et en Afrique.</p>
+    <p>Azriel Paradise est votre passerelle privilégiée vers les meilleurs fournisseurs chinois. Fondée par Diakité Ismaël, notre mission est de démocratiser l’accès aux produits de qualité pour les revendeurs en Côte d’Ivoire et en Afrique.</p>
     <p>Nous sélectionnons rigoureusement nos partenaires pour vous garantir des produits authentiques et durables. Que vous soyez un revendeur débutant ou expérimenté, notre plateforme vous offre un accès direct à des fournisseurs fiables et testés.</p>
     <p><strong>Nos valeurs :</strong> transparence, qualité et accompagnement personnalisé.</p>
     <p><strong>Notre équipe :</strong> une petite équipe passionnée basée à Abidjan, disponible pour vous aider.</p>

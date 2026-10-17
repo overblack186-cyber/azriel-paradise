@@ -10,6 +10,7 @@ import { payments } from './routes/payments.js';
 import { seller } from './routes/seller.js';
 import { admin } from './routes/admin.js';
 import { products, searchRoute, memory, info } from './routes/catalog.js';
+import { sellers, messages } from './routes/community.js';
 
 export const VERSION = '3.0.0';
 
@@ -60,6 +61,8 @@ export function createApp({ getDb, getAuth }) {
   app.route('/api/products', products);
   app.route('/api/search', searchRoute);
   app.route('/api/memory', memory);
+  app.route('/api/sellers', sellers);
+  app.route('/api/messages', messages);
 
   app.all('/api/*', (c) => c.json({ ok: false, error: 'Route API inconnue.', code: 'NOT_FOUND' }, 404));
   return app;

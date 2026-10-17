@@ -534,3 +534,49 @@ table.data tr.clickable:hover td { background: var(--surface-strong); }
   font-size: 0.85rem; line-height: 1.45; color: var(--text-soft); background: var(--accent-wash); border: 1px solid var(--border); border-radius: var(--radius); }
 .offline-banner .icon { color: var(--accent-soft); margin-top: 1px; }
 @media (max-width: 1311px) { .offline-banner { margin-left: 16px; margin-right: 16px; } }
+
+/* ------------------------------------------- Vendeurs, badge certifié */
+.badge.verified { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); text-transform: none; letter-spacing: 0; vertical-align: middle; }
+.badge.verified .icon { width: 13px; height: 13px; }
+.avatar.sm { width: 42px; height: 42px; font-size: 0.95rem; }
+.avatar.team { background: linear-gradient(135deg, #60a5fa, #c084fc); }
+.seller-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--accent-soft); text-decoration: none; }
+.seller-link .icon { width: 16px; height: 16px; }
+
+/* ---------------------------------------------------------- Messagerie */
+.chat { display: flex; flex-direction: column; gap: 8px; padding: 12px; min-height: 200px; max-height: 60vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.chat-modal { max-height: 50vh; margin: 10px 0; }
+.bubble { max-width: 82%; align-self: flex-start; display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; border-radius: 16px 16px 16px 4px; background: var(--surface-strong); overflow-wrap: anywhere; }
+.bubble.mine { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--accent); color: #fff; }
+.bubble.team:not(.mine) { border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.bubble-text { white-space: pre-wrap; }
+.bubble-author { font-size: 0.72rem; font-weight: 700; opacity: 0.85; }
+.bubble-ref { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; opacity: 0.85; }
+.bubble-ref .icon { width: 13px; height: 13px; }
+.bubble-time { font-size: 0.68rem; opacity: 0.7; align-self: flex-end; }
+.chat-form { display: flex; gap: 8px; align-items: flex-end; }
+.chat-form textarea { flex: 1; min-height: 46px; resize: vertical; }
+
+/* ------------------------------------------------- Inscription : type */
+.account-type { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; padding: 0; margin: 0 0 6px; }
+.account-type legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.type-card { position: relative; cursor: pointer; }
+.type-card input { position: absolute; opacity: 0; inset: 0; }
+.type-card > span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; text-align: center; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: border-color var(--dur), background var(--dur); }
+.type-card input:checked + span { border-color: var(--accent); background: var(--accent-wash); }
+.type-card input:focus-visible + span { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+/* ------------------------------------- Bouton + (ajouter un produit) */
+.nav-plus .plus-pill { width: 40px; height: 28px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(90deg, #60a5fa, #c084fc); box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent); }
+.nav-plus .plus-pill .icon { width: 20px; height: 20px; }
+.nav-plus[aria-current="page"] { background: transparent; }
+
+/* ------------------------------------------- Installer l'application */
+.install-banner { position: fixed; z-index: 1001; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h) + 24px + var(--safe-b));
+  width: min(calc(100% - 24px), 480px); display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.install-banner .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.install-logo { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-weight: 900; letter-spacing: -1px;
+  background: #000814; color: #a5b4fc; }
+.install-steps { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }

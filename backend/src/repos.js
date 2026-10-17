@@ -11,7 +11,7 @@ export function toPublicUser(u) {
     role: u.role, status: u.status, statusReason: u.status_reason || null, suspendedUntil: u.suspended_until || null,
     sellerStatus: u.seller_status, shopName: u.shop_name || null, shopDescription: u.shop_description || null,
     shopPhone: u.shop_phone || null, shopEmail: u.shop_email || null, shopLogoUrl: u.shop_logo_url || null,
-    shopClosed: !!u.shop_closed, shopPreparationDays: u.shop_preparation_days ?? null,
+    shopClosed: !!u.shop_closed, shopVerified: !!u.shop_verified, shopPreparationDays: u.shop_preparation_days ?? null,
     preferredDelivery: u.preferred_delivery || null, lastLoginAt: u.last_login_at || null, createdAt: u.created_at
   };
 }
@@ -29,7 +29,7 @@ export async function findByIdentifier(db, identifier) {
 }
 
 const PROFILE_COLUMNS = ['first_name', 'last_name', 'avatar_url', 'phone', 'email', 'preferred_delivery', 'shop_name',
-  'shop_description', 'shop_phone', 'shop_email', 'shop_logo_url', 'shop_closed', 'shop_preparation_days',
+  'shop_description', 'shop_phone', 'shop_email', 'shop_logo_url', 'shop_closed', 'shop_preparation_days', 'shop_verified',
   'role', 'seller_status', 'status', 'status_reason', 'suspended_until'];
 
 /** Met a jour les colonnes autorisees (liste blanche). Une chaine vide efface la valeur. */
@@ -100,7 +100,7 @@ export async function favoriteIds(db, userId) {
 export const PUBLIC_FILTER = `p.status = 'active' and (p.seller_id is null or exists (
   select 1 from profiles s where s.id = p.seller_id and s.status = 'active' and s.role = 'seller' and not s.shop_closed))`;
 
-const SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username
+const SELECT = `select p.*, u.shop_name as seller_shop, u.username as seller_username, u.shop_verified as seller_verified
   from products p left join profiles u on u.id = p.seller_id`;
 
 export async function withImages(db, rows) {
@@ -113,13 +113,13 @@ export async function withImages(db, rows) {
   const map = {};
   imgs.forEach(i => { (map[i.product_id] = map[i.product_id] || []).push({ id: i.id, url: i.url }); });
   return rows.map(r => {
-    const { seller_shop, seller_username, ...p } = r;
+    const { seller_shop, seller_username, seller_verified, ...p } = r;
     return {
       ...p,
       is_promo: p.is_promo ? 1 : 0,
       in_stock: p.stock > 0 ? 1 : 0,
       images: map[r.id] || (r.image_url ? [{ id: null, url: r.image_url }] : []),
-      seller: r.seller_id ? { id: r.seller_id, shopName: seller_shop || seller_username } : null
+      seller: r.seller_id ? { id: r.seller_id, shopName: seller_shop || seller_username, verified: !!seller_verified } : null
     };
   });
 }

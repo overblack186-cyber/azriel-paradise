@@ -7,7 +7,7 @@ import { HttpError, badRequest, conflict, readJson } from '../lib/http.js';
 import { AuthError } from '../services/supabase.js';
 import { setSessionCookies, clearSessionCookies, blockedError, rateLimit } from '../middleware.js';
 import { toPublicUser, getProfile, findByIdentifier, getPreferences, publicPreferences, favoriteIds } from '../repos.js';
-import { recordLogin, onSuccessfulLogin, securityAlert } from '../services/audit.js';
+import { recordLogin, onSuccessfulLogin, securityAlert, notify } from '../services/audit.js';
 
 const MAX_FAILED = 5;
 const LOCK_MINUTES = 15;
@@ -44,8 +44,13 @@ auth.post('/register', rateLimit({ windowMs: 3600_000, max: 15 }), async (c) => 
     username: v.string({ min: 3, max: 30, pattern: USERNAME_RE, label: '3 à 30 caractères : lettres, chiffres, point, tiret ou tiret bas.' }),
     email: v.string({ max: 254, pattern: EMAIL_RE, label: 'Adresse e-mail invalide.', lower: true }),
     password: PASSWORD_RULE,
-    phone: v.string({ max: 20, pattern: PHONE_RE, optional: true, label: 'Numéro invalide (8 à 20 chiffres).' })
+    phone: v.string({ max: 20, pattern: PHONE_RE, optional: true, label: 'Numéro invalide (8 à 20 chiffres).' }),
+    accountType: v.string({ oneOf: ['buyer', 'seller'], optional: true }),
+    shopName: v.string({ min: 2, max: 80, optional: true }),
+    shopDescription: v.string({ max: 1000, optional: true })
   });
+  const wantsShop = data.accountType === 'seller';
+  if (wantsShop && !data.shopName) throw badRequest('Indiquez le nom de votre boutique.', { shopName: 'Nom de boutique requis (2 caractères minimum).' });
   const fields = {};
   const [u1] = await db.query('select 1 from profiles where lower(username) = lower($1)', [data.username]);
   if (u1) fields.username = 'Ce nom d’utilisateur est déjà pris.';
@@ -57,16 +62,22 @@ auth.post('/register', rateLimit({ windowMs: 3600_000, max: 15 }), async (c) => 
   let res;
   try { res = await supa.signUp(data.email, data.password, `${siteUrl(c)}/`); } catch (e) { throw authFailure(e); }
   try {
-    // Le role est TOUJOURS "buyer" a l'inscription, quoi qu'envoie le navigateur.
+    // Le role est TOUJOURS "buyer" a l'inscription, quoi qu'envoie le navigateur. Un futur
+    // vendeur depose seulement une demande ("pending") : SEUL un administrateur peut l'approuver.
     await db.tx(async (tx) => {
-      await tx.query('insert into profiles (id, username, email, phone, role) values ($1, $2, $3, $4, $5)',
-        [res.userId, data.username, data.email, data.phone || null, 'buyer']);
+      await tx.query('insert into profiles (id, username, email, phone, role, seller_status, shop_name, shop_description) values ($1, $2, $3, $4, $5, $6, $7, $8)',
+        [res.userId, data.username, data.email, data.phone || null, 'buyer', wantsShop ? 'pending' : 'none', wantsShop ? data.shopName : null, wantsShop ? data.shopDescription || null : null]);
       await tx.query('insert into user_preferences (user_id) values ($1) on conflict do nothing', [res.userId]);
     });
   } catch (e) {
     await supa.deleteUser(res.userId).catch(() => {});
     if (e && e.code === '23505') throw new HttpError(409, 'Compte déjà existant.', 'ALREADY_EXISTS', { username: 'Ce nom d’utilisateur est déjà pris.' });
     throw e;
+  }
+  if (wantsShop) {
+    for (const a of await db.query("select id from profiles where role = 'admin' and status = 'active'")) {
+      await notify(db, a.id, { type: 'seller', title: 'Nouvelle demande vendeur', body: `${data.username} – boutique « ${data.shopName} »`, link: '#/admin?tab=users&sellerStatus=pending' });
+    }
   }
   if (!res.session) {
     return c.json({ ok: true, needsConfirmation: true, message: 'Compte créé. Ouvrez l’e-mail de confirmation que nous venons de vous envoyer pour activer votre compte.' }, 201);
