@@ -36,7 +36,18 @@
     </div>
   </header>
 
-  <div class="page-loader" id="pageLoader" role="progressbar" aria-label="Chargement de la page" aria-hidden="true"><span></span></div>
+  <div class="page-loader" id="pageLoader" role="status" aria-label="Chargement" aria-hidden="true">
+    <div class="pl-orb">
+      <span class="pl-ring"></span>
+      <svg class="pl-bag" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="plGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#a5b4fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+        <path class="pl-handle" d="M17 17v-3a7 7 0 0 1 14 0v3" fill="none" stroke="url(#plGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M11 17h26l-2 22a3 3 0 0 1-3 2.7H16a3 3 0 0 1-3-2.7z" fill="#000814" stroke="url(#plGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+        <text x="24" y="34.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="900" letter-spacing="-.8" fill="url(#plGrad)">AP</text>
+      </svg>
+      <span class="pl-spark s1"></span><span class="pl-spark s2"></span><span class="pl-spark s3"></span>
+    </div>
+  </div>
   <main id="view" tabindex="-1"></main>
 
   <nav class="bottom-nav" aria-label="Navigation principale">

@@ -48,8 +48,8 @@ route('/vendre', () => { go(state.user && state.user.role === 'seller' ? '#/sell
 const view = document.getElementById('view');
 let renderToken = 0;
 
-// Barre de chargement discrete en haut de l'ecran pendant le changement de page.
-// Elle n'apparait qu'au-dela de 150 ms : aucun clignotement sur les pages rapides.
+// Indicateur de chargement (petit sac AP au centre) pendant le changement de page.
+// Il n'apparait qu'au-dela de 150 ms : aucun clignotement sur les pages rapides.
 const loader = document.getElementById('pageLoader');
 let loaderTimer = null;
 function startLoading() {
