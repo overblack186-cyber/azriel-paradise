@@ -511,7 +511,7 @@ export async function orderDetail(view, { id }, query) {
                 <li>Faites une capture de ce reçu et de votre preuve de paiement Wave.</li>
                 <li>Envoyez-les sur WhatsApp : votre commande sera validée après vérification.</li></ol>
               <button class="btn primary block" id="payBtn" type="button">${ic('wave')} Payer via Wave</button>
-              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, '')}?text=${raw(waText)}">${ic('chat')} Envoyer la preuve sur WhatsApp</a>` : ''}
+              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, '')}?text=${esc(waText)}">${ic('chat')} Envoyer la preuve sur WhatsApp</a>` : ''}
               <p class="small muted">La commande passe à « Payée » uniquement après vérification du paiement par notre équipe.</p>`}
           <button class="btn danger block mt-10" id="cancelBtn" type="button">Annuler la commande</button>`
         : html`<h2 class="section-title mt-0">Paiement</h2><p>${o.payment_status === 'paid' ? html`Payée le ${fmtDate(o.paid_at)}.` : 'Aucun paiement attendu.'}</p>

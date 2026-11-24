@@ -1,7 +1,12 @@
 .claude/
 .env
+.env.*
+*.env
+!.env.example
+!variables-netlify.env.example
 .netlify/
 backend/.wrangler*/
 node_modules/
 variables-netlify.env
 Azriel-Paradise-code.zip
+*.log

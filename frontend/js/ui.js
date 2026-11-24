@@ -30,11 +30,31 @@ function render(v) {
 }
 export const ic = (name, cls) => raw(icon(name, cls));
 
-/** URL d'image sure : http(s) ou chemin local /uploads uniquement. */
+/**
+ * URL d'image sécurisée :
+ * - Autorise les chemins relatifs locaux sûrs (/img/..., img/..., /uploads/..., uploads/...)
+ * - Autorise les URL absolues http: et https:
+ * - Bloque strictement les protocoles dangereux (javascript:, data:, vbscript:, file:, etc.)
+ * - Bloque les traversées de répertoire (..) et les URL protocol-relative (//)
+ */
 export function safeImg(url) {
-  if (!url) return '';
-  if (url.startsWith('/uploads/')) return url;
-  try { const u = new URL(url); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; }
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('//') || trimmed.includes('\\') || trimmed.includes('..')) return '';
+
+  // Chemins d'actifs locaux autorisés
+  if (/^(\/)?(img|uploads)\/[a-zA-Z0-9_\-\.\/]+$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  // URLs absolues http(s)
+  try {
+    const u = new URL(trimmed);
+    return ['http:', 'https:'].includes(u.protocol) ? u.href : '';
+  } catch {
+    return '';
+  }
 }
 
 // ------------------------------------------------------------- Formatage
@@ -202,13 +222,15 @@ export function passwordField({ name, label, autocomplete = 'current-password', 
 }
 
 // Afficher / masquer un mot de passe (delegation globale)
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-toggle-pw]');
-  if (!b) return;
-  const input = b.parentElement.querySelector('input');
-  const show = input.type === 'password';
-  input.type = show ? 'text' : 'password';
-  b.setAttribute('aria-pressed', String(show));
-  b.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
-  b.innerHTML = icon(show ? 'eyeOff' : 'eye');
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-toggle-pw]');
+    if (!b) return;
+    const input = b.parentElement.querySelector('input');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(show));
+    b.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    b.innerHTML = icon(show ? 'eyeOff' : 'eye');
+  });
+}

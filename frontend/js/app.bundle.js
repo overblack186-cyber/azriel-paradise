@@ -474,7 +474,7 @@
   };
 
   // ../frontend/js/offline.js
-  var OFFLINE = location.protocol === "file:" || new URLSearchParams(location.search).has("apercu");
+  var OFFLINE = typeof location !== "undefined" && (location.protocol === "file:" || new URLSearchParams(location.search).has("apercu"));
   var OFFLINE_MESSAGE = "Mode aperçu : cette fonction (comptes, connexion, favoris, commandes, paiement, administration) nécessite la version en ligne d’Azriel Paradise.";
   var norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   function publicProducts() {
@@ -900,10 +900,15 @@
   }
   var ic = (name, cls) => raw(icon(name, cls));
   function safeImg(url) {
-    if (!url) return "";
-    if (url.startsWith("/uploads/")) return url;
+    if (!url || typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("//") || trimmed.includes("\\") || trimmed.includes("..")) return "";
+    if (/^(\/)?(img|uploads)\/[a-zA-Z0-9_\-\.\/]+$/.test(trimmed)) {
+      return trimmed;
+    }
     try {
-      const u = new URL(url);
+      const u = new URL(trimmed);
       return ["http:", "https:"].includes(u.protocol) ? u.href : "";
     } catch {
       return "";
@@ -1072,16 +1077,18 @@
     <div class="password-wrap"><input id="${id}" name="${name}" type="password" autocomplete="${autocomplete}" required ${minlength ? raw(`minlength="${minlength}"`) : ""}>
     <button class="icon-btn" type="button" data-toggle-pw aria-label="Afficher le mot de passe" aria-pressed="false">${ic("eye")}</button></div></div>`;
   }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-toggle-pw]");
-    if (!b) return;
-    const input = b.parentElement.querySelector("input");
-    const show = input.type === "password";
-    input.type = show ? "text" : "password";
-    b.setAttribute("aria-pressed", String(show));
-    b.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
-    b.innerHTML = icon(show ? "eyeOff" : "eye");
-  });
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-toggle-pw]");
+      if (!b) return;
+      const input = b.parentElement.querySelector("input");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.setAttribute("aria-pressed", String(show));
+      b.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      b.innerHTML = icon(show ? "eyeOff" : "eye");
+    });
+  }
 
   // ../frontend/js/views/community.js
   var verifiedBadge = (on) => on ? html`<span class="badge verified" title="Vendeur certifié par Azriel Paradise">${ic("check")} Certifié</span>` : "";
@@ -1835,7 +1842,7 @@ Preuve de paiement Wave jointe.`);
                 <li>Faites une capture de ce reçu et de votre preuve de paiement Wave.</li>
                 <li>Envoyez-les sur WhatsApp : votre commande sera validée après vérification.</li></ol>
               <button class="btn primary block" id="payBtn" type="button">${ic("wave")} Payer via Wave</button>
-              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${raw(waText)}">${ic("chat")} Envoyer la preuve sur WhatsApp</a>` : ""}
+              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${esc(waText)}">${ic("chat")} Envoyer la preuve sur WhatsApp</a>` : ""}
               <p class="small muted">La commande passe à « Payée » uniquement après vérification du paiement par notre équipe.</p>`}
           <button class="btn danger block mt-10" id="cancelBtn" type="button">Annuler la commande</button>` : html`<h2 class="section-title mt-0">Paiement</h2><p>${o.payment_status === "paid" ? html`Payée le ${fmtDate(o.paid_at)}.` : "Aucun paiement attendu."}</p>
           ${wa ? html`<a class="btn whatsapp block" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour, question sur ma commande " + o.reference)}">${ic("chat")} Contacter le support</a>` : ""}`}

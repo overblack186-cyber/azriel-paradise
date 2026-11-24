@@ -10,7 +10,7 @@
 import { CATALOG } from './catalog-data.js';
 
 // Aussi activable par ?apercu dans l'adresse (hebergement statique sans backend).
-export const OFFLINE = location.protocol === 'file:' || new URLSearchParams(location.search).has('apercu');
+export const OFFLINE = typeof location !== 'undefined' && (location.protocol === 'file:' || new URLSearchParams(location.search).has('apercu'));
 
 export const OFFLINE_MESSAGE = 'Mode aperçu : cette fonction (comptes, connexion, favoris, commandes, paiement, administration) nécessite la version en ligne d’Azriel Paradise.';
 

@@ -103,26 +103,62 @@ export async function securityHeaders(c, next) {
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('X-Frame-Options', 'DENY');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
-  c.header('Cache-Control', 'no-store');
+  c.header('X-XSS-Protection', '0');
+  c.header('Cache-Control', 'no-store, no-cache, must-revalidate, private');
 }
 
 const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);
 /** CSRF : une requete qui modifie des donnees doit venir du site lui-meme (ou d'ALLOWED_ORIGINS). */
 export async function originCheck(c, next) {
   if (SAFE.has(c.req.method)) return next();
-  const origin = c.req.header('origin');
-  if (!origin) return next(); // clients hors navigateur (webhooks, tests)
+
+  // Protection par métadonnées Fetch (navigateurs récents)
+  const fetchSite = c.req.header('sec-fetch-site');
+  if (fetchSite === 'cross-site') {
+    throw forbidden('Origine de la requête non autorisée.');
+  }
+
   const self = new URL(c.req.url).origin;
   const allowed = String(c.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim().replace(/\/$/, '')).filter(Boolean);
   if (c.env.PUBLIC_URL) allowed.push(String(c.env.PUBLIC_URL).replace(/\/$/, ''));
-  if (origin === self || allowed.includes(origin)) return next();
-  throw forbidden('Origine de la requête non autorisée.');
+
+  const origin = c.req.header('origin');
+  if (origin) {
+    if (origin === self || allowed.includes(origin)) return next();
+    throw forbidden('Origine de la requête non autorisée.');
+  }
+
+  // Si Origin est omis, contrôle de secours via Referer
+  const referer = c.req.header('referer');
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (refOrigin === self || allowed.includes(refOrigin)) return next();
+      throw forbidden('Origine de la requête non autorisée.');
+    } catch {
+      throw forbidden('Origine de la requête non autorisée.');
+    }
+  }
+
+  return next();
+}
+
+/** Récupération sécurisée de l'adresse IP cliente (priorité à Netlify Edge). */
+export function getClientIp(c) {
+  const nfIp = c.req.header('x-nf-client-connection-ip');
+  if (nfIp && nfIp.trim()) return nfIp.trim();
+  const fwd = c.req.header('x-forwarded-for');
+  if (fwd && fwd.trim()) {
+    const parts = fwd.split(',').map(s => s.trim()).filter(Boolean);
+    if (parts.length) return parts[0];
+  }
+  return 'local';
 }
 
 // Limitation simple par instance de la fonction (complete les limites de
 // Supabase Auth et le verrouillage de compte stocke en base, qui lui est global).
 const buckets = new Map();
-export function rateLimit({ windowMs, max, key = (c) => c.req.header('x-nf-client-connection-ip') || c.req.header('x-forwarded-for')?.split(',')[0].trim() || 'local' }) {
+export function rateLimit({ windowMs, max, key = (c) => getClientIp(c) }) {
   return async (c, next) => {
     if (c.env.RATE_LIMIT_DISABLED === 'true') return next();
     const k = `${new URL(c.req.url).pathname}:${key(c)}`;

@@ -2076,21 +2076,48 @@ async function securityHeaders(c, next) {
   c.header("X-Content-Type-Options", "nosniff");
   c.header("X-Frame-Options", "DENY");
   c.header("Referrer-Policy", "strict-origin-when-cross-origin");
-  c.header("Cache-Control", "no-store");
+  c.header("X-XSS-Protection", "0");
+  c.header("Cache-Control", "no-store, no-cache, must-revalidate, private");
 }
 var SAFE = /* @__PURE__ */ new Set(["GET", "HEAD", "OPTIONS"]);
 async function originCheck(c, next) {
   if (SAFE.has(c.req.method)) return next();
-  const origin = c.req.header("origin");
-  if (!origin) return next();
+  const fetchSite = c.req.header("sec-fetch-site");
+  if (fetchSite === "cross-site") {
+    throw forbidden("Origine de la requ\xEAte non autoris\xE9e.");
+  }
   const self = new URL(c.req.url).origin;
   const allowed = String(c.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
   if (c.env.PUBLIC_URL) allowed.push(String(c.env.PUBLIC_URL).replace(/\/$/, ""));
-  if (origin === self || allowed.includes(origin)) return next();
-  throw forbidden("Origine de la requ\xEAte non autoris\xE9e.");
+  const origin = c.req.header("origin");
+  if (origin) {
+    if (origin === self || allowed.includes(origin)) return next();
+    throw forbidden("Origine de la requ\xEAte non autoris\xE9e.");
+  }
+  const referer = c.req.header("referer");
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (refOrigin === self || allowed.includes(refOrigin)) return next();
+      throw forbidden("Origine de la requ\xEAte non autoris\xE9e.");
+    } catch {
+      throw forbidden("Origine de la requ\xEAte non autoris\xE9e.");
+    }
+  }
+  return next();
+}
+function getClientIp(c) {
+  const nfIp = c.req.header("x-nf-client-connection-ip");
+  if (nfIp && nfIp.trim()) return nfIp.trim();
+  const fwd = c.req.header("x-forwarded-for");
+  if (fwd && fwd.trim()) {
+    const parts = fwd.split(",").map((s) => s.trim()).filter(Boolean);
+    if (parts.length) return parts[0];
+  }
+  return "local";
 }
 var buckets = /* @__PURE__ */ new Map();
-function rateLimit({ windowMs, max, key = (c) => c.req.header("x-nf-client-connection-ip") || c.req.header("x-forwarded-for")?.split(",")[0].trim() || "local" }) {
+function rateLimit({ windowMs, max, key = (c) => getClientIp(c) }) {
   return async (c, next) => {
     if (c.env.RATE_LIMIT_DISABLED === "true") return next();
     const k = `${new URL(c.req.url).pathname}:${key(c)}`;
