@@ -21,7 +21,7 @@ export const isApiConfigured = (env) => !!env.WAVE_API_KEY;
 export const manualInfo = (env) => ({
   mode: 'manual',
   payUrl: env.WAVE_MERCHANT_LINK || null,
-  whatsappNumber: env.WHATSAPP_NUMBER || null
+  whatsappNumber: env.WHATSAPP_NUMBER || '2250173176867'
 });
 
 export async function createCheckout(env, order, { successUrl, errorUrl }) {

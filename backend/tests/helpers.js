@@ -104,7 +104,7 @@ export function createFakeSupabase(db) {
 export async function setup(envOverrides = {}) {
   const db = await createTestDb();
   const supa = createFakeSupabase(db);
-  const env = { RATE_LIMIT_DISABLED: 'true', WHATSAPP_NUMBER: '2250103434830', WAVE_WEBHOOK_SECRET: 'secret-webhook-de-test', ...envOverrides };
+  const env = { RATE_LIMIT_DISABLED: 'true', WHATSAPP_NUMBER: '2250173176867', WAVE_WEBHOOK_SECRET: 'secret-webhook-de-test', ...envOverrides };
   const app = createApp({ getDb: () => db, getAuth: () => supa });
   return { db, supa, env, app, client: () => new Client(app, env) };
 }

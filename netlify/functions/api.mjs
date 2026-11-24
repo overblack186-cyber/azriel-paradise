@@ -4684,7 +4684,7 @@ var isApiConfigured = (env) => !!env.WAVE_API_KEY;
 var manualInfo = (env) => ({
   mode: "manual",
   payUrl: env.WAVE_MERCHANT_LINK || null,
-  whatsappNumber: env.WHATSAPP_NUMBER || null
+  whatsappNumber: env.WHATSAPP_NUMBER || "2250173176867"
 });
 async function createCheckout(env, order, { successUrl, errorUrl }) {
   const res = await fetch(`${env.WAVE_API_BASE || "https://api.wave.com"}/v1/checkout/sessions`, {
@@ -5741,7 +5741,7 @@ function info(c, version) {
   return c.json({
     ok: true,
     version,
-    supportWhatsapp: env.WHATSAPP_NUMBER || null,
+    supportWhatsapp: env.WHATSAPP_NUMBER || "2250173176867",
     supportEmail: env.SUPPORT_EMAIL || null,
     features: {
       emailReset: true,

@@ -2,7 +2,7 @@
 // Catalogue de base (identique au remplissage initial de la base de donnees).
 export const CATALOG = {
   "version": "3.0.0",
-  "supportWhatsapp": "2250103434830",
+  "supportWhatsapp": "2250173176867",
   "categories": [
     {
       "id": 1,

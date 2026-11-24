@@ -125,7 +125,7 @@ Si vous modifiez `frontend/js/…`, reconstruisez d’abord le fichier unique :
   `WAVE_WEBHOOK_SECRET` dans Netlify, puis déclarez le webhook `https://VOTRE-SITE.netlify.app/api/payments/wave/webhook`.
   La signature est vérifiée par le serveur. Ce mode n’a pas pu être testé avec un vrai compte Wave.
 
-Variables facultatives : `WHATSAPP_NUMBER` (défaut 2250103434830), `WAVE_MERCHANT_LINK`, `SUPPORT_EMAIL`,
+Variables facultatives : `WHATSAPP_NUMBER` (défaut 2250173176867), `WAVE_MERCHANT_LINK`, `SUPPORT_EMAIL`,
 `SUPABASE_JWT_SECRET` (uniquement pour un ancien projet Supabase en HS256).
 
 ---

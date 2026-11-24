@@ -32,7 +32,7 @@ const categories = CATEGORIES.map((c, i) => ({
 fs.writeFileSync(path.join(FRONT, 'catalog-data.js'),
   '// FICHIER GENERE par backend/scripts/build-frontend.js : ne pas modifier a la main.\n' +
   '// Catalogue de base (identique au remplissage initial de la base de donnees).\n' +
-  `export const CATALOG = ${JSON.stringify({ version: pkg.version, supportWhatsapp: '2250103434830', categories, products, shippingModes: listModes() }, null, 2)};\n`);
+  `export const CATALOG = ${JSON.stringify({ version: pkg.version, supportWhatsapp: '2250173176867', categories, products, shippingModes: listModes() }, null, 2)};\n`);
 
 buildSync({
   entryPoints: [path.join(FRONT, 'app.js')],

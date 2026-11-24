@@ -65,7 +65,7 @@ export function info(c, version) {
   return c.json({
     ok: true,
     version,
-    supportWhatsapp: env.WHATSAPP_NUMBER || null,
+    supportWhatsapp: env.WHATSAPP_NUMBER || '2250173176867',
     supportEmail: env.SUPPORT_EMAIL || null,
     features: {
       emailReset: true, waveApi: !!env.WAVE_API_KEY, twoFactor: false,

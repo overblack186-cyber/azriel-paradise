@@ -74,7 +74,7 @@
   // ../frontend/js/catalog-data.js
   var CATALOG = {
     "version": "3.0.0",
-    "supportWhatsapp": "2250103434830",
+    "supportWhatsapp": "2250173176867",
     "categories": [
       {
         "id": 1,
@@ -1729,6 +1729,61 @@
       box.innerHTML = String(emptyState({ iconName: "info", title: "Commandes indisponibles", text: e.message }));
     }
   }
+  function receiptImageData(order, deliveryLabel) {
+    const number = (value) => new Intl.NumberFormat("fr-FR").format(Number(value || 0)) + " FCFA";
+    const entries = [
+      { text: "AZRIEL PARADISE", size: 38, bold: true, color: "#34234f", gap: 18 },
+      { text: "REÇU DE COMMANDE", size: 25, bold: true, color: "#1f2937", gap: 12 },
+      { text: `Commande : ${order.reference}`, size: 20, bold: true, color: "#334155", gap: 8 },
+      { text: `Date : ${fmtDate(order.created_at)}`, size: 17, color: "#475569", gap: 8 },
+      { text: `Client : ${order.customer_name}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Téléphone : ${order.customer_phone}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Livraison : ${deliveryLabel}`, size: 18, color: "#334155", gap: 18 },
+      { text: "ARTICLES", size: 18, bold: true, color: "#34234f", gap: 8 },
+      ...order.items.map((item) => ({ text: `${item.title} × ${item.quantity} — ${number(item.unit_price * item.quantity)}`, size: 17, color: "#334155", gap: 6 })),
+      { text: `Sous-total : ${number(order.subtotal)}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Livraison : ${number(order.shipping_fee)}`, size: 18, color: "#334155", gap: 8 },
+      { text: `TOTAL : ${number(order.total)}`, size: 23, bold: true, color: "#34234f", gap: 0 }
+    ];
+    const canvas = document.createElement("canvas");
+    canvas.width = 1e3;
+    let ctx = canvas.getContext("2d");
+    const maxWidth = 840;
+    const lineHeight = (entry) => Math.ceil(entry.size * 1.55);
+    const wrapped = entries.map((entry) => {
+      ctx.font = `${entry.bold ? "700 " : ""}${entry.size}px Arial, sans-serif`;
+      const words = entry.text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      return { ...entry, lines };
+    });
+    const padding = 80;
+    canvas.height = padding * 2 + wrapped.reduce((sum, entry) => sum + lineHeight(entry) * entry.lines.length + entry.gap, 0);
+    ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#f8f7fb";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#6d4aa1";
+    ctx.fillRect(0, 0, 14, canvas.height);
+    let y = padding;
+    for (const entry of wrapped) {
+      ctx.font = `${entry.bold ? "700 " : ""}${entry.size}px Arial, sans-serif`;
+      ctx.fillStyle = entry.color;
+      for (const line of entry.lines) {
+        ctx.fillText(line, padding, y);
+        y += lineHeight(entry);
+      }
+      y += entry.gap;
+    }
+    return canvas.toDataURL("image/png");
+  }
   async function orderDetail(view2, { id }, query) {
     let o;
     try {
@@ -1780,12 +1835,27 @@ Preuve de paiement Wave jointe.`);
                 <li>Faites une capture de ce reçu et de votre preuve de paiement Wave.</li>
                 <li>Envoyez-les sur WhatsApp : votre commande sera validée après vérification.</li></ol>
               <button class="btn primary block" id="payBtn" type="button">${ic("wave")} Payer via Wave</button>
-              ${wa ? html`<a class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${raw(waText)}">${ic("chat")} Envoyer la preuve sur WhatsApp</a>` : ""}
+              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${raw(waText)}">${ic("chat")} Envoyer la preuve sur WhatsApp</a>` : ""}
               <p class="small muted">La commande passe à « Payée » uniquement après vérification du paiement par notre équipe.</p>`}
           <button class="btn danger block mt-10" id="cancelBtn" type="button">Annuler la commande</button>` : html`<h2 class="section-title mt-0">Paiement</h2><p>${o.payment_status === "paid" ? html`Payée le ${fmtDate(o.paid_at)}.` : "Aucun paiement attendu."}</p>
           ${wa ? html`<a class="btn whatsapp block" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour, question sur ma commande " + o.reference)}">${ic("chat")} Contacter le support</a>` : ""}`}
       </aside>
     </div>`);
+    const sendProofBtn = view2.querySelector("#sendProofBtn");
+    if (sendProofBtn) sendProofBtn.addEventListener("click", () => {
+      try {
+        const image = document.createElement("a");
+        image.href = receiptImageData(o, deliveryLabel);
+        image.download = `Azriel-Paradise-${String(o.reference).replace(/[^a-z0-9_-]/gi, "-")}.png`;
+        image.hidden = true;
+        document.body.appendChild(image);
+        image.click();
+        image.remove();
+        toast("Reçu téléchargé. Dans WhatsApp, joins aussi la capture Wave avant l’envoi.");
+      } catch {
+        toast("Le reçu n’a pas pu être préparé. Tu peux joindre la capture Wave dans WhatsApp.", "error");
+      }
+    });
     const payBtn = view2.querySelector("#payBtn");
     if (payBtn) payBtn.addEventListener("click", () => busy(payBtn, async () => {
       try {
