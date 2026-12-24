@@ -12,7 +12,7 @@ export const verifiedBadge = (on) => (on ? html`<span class="badge verified" tit
 function shopLogo(s, cls = '') {
   if (s.team) return html`<span class="avatar team ${cls}">AP</span>`;
   const src = safeImg(s.logoUrl || s.image);
-  return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="">` : initials({ username: s.shopName || s.name || '?' })}</span>`;
+  return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="" loading="lazy" decoding="async" width="92" height="92">` : initials({ username: s.shopName || s.name || '?' })}</span>`;
 }
 
 export function sellerRow(s) {

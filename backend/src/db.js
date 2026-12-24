@@ -5,10 +5,10 @@
 //   db.tx(async (tx) => { ... })  -> transaction (tout ou rien)
 import postgres from 'postgres';
 
-export function createDb(connectionString) {
+export function createDb(connectionString, options = {}) {
   const sql = postgres(connectionString, {
     max: 5,
-    prepare: false,      // compatible avec les pools en mode "transaction"
+    prepare: options.prepare ?? false, // false : pooler "transaction" ; true : Hyperdrive
     fetch_types: false,  // evite une requete supplementaire a chaque connexion
     idle_timeout: 10,
     connect_timeout: 10

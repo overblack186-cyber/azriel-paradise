@@ -1,0 +1,16 @@
+# Cloudflare Pages — Azriel Paradise
+# Site statique : frontend/ (aucune compilation necessaire)
+# API /api/*    : functions/api/[[path]].mjs -> backend/src/ (Hono + Supabase)
+# Les secrets Supabase se configurent dans Cloudflare > Pages > Settings >
+# Environment variables (ou via "npx wrangler pages secret put", jamais dans ce fichier).
+
+name = "azriel-paradise"
+pages_build_output_dir = "frontend"
+compatibility_date = "2026-12-24"
+compatibility_flags = ["nodejs_compat"]
+
+# Optionnel (plan Workers Payant) : ajouter la liaison Hyperdrive apres creation
+# de la configuration Hyperdrive dans le compte Cloudflare :
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<VOTRE_HYPERDRIVE_ID>"

@@ -43,7 +43,7 @@ export function safeImg(url) {
   if (!trimmed) return '';
   if (trimmed.startsWith('//') || trimmed.includes('\\') || trimmed.includes('..')) return '';
 
-  // Chemins d'actifs locaux autorisés
+  // Chemins d'actifs locaux autoris?s
   if (/^(\/)?(img|uploads)\/[a-zA-Z0-9_\-\.\/]+$/.test(trimmed)) {
     return trimmed;
   }
@@ -55,6 +55,34 @@ export function safeImg(url) {
   } catch {
     return '';
   }
+}
+
+/**
+ * Rend une image produit optimisee (AVIF/WebP + srcset) quand l'URL pointe vers
+ * un asset produit local connu /img/products/<name>.jpg (ou URL absolue du m?me
+ * asset). Les fichiers -480/-800 .avif/.webp/.jpg sont g?n?r?s ? c?t? des JPG
+ * originaux (originaux conserv?s). Fallback <img> original sinon.
+ * Ne remplace aucune image par une autre.
+ */
+export function productImage(url, { alt = '', loading = 'lazy', sizes = '(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 25vw', eager = false, width = 800, height = 800, className = '' } = {}) {
+  const rawSrc = safeImg(url);
+  if (!rawSrc) return '';
+  // Normalise les URLs absolues du catalogue Netlify vers le chemin local ?quivalent
+  // (m?me image, m?me nom) pour pouvoir servir les variantes locales.
+  const src = rawSrc.replace(/^https?:\/\/azriel-paradise\.netlify\.app(?=\/img\/products\/)/i, '');
+  const load = eager ? 'eager' : loading;
+  const fetch = eager ? ' fetchpriority="high"' : (loading === 'lazy' ? ' fetchpriority="low"' : '');
+  const cls = className ? ` class="${esc(className)}"` : '';
+  const m = src.match(/^(.*\/img\/products\/)([^\/?#]+)\.jpg(?:[?#].*)?$/i);
+  if (m) {
+    const base = m[1] + m[2];
+    const jpg = src;
+    const avif = `${base}-480.avif 480w, ${base}-800.avif 800w`;
+    const webp = `${base}-480.webp 480w, ${base}-800.webp 800w`;
+    const jpgSet = `${base}-480.jpg 480w, ${jpg} 800w`;
+    return `<picture><source type="image/avif" srcset="${avif}" sizes="${esc(sizes)}"><source type="image/webp" srcset="${webp}" sizes="${esc(sizes)}"><img src="${esc(jpg)}" srcset="${esc(jpgSet)}" sizes="${esc(sizes)}" alt="${esc(alt)}" loading="${load}" decoding="async"${fetch} width="${width}" height="${height}"${cls}></picture>`;
+  }
+  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="${load}" decoding="async"${fetch} width="${width}" height="${height}"${cls}>`;
 }
 
 // ------------------------------------------------------------- Formatage
@@ -79,7 +107,7 @@ export const initials = (u) => {
 
 export function avatarHtml(u, cls = '') {
   const src = u && safeImg(u.avatarUrl);
-  return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="">` : initials(u)}</span>`;
+  return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="" loading="lazy" decoding="async" width="92" height="92">` : initials(u)}</span>`;
 }
 
 // ---------------------------------------------------------------- Toasts

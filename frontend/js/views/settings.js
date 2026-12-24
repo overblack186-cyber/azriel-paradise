@@ -452,7 +452,7 @@ RENDER.seller = async (body) => {
   body.innerHTML = String(html`
     <h2>Boutique</h2>
     <div class="settings-group"><div class="setting">
-      <span class="avatar lg">${u.shopLogoUrl ? html`<img src="${u.shopLogoUrl}" alt="">` : ic('store')}</span>
+      <span class="avatar lg">${u.shopLogoUrl ? html`<img src="${safeImg(u.shopLogoUrl) || u.shopLogoUrl}" alt="" loading="lazy" decoding="async" width="92" height="92">` : ic('store')}</span>
       <div class="grow"><div class="title">Logo de la boutique</div><div class="sub">Image carrée recommandée, 5 Mo maximum.</div></div>
       <label class="btn sm" for="logoFile">${ic('camera')} Changer</label><input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
       ${u.shopLogoUrl ? html`<button class="btn sm danger" type="button" id="logoDel">Retirer</button>` : ''}

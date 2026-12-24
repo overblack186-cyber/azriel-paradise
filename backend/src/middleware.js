@@ -143,10 +143,12 @@ export async function originCheck(c, next) {
   return next();
 }
 
-/** Récupération sécurisée de l'adresse IP cliente (priorité à Netlify Edge). */
+/** Récupération sécurisée de l'adresse IP cliente (priorité à Netlify Edge / Cloudflare). */
 export function getClientIp(c) {
   const nfIp = c.req.header('x-nf-client-connection-ip');
   if (nfIp && nfIp.trim()) return nfIp.trim();
+  const cfIp = c.req.header('cf-connecting-ip');
+  if (cfIp && cfIp.trim()) return cfIp.trim();
   const fwd = c.req.header('x-forwarded-for');
   if (fwd && fwd.trim()) {
     const parts = fwd.split(',').map(s => s.trim()).filter(Boolean);

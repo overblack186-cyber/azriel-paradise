@@ -117,9 +117,9 @@ export async function loadInfo() {
   return state.info;
 }
 
-export async function loadCategories() {
-  if (state.categories.length) return state.categories;
-  try { state.categories = (await get('/api/products/categories')).categories; } catch { state.categories = []; }
+export async function loadCategories({ force = false } = {}) {
+  if (!force && state.categories.length) return state.categories;
+  try { state.categories = (await get('/api/products/categories')).categories || []; } catch { /* garder l'ancien cache */ }
   return state.categories;
 }
 

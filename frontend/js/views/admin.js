@@ -250,7 +250,7 @@ RENDER.products = async (body, query) => {
       <button class="btn" type="submit">Filtrer</button><button class="btn primary" type="button" id="newP">${ic('plus')} Produit plateforme</button></form>
     <p class="small muted">${r.total} produit(s)</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>Produit</th><th>Vendeur</th><th>Prix</th><th>Stock</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
-    ${r.products.map(p => html`<tr><td><div class="row nowrap">${safeImg(p.image_url) ? html`<img src="${safeImg(p.image_url)}" alt="" width="40" height="40" class="mini-thumb">` : ''}<strong>${p.title}</strong></div></td>
+    ${r.products.map(p => html`<tr><td><div class="row nowrap">${safeImg(p.image_url) ? html`<img src="${safeImg(p.image_url)}" alt="" width="40" height="40" class="mini-thumb" loading="lazy" decoding="async">` : ''}<strong>${p.title}</strong></div></td>
       <td class="small">${p.seller ? p.seller.shopName : 'Azriel Paradise'}</td><td>${fcfa(p.price)}</td><td>${p.stock}</td><td><span class="status ${p.status}">${PSTATUS[p.status]}</span></td>
       <td><div class="row nowrap">
         <button class="btn sm" data-edit="${p.id}" aria-label="Modifier ${p.title}">${ic('edit')}</button>

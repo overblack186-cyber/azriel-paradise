@@ -17,13 +17,13 @@ const sessionId = (() => {
 })();
 
 // --------------------------------------------------------- Carte produit
-export function productCard(p) {
+export function productCard(p, { eager = false } = {}) {
   const img = safeImg(p.image_url || (p.images && p.images[0] && p.images[0].url));
   const fav = state.favoriteIds.has(p.id);
   const out = !(p.stock > 0);
   return html`<article class="product-card">
     <a class="open" href="#/product/${p.id}" aria-label="${p.title}, ${fcfa(p.price)}">
-      <div class="thumb">${img ? html`<img src="${img}" alt="" loading="lazy" decoding="async">` : ic(categoryIcon(p))}</div>
+      <div class="thumb">${img ? raw(productImage(img, { alt: p.title, eager, loading: eager ? 'eager' : 'lazy', sizes: '(max-width: 700px) calc(50vw - 24px), (max-width: 1100px) calc((100vw - 72px) / 3), 260px', width: 800, height: 800 })) : ic(categoryIcon(p))}</div>
       <div class="body">
         <h3>${p.title}</h3>
         <div class="price-row"><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ''}</div>
@@ -59,47 +59,61 @@ document.addEventListener('click', async (e) => {
 
 // --------------------------------------------------------------- Accueil
 export async function home(view, params, query) {
-  setTitle('');
+  setTitle('Accueil');
   const cat = query.get('cat') || 'all';
-  const cats = await loadCategories();
+  const sort = query.get('sort') || 'default';
+  // Rendu immediat (squelette) : ne pas bloquer l'affichage sur les categories.
   view.innerHTML = String(html`
-    <h1 class="hero">Les Fournisseurs</h1>
-    <p class="promo">Disponible en Côte d’Ivoire pour le moment – Paiements via Wave acceptés !</p>
-    <div class="chips" role="toolbar" aria-label="Catégories">
-      <button class="chip" type="button" data-cat="all" aria-pressed="${cat === 'all'}">Tout</button>
-      ${cats.map(c => html`<button class="chip" type="button" data-cat="${c.slug}" aria-pressed="${cat === c.slug}">${c.name}</button>`)}
-      <button class="chip" type="button" data-cat="promo" aria-pressed="${cat === 'promo'}">Promotions</button>
+    <section class="hero">
+      <h1>Azriel Paradise, <span class="hero-mark">votre passerelle</span> vers les meilleurs fournisseurs</h1>
+      <p class="muted">Qualité premium • petites quantités • pour lancer ou développer votre business.</p>
+    </section>
+    <div class="filters" id="homeCats" aria-label="Catégories">
+      <a class="chip ${cat === 'all' ? 'active' : ''}" href="#/">Tous</a>
+      <a class="chip ${cat === 'promo' ? 'active' : ''}" href="#/?cat=promo">Promotions</a>
     </div>
-    <section aria-label="Produits"><div class="grid" id="productGrid">${Array.from({ length: 8 }, () => raw('<div class="skeleton"></div>'))}</div></section>
-    <div class="trustpilot">EXCELLENT <span class="stars" aria-hidden="true">★★★★★</span><br>Noté 4,6/5 sur Trustpilot</div>
-    <div class="description">
-      <h2>AZRIEL PARADISE</h2>
-      <p>Votre passerelle vers les meilleurs fournisseurs chinois. Nous sélectionnons pour vous des produits de qualité auprès de partenaires fiables pour propulser votre business de revente.</p>
-      <p>Qualité, fiabilité et rentabilité au rendez-vous.</p>
+    <div class="section-head">
+      <h2 class="section-title">Nos produits</h2>
+      <select class="input sort" id="sortSel" aria-label="Trier les produits">
+        <option value="default">Trier par</option>
+        <option value="price-asc" ${sort === 'price-asc' ? raw('selected') : ''}>Prix croissant</option>
+        <option value="price-desc" ${sort === 'price-desc' ? raw('selected') : ''}>Prix décroissant</option>
+        <option value="new" ${sort === 'new' ? raw('selected') : ''}>Nouveautés</option>
+      </select>
     </div>
-    <div class="avantages">
-      <div>${ic('shield')}Paiement<br>sécurisé via Wave</div>
-      <div>${ic('truck')}Livraison<br>rapide ou économique</div>
-      <div>${ic('chat')}Service client<br>via WhatsApp</div>
-    </div>
-    ${footer()}`);
+    <div id="productsGrid" class="grid">${Array.from({ length: 6 }, () => raw('<div class="skeleton"></div>'))}</div>`);
+  view.querySelector('#sortSel').addEventListener('change', (e) => {
+    const u = new URL(location.href);
+    if (e.target.value === 'default') u.hash = cat === 'all' ? '#/' : `#/?cat=${cat}`;
+    else u.hash = `#/?cat=${cat}&sort=${e.target.value}`;
+    location.hash = u.hash;
+  });
+  const grid = view.querySelector('#productsGrid');
+  const catsBox = view.querySelector('#homeCats');
 
-  view.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
-    go(b.dataset.cat === 'all' ? '#/' : `#/?cat=${b.dataset.cat}`);
-  }));
-  const active = view.querySelector('.chip[aria-pressed="true"]');
-  if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const catsPromise = loadCategories().then((cats) => {
+    if (!catsBox || !cats.length) return;
+    catsBox.innerHTML = String(html`
+      <a class="chip ${cat === 'all' ? 'active' : ''}" href="#/">Tous</a>
+      ${cats.map(c => html`<a class="chip ${cat === c.slug ? 'active' : ''}" href="#/?cat=${c.slug}">${c.name}</a>`)}
+      <a class="chip ${cat === 'promo' ? 'active' : ''}" href="#/?cat=promo">Promotions</a>`);
+  }).catch(() => { /* categories non bloquantes */ });
 
-  const grid = view.querySelector('#productGrid');
-  try {
-    const qs = cat === 'promo' ? '?promo=true' : (cat !== 'all' ? `?category=${encodeURIComponent(cat)}` : '');
-    const { products } = await get('/api/products' + qs);
-    grid.innerHTML = products.length
-      ? String(html`${products.map(productCard)}`)
-      : String(emptyState({ iconName: 'bag', title: 'Aucun produit ici pour le moment', text: 'Revenez bientôt ou explorez une autre catégorie.' }));
-  } catch (e) {
-    grid.innerHTML = String(emptyState({ iconName: 'info', title: 'Catalogue indisponible', text: e.message }));
-  }
+  const productsPromise = (async () => {
+    try {
+      const qs = cat === 'promo' ? '?promo=true' : (cat !== 'all' ? `?category=${encodeURIComponent(cat)}` : '');
+      let { products } = await get(`/api/products${qs}`);
+      if (sort === 'price-asc') products = [...products].sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') products = [...products].sort((a, b) => b.price - a.price);
+      if (sort === 'new') products = [...products].sort((a, b) => b.id - a.id);
+      grid.innerHTML = products.length
+        ? String(html`${products.map(productCard)}`)
+        : String(emptyState({ iconName: 'bag', title: 'Aucun produit ici', text: 'Revenez bientôt ou explorez une autre catégorie.', action: html`<a class="btn primary" href="#/">Voir tout le catalogue</a>` }));
+    } catch (e) {
+      grid.innerHTML = String(emptyState({ iconName: 'info', title: 'Catalogue indisponible', text: e.message }));
+    }
+  })();
+  await Promise.all([catsPromise, productsPromise]);
 }
 
 export function footer() {
@@ -127,7 +141,7 @@ export async function product(view, { id }) {
     <div class="product-page">
       <div>
         <div class="gallery" id="gallery" tabindex="0" aria-label="Photos du produit">
-          ${imgs.length ? imgs.map((src, i) => html`<img src="${src}" alt="${p.title} – photo ${i + 1}" decoding="async">`) : html`<div class="thumb thumb-full">${ic(categoryIcon(p))}</div>`}
+          ${imgs.length ? imgs.map((src, i) => html`<img src="${src}" alt="${p.title} – photo ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" width="800" height="800">`) : html`<div class="thumb thumb-full">${ic(categoryIcon(p))}</div>`}
         </div>
         ${imgs.length > 1 ? html`<div class="gallery-dots" aria-hidden="true">${imgs.map((_, i) => html`<span class="${i === 0 ? 'on' : ''}"></span>`)}</div>` : ''}
       </div>

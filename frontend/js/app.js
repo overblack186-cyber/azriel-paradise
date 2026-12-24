@@ -267,7 +267,11 @@ async function start() {
   window.addEventListener('hashchange', render);
   await render();
   refreshNotifications();
-  setInterval(() => { if (state.user && document.visibilityState === 'visible') refreshNotifications(); }, 60000);
+  // Polling notifications: intervalle plus long + pause hors onglet pour reduire la charge.
+  setInterval(() => { if (state.user && document.visibilityState === 'visible') refreshNotifications().catch(() => {}); }, 120000);
+  document.addEventListener('visibilitychange', () => {
+    if (state.user && document.visibilityState === 'visible') refreshNotifications().catch(() => {});
+  });
 }
 
 start();

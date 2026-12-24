@@ -46,7 +46,7 @@ const TABS = {
     }
     body.innerHTML = String(html`<div class="row mb-12"><a class="btn primary" href="#/seller/product/new">${ic('plus')} Ajouter un produit</a></div>
       <div class="list">${products.map(p => html`<div class="line-item">
-        ${safeImg(p.image_url) ? html`<img src="${safeImg(p.image_url)}" alt="">` : html`<span class="ph"></span>`}
+        ${safeImg(p.image_url) ? html`<img src="${safeImg(p.image_url)}" alt="" loading="lazy" decoding="async" width="72" height="72">` : html`<span class="ph"></span>`}
         <div class="grow"><div class="title">${p.title}</div><div class="small"><span class="price">${fcfa(p.price)}</span> · stock ${p.stock}</div><span class="status ${p.status}">${STATUS[p.status]}</span></div>
         <a class="btn sm" href="#/seller/product/${p.id}">${ic('edit')}<span class="sr-only">Modifier ${p.title}</span></a>
         <button class="remove-x" type="button" data-remove="${p.id}" aria-label="Retirer ${p.title} du catalogue">${ic('trash')}</button>
@@ -109,7 +109,7 @@ export async function sellerProduct(view, { id }) {
       <div class="card sticky">
         <h2 class="section-title mt-0">Photos</h2>
         ${isNew ? html`<p class="muted small">Enregistrez d’abord le produit pour ajouter des photos.</p>` : html`
-          <div class="grid" id="imgs">${(p.images || []).map(img => html`<div class="product-card"><div class="thumb"><img src="${safeImg(img.url)}" alt=""></div>
+          <div class="grid" id="imgs">${(p.images || []).map(img => html`<div class="product-card"><div class="thumb"><img src="${safeImg(img.url)}" alt="" loading="lazy" decoding="async" width="400" height="400"></div>
             ${img.id ? html`<button class="fav-btn" type="button" data-img="${img.id}" aria-label="Supprimer cette photo">${ic('x')}</button>` : ''}</div>`)}</div>
           <label class="btn block mt-12" for="imgFile">${ic('camera')} Ajouter des photos</label>
           <input id="imgFile" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">

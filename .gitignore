@@ -5,6 +5,7 @@
 !.env.example
 !variables-netlify.env.example
 .netlify/
+.wrangler/
 backend/.wrangler*/
 node_modules/
 variables-netlify.env
