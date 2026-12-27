@@ -168,7 +168,7 @@ export async function account(view) {
         action: html`<a class="btn primary" href="#/login">Se connecter</a><a class="btn" href="#/register">Créer un compte</a>` })}
       <div class="list narrow">
         <a class="list-row" href="#/settings"><span class="lead">${ic('settings')}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Apparence, accessibilité, aide</span></span><span class="chev">${ic('chev')}</span></a>
-        ${u.role !== 'admin' ? html`<a class="list-row" href="#/contact"><span class="lead">${ic('help')}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${ic('chev')}</span></a>` : ''}
+        <a class="list-row" href="#/contact"><span class="lead">${ic('help')}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${ic('chev')}</span></a>
         <a class="list-row" href="#/help"><span class="lead">${ic('help')}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${ic('chev')}</span></a>
       </div>`);
     return;
