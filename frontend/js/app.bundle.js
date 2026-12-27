@@ -1,113 +1,1469 @@
-// FICHIER GENERE par "npm run build:front" (backend/scripts/build-frontend.js) : ne pas modifier a la main.
-(()=>{var it={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/>',heart:'<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6"/>',user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>',bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',chev:'<path d="m9 5 7 7-7 7"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6Z"/>',bag:'<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',store:'<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6"/>',logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',box:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',eyeOff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',truck:'<path d="M3 6h11v10H3Z"/><path d="M14 9.5h4l3 3.5v3h-7Z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',card:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/>',chat:'<path d="M4 5h16v11H8l-4 4Z"/>',layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',download:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',mapPin:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',camera:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',laptop:'<rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19"/>',watch:'<circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.5 1.5M9 6.5 9.6 3h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5"/>',shoe:'<path d="M3 16.5V11l4-1 3 3 4-.5 6.5 2a1.5 1.5 0 0 1 1 1.4v.6Z"/><path d="M3 19h19"/>',users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.4 2.8-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.5a3 3 0 0 1 0 6M18.5 14.6c1.4.7 2.3 2.4 2.5 4.9"/>',wave:'<path d="M2 13c2.5 0 2.5-4 5-4s2.5 6 5 6 2.5-6 5-6 2.5 4 5 4"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',text:'<path d="M4 7V5h11v2M9.5 5v14M7.5 19h4"/><path d="M14 13v-1.5h7V13M17.5 11.5V19M16 19h3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',file:'<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/>',zap:'<path d="M13 3 4 14h7l-1 7 9-11h-7Z"/>'};function z(e,s=""){let a=it[e]||it.info;return`<svg class="icon ${s}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${a}</svg>`}function Re(e=document){e.querySelectorAll("[data-icon]").forEach(s=>{s.dataset.iconDone||(s.insertAdjacentHTML("afterbegin",z(s.dataset.icon)),s.dataset.iconDone="1")})}var ze=e=>e.subcategory==="phone"?"phone":e.subcategory==="computer"?"laptop":e.category==="montres-bijoux"?"watch":e.category==="sneakers"?"shoe":"bag";var se={version:"3.0.0",supportWhatsapp:"2250173176867",categories:[{id:1,slug:"sneakers",name:"Sneakers & Baskets",position:1,active:!0,product_count:2},{id:2,slug:"montres-bijoux",name:"Montres & Bijoux",position:2,active:!0,product_count:0},{id:3,slug:"iphone-apple",name:"iPhone & Apple",position:3,active:!0,product_count:10},{id:4,slug:"samsung",name:"Samsung",position:4,active:!0,product_count:1}],products:[{id:1,title:"B30 – Vendor",category:"sneakers",subcategory:"ordinary",brand:"Générique",price:7990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:"Sneakers B30 – Design streetwear premium, cuir synthétique haute qualité, semelle amortissante épaisse, look futuriste inspiré des plus grandes marques. Parfait pour un usage quotidien ou revente. Tailles 40-45 disponibles.",image_url:"https://resellparadise.fr/wp-content/uploads/2025/10/B30-blanche-1024x1024.png",images:[{id:null,url:"https://resellparadise.fr/wp-content/uploads/2025/10/B30-blanche-1024x1024.png"}],weight:1,length:33,width:22,height:12,seller:null},{id:2,title:"B22 – Vendor",category:"sneakers",subcategory:"ordinary",brand:"Générique",price:7990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:"Baskets B22 – Mesh respirant ultra-léger, semelle en caoutchouc antidérapante, design moderne bleu/gris, confort exceptionnel. Idéal pour le sport ou le style casual.",image_url:"https://resellparadise.fr/wp-content/uploads/2025/10/B22-bleu-1024x1024.png",images:[{id:null,url:"https://resellparadise.fr/wp-content/uploads/2025/10/B22-bleu-1024x1024.png"}],weight:1,length:33,width:22,height:12,seller:null},{id:5,title:"MacBook Pro M4 – Vendor",category:"iphone-apple",subcategory:"computer",brand:"Apple",price:39990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'MacBook Pro 14" M4 – Écran Liquid Retina XDR 3024×1964, puce Apple M4 (10 cœurs CPU / 10 cœurs GPU), 16 Go RAM unifiée, 512 Go SSD ultra-rapide, autonomie jusqu’à 22 heures, caméra 12 Mpx Center Stage, système audio 6 haut-parleurs Spatial Audio, Thunderbolt 5, Wi-Fi 6E, Touch ID.',image_url:"https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg"}],weight:1.55,length:31.26,width:22.12,height:1.55,seller:null},{id:6,title:"iPhone 16 Pro Max – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:23990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 16 Pro Max 6.9" – Super Retina XDR OLED, puce A18 Pro, triple caméra 48 Mpx Fusion + ultra grand-angle + téléobjectif 5x optique, bouton Capture, Ceramic Shield, IP68, Face ID, USB-C, autonomie jusqu’à 33 heures vidéo, couleurs titane (Noir, Blanc, Naturel, Desert).',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg"}],weight:.227,length:16.3,width:7.76,height:.83,seller:null},{id:7,title:"iPhone 16 Pro – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:19990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 16 Pro 6.3" – Super Retina XDR, puce A18 Pro, triple caméra 48 Mpx, bouton Action + Capture, cadre titane, IP68, autonomie exceptionnelle, design premium.',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg"}],weight:.199,length:14.96,width:7.15,height:.83,seller:null},{id:8,title:"iPhone 16 – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:17990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 16 6.1" – Super Retina XDR, puce A18, double caméra 48 Mpx Fusion, bouton Capture, Ceramic Shield, IP68, couleurs vibrantes, USB-C.',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-16.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-16.jpg"}],weight:.17,length:14.76,width:7.16,height:.78,seller:null},{id:9,title:"iPhone 15 Pro Max – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:18990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 15 Pro Max 6.7" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, USB-C, longue autonomie.',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg"}],weight:.221,length:15.99,width:7.67,height:.83,seller:null},{id:10,title:"iPhone 15 – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:15990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 15 6.1" – Super Retina XDR, puce A16 Bionic, double caméra 48 Mpx, Dynamic Island, USB-C, design élégant.',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-15.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-15.jpg"}],weight:.171,length:14.76,width:7.16,height:.78,seller:null},{id:11,title:"iPhone 15 Pro – Vendor",category:"iphone-apple",subcategory:"phone",brand:"Apple",price:17990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPhone 15 Pro 6.1" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, performances gaming.',image_url:"https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg"}],weight:.187,length:14.66,width:7.06,height:.83,seller:null},{id:12,title:"AirPods Pro – Vendor",category:"iphone-apple",subcategory:"restricted",brand:"Apple",price:4990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:"AirPods Pro 2 – Réduction active du bruit 2x plus efficace, mode Transparence adaptative, Audio spatial personnalisé, puce H2, 6h autonomie avec ANC (30h avec boîtier), recharge MagSafe/USB-C, résistance à la transpiration IP54.",image_url:"https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg"}],weight:.061,length:6.06,width:4.52,height:2.17,seller:null},{id:13,title:"AirPods Max – Vendor",category:"iphone-apple",subcategory:"restricted",brand:"Apple",price:9990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:"AirPods Max – Casque premium, réduction active du bruit, Audio spatial, puce H1 double, 20h autonomie, design aluminium anodisé, coussinets mémoire de forme, commande numérique couronne digitale.",image_url:"https://azriel-paradise.netlify.app/img/products/airpods-max.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/airpods-max.jpg"}],weight:.385,length:18.73,width:16.86,height:8.34,seller:null},{id:14,title:"iPad Pro – Vendor",category:"iphone-apple",subcategory:"computer",brand:"Apple",price:11990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:'iPad Pro 11" ou 13" – Écran Ultra Retina XDR Tandem OLED, puce M4, stockage jusqu’à 2 To, caméra 12 Mpx ultra grand-angle, Wi-Fi 6E, Thunderbolt/USB 4, compatible Apple Pencil Pro et Magic Keyboard.',image_url:"https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg"}],weight:.68,length:28.06,width:21.49,height:.64,seller:null},{id:15,title:"Galaxy Book4 – Vendor",category:"samsung",subcategory:"computer",brand:"Samsung",price:24990,old_price:null,is_promo:0,stock:10,in_stock:1,status:"active",description:"Samsung Galaxy Book4 – Ordinateur portable fin et léger, écran lumineux, autonomie journée complète.",image_url:"https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg",images:[{id:null,url:"https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg"}],weight:0,length:0,width:0,height:0,seller:null}],shippingModes:[{id:"avion-premium",label:"Avion Premium (Express) – 3 à 7 jours",forbidsDevices:!1},{id:"avion-economique",label:"Avion Économique – 10 à 30 jours",forbidsDevices:!0},{id:"bateau-economique",label:"Bateau Économique – 45 à 60 jours",forbidsDevices:!1},{id:"bateau-premium",label:"Bateau Premium – 30 à 45 jours",forbidsDevices:!1}]};var ae=typeof location<"u"&&(location.protocol==="file:"||new URLSearchParams(location.search).has("apercu")),us="Mode aperçu : cette fonction (comptes, connexion, favoris, commandes, paiement, administration) nécessite la version en ligne d’Azriel Paradise.",nt=e=>String(e||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();function ke(){return se.products}function ot(e,s){let a=new URL(s,"http://apercu.local"),t=a.pathname,n=a.searchParams;if(e==="GET"){if(t==="/api/auth/me")return{status:200,body:{ok:!0,user:null}};if(t==="/api/info")return{status:200,body:{ok:!0,version:se.version,supportWhatsapp:se.supportWhatsapp,supportEmail:null,offline:!0,features:{emailReset:!1,waveApi:!1,twoFactor:!1,pushNotifications:!1,emailNotifications:!1,savedPaymentMethods:!1},languages:["fr"],currencies:["XOF"],country:"CI"}};if(t==="/api/products/categories")return{status:200,body:{categories:se.categories}};if(t==="/api/products"){let l=ke(),i=n.get("category");return i&&i!=="all"&&(l=l.filter(c=>c.category===i)),n.get("promo")==="true"&&(l=l.filter(c=>c.is_promo||c.old_price)),{status:200,body:{products:l}}}let o=t.match(/^\/api\/products\/item\/(\d+)$/);if(o){let l=ke().find(c=>c.id===Number(o[1]));if(!l)return{status:404,body:{ok:!1,error:"Produit introuvable."}};let i=ke().filter(c=>c.category===l.category&&c.id!==l.id).slice(0,4);return{status:200,body:{product:l,related:i}}}if(t==="/api/search"){let l=nt(n.get("q")).split(/\s+/).filter(Boolean),i=ke().filter(c=>{let p=nt(`${c.title} ${c.brand} ${c.category} ${c.description}`);return l.every(g=>p.includes(g))});return{status:200,body:{results:i,count:i.length,correctedFrom:null,effectiveQuery:n.get("q")}}}if(t==="/api/orders/shipping-modes")return{status:200,body:{ok:!0,modes:se.shippingModes}};if(t==="/api/payments/config")return{status:200,body:{ok:!0,mode:"manual",manual:{payUrl:null,whatsappNumber:se.supportWhatsapp}}}}return e==="POST"&&t==="/api/memory/viewed"?{status:200,body:{ok:!0,skipped:!0}}:e==="POST"&&t==="/api/auth/logout"?{status:200,body:{ok:!0}}:{status:503,body:{ok:!1,code:"OFFLINE_PREVIEW",error:us}}}var de=class extends Error{constructor(s,a){super(a&&a.error||(s===0?"Connexion au serveur impossible. Vérifiez votre réseau.":`Erreur ${s}`)),this.status=s,this.code=a&&a.code,this.fields=a&&a.fields||null}},lt=new Set;function ct(e){lt.add(e)}async function re(e,s,a,{headers:t={},raw:n=!1}={}){if(ae){let c=ot(e,s);if(c.status>=400)throw new de(c.status,c.body);if(n)throw new de(503,{error:"Indisponible en mode aperçu."});return c.body}let o={method:e,headers:{Accept:"application/json",...t},credentials:"same-origin"};a instanceof FormData?o.body=a:a!==void 0&&(o.headers["Content-Type"]="application/json",o.body=JSON.stringify(a));let l;try{l=await fetch(s,o)}catch{throw new de(0,null)}if(n)return l;let i=null;try{i=await l.json()}catch{i=null}if(!l.ok||i&&i.ok===!1)throw l.status===401&&!s.startsWith("/api/auth/")&&lt.forEach(c=>c()),new de(l.status,i);return i||{}}var f=(e,s)=>re("GET",e,void 0,s),q=(e,s,a)=>re("POST",e,s??{},a),ie=(e,s,a)=>re("PUT",e,s??{},a),B=(e,s,a)=>re("PATCH",e,s??{},a),D=(e,s,a)=>re("DELETE",e,s,a);var d={user:null,prefs:null,favoriteIds:new Set,cartCount:0,unread:0,info:null,categories:[],ready:!1},Fe=new Set,dt=e=>(Fe.add(e),()=>Fe.delete(e)),C=()=>Fe.forEach(e=>{try{e(d)}catch(s){console.error(s)}}),ut="ap_guest_cart";function ne(){try{return JSON.parse(localStorage.getItem(ut)||"[]").filter(e=>Number.isInteger(e.productId)&&e.quantity>0)}catch{return[]}}function pt(e){try{localStorage.setItem(ut,JSON.stringify(e))}catch{}}function Me(e,s){let a=ne().filter(t=>t.productId!==e);s>0&&a.push({productId:e,quantity:Math.min(99,s)}),pt(a),d.cartCount=a.reduce((t,n)=>t+n.quantity,0),C()}async function mt(){try{let e=await f("/api/auth/me");vt(e)}catch{d.user=null}await ge(),d.ready=!0,C()}function vt(e){d.user=e.user||null,e.preferences&&(d.prefs=e.preferences),d.favoriteIds=new Set(e.favoriteIds||[]),C()}async function je(e){vt(e);let s=ne();if(s.length)try{await q("/api/cart/merge",{items:s}),pt([])}catch{}await ge(),await K()}function ue(){d.user=null,d.favoriteIds=new Set,d.unread=0,d.cartCount=ne().reduce((e,s)=>e+s.quantity,0),C()}async function ge(){if(!d.user)d.cartCount=ne().reduce((e,s)=>e+s.quantity,0);else try{d.cartCount=(await f("/api/cart")).count}catch{}C()}async function K(){if(!d.user){d.unread=0,C();return}try{d.unread=(await f("/api/account/notifications")).unread}catch{}C()}async function ht(e){if(!d.user){let t=new Error("Connectez-vous pour enregistrer vos favoris.");throw t.needLogin=!0,t}let s=d.favoriteIds.has(e),a=s?await D(`/api/favorites/${e}`):await q("/api/favorites",{productId:e});return d.favoriteIds=new Set(a.ids),C(),!s}async function He(e,s=1){if(!d.user){let t=ne().find(n=>n.productId===e);Me(e,(t?t.quantity:0)+s);return}let a=await q("/api/cart/items",{productId:e,quantity:s});d.cartCount=a.count,C()}async function X(){if(d.info)return d.info;try{d.info=await f("/api/info")}catch{d.info={features:{}}}return d.info}async function ee({force:e=!1}={}){if(!e&&d.categories.length)return d.categories;try{d.categories=(await f("/api/products/categories")).categories||[]}catch{}return d.categories}var W=e=>!!(e&&e.sellerStatus==="approved"&&(e.role==="seller"||e.role==="admin"));var ft="ap_display_prefs",ps=["theme","accent","textSize","highContrast","reduceMotion","navLabels","dateFormat","timezone"],Pe={theme:"dark",accent:"ocean",textSize:"normal",highContrast:!1,reduceMotion:"system",navLabels:!0,dateFormat:"short",timezone:"Africa/Abidjan"};function Ee(){try{return{...Pe,...JSON.parse(localStorage.getItem(ft)||"{}")||{}}}catch{return{...Pe}}}function ye(e){let s={};ps.forEach(a=>{e[a]!==void 0&&(s[a]=e[a])});try{localStorage.setItem(ft,JSON.stringify(s))}catch{}}var be=window.matchMedia?window.matchMedia("(prefers-color-scheme: light)"):null;function oe(e){let s=document.documentElement,a=e.theme==="system"?be&&be.matches?"light":"dark":e.theme||"dark";s.dataset.theme=a,s.dataset.accent=e.accent||"ocean",e.textSize&&e.textSize!=="normal"?s.dataset.text=e.textSize:delete s.dataset.text,e.highContrast?s.dataset.contrast="high":delete s.dataset.contrast,e.reduceMotion==="on"?s.dataset.motion="reduce":e.reduceMotion==="off"?s.dataset.motion="allow":delete s.dataset.motion,e.navLabels===!1?s.dataset.labels="off":delete s.dataset.labels;let t=document.querySelector('meta[name="theme-color"]');t&&(t.content=a==="light"?"#eef2f9":"#1e3a8a")}be&&be.addEventListener&&be.addEventListener("change",()=>{(d.prefs||Ee()).theme==="system"&&oe(d.prefs||Ee())});function Y(){return d.user&&d.prefs?{...Pe,...d.prefs}:Ee()}function J(){let e=Y();d.user||(d.prefs=e),oe(e),ye(e)}async function pe(e){let s=Y(),a={...s,...e};if(oe(a),!d.user)return d.prefs=a,ye(a),C(),a;try{let t=await ie("/api/account/preferences",e);return d.prefs=t.preferences,ye(t.preferences),oe(t.preferences),C(),t.preferences}catch(t){throw oe(s),t}}async function gt(){if(!d.user){let s={...Ee(),...Pe};return d.prefs=s,ye(s),oe(s),C(),s}let e=await q("/api/account/preferences/reset-display");return d.prefs=e.preferences,ye(e.preferences),oe(e.preferences),C(),e.preferences}var bt=[];function E(e,s,{navKey:a=null}={}){let t=[],n=new RegExp("^"+e.replace(/\/:([a-zA-Z]+)/g,(o,l)=>(t.push(l),"/([^/]+)"))+"/?$");bt.push({re:n,keys:t,handler:s,navKey:a})}function yt(){let e=location.hash.replace(/^#/,"")||"/",[s,a]=e.split("?");return{path:s||"/",query:new URLSearchParams(a||"")}}function $t(e){for(let s of bt){let a=e.match(s.re);if(a){let t={};return s.keys.forEach((n,o)=>{t[n]=decodeURIComponent(a[o+1])}),{...s,params:t}}}return null}function $(e){location.hash===e?window.dispatchEvent(new HashChangeEvent("hashchange")):location.hash=e}var Ve=0;window.addEventListener("hashchange",()=>{Ve+=1});function wt(e="#/"){Ve>0&&history.length>1?(Ve-=2,history.back()):$(e)}var ms={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},me=e=>String(e??"").replace(/[&<>"']/g,s=>ms[s]),$e=class{constructor(s){this.s=s}toString(){return this.s}},w=e=>new $e(e);function r(e,...s){let a="";return e.forEach((t,n)=>{a+=t,n<s.length&&(a+=St(s[n]))}),new $e(a)}function St(e){return e==null||e===!1?"":e instanceof $e?e.s:Array.isArray(e)?e.map(St).join(""):me(e)}var u=(e,s)=>w(z(e,s));function I(e){if(!e||typeof e!="string")return"";let s=e.trim();if(!s||s.startsWith("//")||s.includes("\\")||s.includes(".."))return"";if(/^(\/)?(img|uploads)\/[a-zA-Z0-9_\-\.\/]+$/.test(s))return s;try{let a=new URL(s);return["http:","https:"].includes(a.protocol)?a.href:""}catch{return""}}var k=e=>`${Number(e||0).toLocaleString("fr-FR")} FCFA`;function P(e,{time:s=!0}={}){if(!e)return"";let a=new Date(String(e).replace(" ","T")+(String(e).includes("Z")||String(e).includes("+")?"":"Z"));if(Number.isNaN(a.getTime()))return String(e);let t=d.prefs||{},n={timeZone:t.timezone||"Africa/Abidjan"};t.dateFormat==="long"?(n.dateStyle="full",s&&(n.timeStyle="short")):(n.dateStyle="short",s&&(n.timeStyle="short"));try{return new Intl.DateTimeFormat("fr-FR",n).format(a)}catch{return a.toLocaleString("fr-FR")}}var we=e=>{let s=e&&(e.firstName||e.name||e.username)||"?",a=e&&e.lastName||"";return(s[0]+(a[0]||s[1]||"")).toUpperCase()};function Te(e,s=""){let a=e&&I(e.avatarUrl);return r`<span class="avatar ${s}">${a?r`<img src="${a}" alt="" loading="lazy" decoding="async" width="92" height="92">`:we(e)}</span>`}function m(e,s="success",a=3800){let t=document.getElementById("toasts"),n=document.createElement("div");n.className=`toast ${s}`,n.setAttribute("role",s==="error"?"alert":"status"),n.innerHTML=String(r`${u(s==="error"?"info":"check")}<span class="msg">${e}</span><button class="remove-x" type="button" aria-label="Fermer la notification">${u("x")}</button>`);let o=()=>n.remove();n.querySelector("button").addEventListener("click",o),t.appendChild(n),setTimeout(o,a)}var b=e=>m(e&&e.message?e.message:"Une erreur est survenue.","error",6e3),Ce=null;function V(e,{label:s="Fenêtre",onClose:a}={}){Ce=document.activeElement;let t=document.getElementById("modalRoot"),n=document.createElement("div");n.className="modal",n.innerHTML=String(r`<div class="modal-box" role="dialog" aria-modal="true" aria-label="${s}">${e}</div>`),t.appendChild(n),document.body.style.overflow="hidden";let o=()=>{n.remove(),t.children.length||(document.body.style.overflow=""),document.removeEventListener("keydown",l),Ce&&Ce.focus&&Ce.focus(),a&&a()},l=c=>{c.key==="Escape"&&o()};document.addEventListener("keydown",l),n.addEventListener("click",c=>{(c.target===n||c.target.closest("[data-close]"))&&o()});let i=n.querySelector("input, select, textarea, button:not([data-close])")||n.querySelector("button");return i&&setTimeout(()=>i.focus(),30),{el:n,close:o}}function R({title:e,message:s,confirmLabel:a="Confirmer",danger:t=!1,typeToConfirm:n=null,withReason:o=!1,reasonLabel:l="Motif"}){return new Promise(i=>{let c=!1,p=V(r`
-      <h2>${e}</h2>
-      <p class="muted">${s}</p>
+// FICHIER GENERE par "npm run build:front" a partir de frontend/js/*.js : ne pas modifier a la main.
+(() => {
+  // ../frontend/js/icons.js
+  var P = {
+    home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/>',
+    heart: '<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>',
+    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6"/>',
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/>',
+    bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.6 2H4.4Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    chev: '<path d="m9 5 7 7-7 7"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+    shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6Z"/>',
+    bag: '<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    store: '<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8"/><path d="M10 20v-4.5h4V20"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6"/>',
+    logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
+    box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    trash: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    truck: '<path d="M3 6h11v10H3Z"/><path d="M14 9.5h4l3 3.5v3h-7Z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+    chat: '<path d="M4 5h16v11H8l-4 4Z"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+    mapPin: '<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>',
+    laptop: '<rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 19h19"/>',
+    watch: '<circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.5 1.5M9 6.5 9.6 3h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5"/>',
+    shoe: '<path d="M3 16.5V11l4-1 3 3 4-.5 6.5 2a1.5 1.5 0 0 1 1 1.4v.6Z"/><path d="M3 19h19"/>',
+    users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.4 2.8-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.5a3 3 0 0 1 0 6M18.5 14.6c1.4.7 2.3 2.4 2.5 4.9"/>',
+    wave: '<path d="M2 13c2.5 0 2.5-4 5-4s2.5 6 5 6 2.5-6 5-6 2.5 4 5 4"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+    text: '<path d="M4 7V5h11v2M9.5 5v14M7.5 19h4"/><path d="M14 13v-1.5h7V13M17.5 11.5V19M16 19h3"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    file: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/>',
+    zap: '<path d="M13 3 4 14h7l-1 7 9-11h-7Z"/>'
+  };
+  function icon(name, cls = "") {
+    const body = P[name] || P.info;
+    return `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
+  }
+  function hydrateIcons(root = document) {
+    root.querySelectorAll("[data-icon]").forEach((el) => {
+      if (!el.dataset.iconDone) {
+        el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+        el.dataset.iconDone = "1";
+      }
+    });
+  }
+  var categoryIcon = (p) => {
+    if (p.subcategory === "phone") return "phone";
+    if (p.subcategory === "computer") return "laptop";
+    if (p.category === "montres-bijoux") return "watch";
+    if (p.category === "sneakers") return "shoe";
+    return "bag";
+  };
+
+  // ../frontend/js/catalog-data.js
+  var CATALOG = {
+    "version": "3.0.0",
+    "supportWhatsapp": "2250173176867",
+    "categories": [
+      {
+        "id": 1,
+        "slug": "sneakers",
+        "name": "Sneakers & Baskets",
+        "position": 1,
+        "active": true,
+        "product_count": 2
+      },
+      {
+        "id": 2,
+        "slug": "montres-bijoux",
+        "name": "Montres & Bijoux",
+        "position": 2,
+        "active": true,
+        "product_count": 0
+      },
+      {
+        "id": 3,
+        "slug": "iphone-apple",
+        "name": "iPhone & Apple",
+        "position": 3,
+        "active": true,
+        "product_count": 10
+      },
+      {
+        "id": 4,
+        "slug": "samsung",
+        "name": "Samsung",
+        "position": 4,
+        "active": true,
+        "product_count": 1
+      }
+    ],
+    "products": [
+      {
+        "id": 1,
+        "title": "B30 – Vendor",
+        "category": "sneakers",
+        "subcategory": "ordinary",
+        "brand": "Générique",
+        "price": 7990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": "Sneakers B30 – Design streetwear premium, cuir synthétique haute qualité, semelle amortissante épaisse, look futuriste inspiré des plus grandes marques. Parfait pour un usage quotidien ou revente. Tailles 40-45 disponibles.",
+        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/B30-blanche-1024x1024.png",
+        "images": [
+          {
+            "id": null,
+            "url": "https://resellparadise.fr/wp-content/uploads/2025/10/B30-blanche-1024x1024.png"
+          }
+        ],
+        "weight": 1,
+        "length": 33,
+        "width": 22,
+        "height": 12,
+        "seller": null
+      },
+      {
+        "id": 2,
+        "title": "B22 – Vendor",
+        "category": "sneakers",
+        "subcategory": "ordinary",
+        "brand": "Générique",
+        "price": 7990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": "Baskets B22 – Mesh respirant ultra-léger, semelle en caoutchouc antidérapante, design moderne bleu/gris, confort exceptionnel. Idéal pour le sport ou le style casual.",
+        "image_url": "https://resellparadise.fr/wp-content/uploads/2025/10/B22-bleu-1024x1024.png",
+        "images": [
+          {
+            "id": null,
+            "url": "https://resellparadise.fr/wp-content/uploads/2025/10/B22-bleu-1024x1024.png"
+          }
+        ],
+        "weight": 1,
+        "length": 33,
+        "width": 22,
+        "height": 12,
+        "seller": null
+      },
+      {
+        "id": 5,
+        "title": "MacBook Pro M4 – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "computer",
+        "brand": "Apple",
+        "price": 39990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'MacBook Pro 14" M4 – Écran Liquid Retina XDR 3024×1964, puce Apple M4 (10 cœurs CPU / 10 cœurs GPU), 16 Go RAM unifiée, 512 Go SSD ultra-rapide, autonomie jusqu’à 22 heures, caméra 12 Mpx Center Stage, système audio 6 haut-parleurs Spatial Audio, Thunderbolt 5, Wi-Fi 6E, Touch ID.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/macbook-pro-m4.jpg"
+          }
+        ],
+        "weight": 1.55,
+        "length": 31.26,
+        "width": 22.12,
+        "height": 1.55,
+        "seller": null
+      },
+      {
+        "id": 6,
+        "title": "iPhone 16 Pro Max – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 23990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 16 Pro Max 6.9" – Super Retina XDR OLED, puce A18 Pro, triple caméra 48 Mpx Fusion + ultra grand-angle + téléobjectif 5x optique, bouton Capture, Ceramic Shield, IP68, Face ID, USB-C, autonomie jusqu’à 33 heures vidéo, couleurs titane (Noir, Blanc, Naturel, Desert).',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro-max.jpg"
+          }
+        ],
+        "weight": 0.227,
+        "length": 16.3,
+        "width": 7.76,
+        "height": 0.83,
+        "seller": null
+      },
+      {
+        "id": 7,
+        "title": "iPhone 16 Pro – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 19990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 16 Pro 6.3" – Super Retina XDR, puce A18 Pro, triple caméra 48 Mpx, bouton Action + Capture, cadre titane, IP68, autonomie exceptionnelle, design premium.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16-pro.jpg"
+          }
+        ],
+        "weight": 0.199,
+        "length": 14.96,
+        "width": 7.15,
+        "height": 0.83,
+        "seller": null
+      },
+      {
+        "id": 8,
+        "title": "iPhone 16 – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 17990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 16 6.1" – Super Retina XDR, puce A18, double caméra 48 Mpx Fusion, bouton Capture, Ceramic Shield, IP68, couleurs vibrantes, USB-C.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-16.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-16.jpg"
+          }
+        ],
+        "weight": 0.17,
+        "length": 14.76,
+        "width": 7.16,
+        "height": 0.78,
+        "seller": null
+      },
+      {
+        "id": 9,
+        "title": "iPhone 15 Pro Max – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 18990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 15 Pro Max 6.7" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, USB-C, longue autonomie.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro-max.jpg"
+          }
+        ],
+        "weight": 0.221,
+        "length": 15.99,
+        "width": 7.67,
+        "height": 0.83,
+        "seller": null
+      },
+      {
+        "id": 10,
+        "title": "iPhone 15 – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 15990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 15 6.1" – Super Retina XDR, puce A16 Bionic, double caméra 48 Mpx, Dynamic Island, USB-C, design élégant.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15.jpg"
+          }
+        ],
+        "weight": 0.171,
+        "length": 14.76,
+        "width": 7.16,
+        "height": 0.78,
+        "seller": null
+      },
+      {
+        "id": 11,
+        "title": "iPhone 15 Pro – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "phone",
+        "brand": "Apple",
+        "price": 17990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPhone 15 Pro 6.1" – Super Retina XDR, puce A17 Pro, triple caméra 48 Mpx, titane, bouton Action, performances gaming.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/iphone-15-pro.jpg"
+          }
+        ],
+        "weight": 0.187,
+        "length": 14.66,
+        "width": 7.06,
+        "height": 0.83,
+        "seller": null
+      },
+      {
+        "id": 12,
+        "title": "AirPods Pro – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "restricted",
+        "brand": "Apple",
+        "price": 4990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": "AirPods Pro 2 – Réduction active du bruit 2x plus efficace, mode Transparence adaptative, Audio spatial personnalisé, puce H2, 6h autonomie avec ANC (30h avec boîtier), recharge MagSafe/USB-C, résistance à la transpiration IP54.",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/airpods-pro.jpg"
+          }
+        ],
+        "weight": 0.061,
+        "length": 6.06,
+        "width": 4.52,
+        "height": 2.17,
+        "seller": null
+      },
+      {
+        "id": 13,
+        "title": "AirPods Max – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "restricted",
+        "brand": "Apple",
+        "price": 9990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": "AirPods Max – Casque premium, réduction active du bruit, Audio spatial, puce H1 double, 20h autonomie, design aluminium anodisé, coussinets mémoire de forme, commande numérique couronne digitale.",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/airpods-max.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/airpods-max.jpg"
+          }
+        ],
+        "weight": 0.385,
+        "length": 18.73,
+        "width": 16.86,
+        "height": 8.34,
+        "seller": null
+      },
+      {
+        "id": 14,
+        "title": "iPad Pro – Vendor",
+        "category": "iphone-apple",
+        "subcategory": "computer",
+        "brand": "Apple",
+        "price": 11990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": 'iPad Pro 11" ou 13" – Écran Ultra Retina XDR Tandem OLED, puce M4, stockage jusqu’à 2 To, caméra 12 Mpx ultra grand-angle, Wi-Fi 6E, Thunderbolt/USB 4, compatible Apple Pencil Pro et Magic Keyboard.',
+        "image_url": "https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/ipad-pro.jpg"
+          }
+        ],
+        "weight": 0.68,
+        "length": 28.06,
+        "width": 21.49,
+        "height": 0.64,
+        "seller": null
+      },
+      {
+        "id": 15,
+        "title": "Galaxy Book4 – Vendor",
+        "category": "samsung",
+        "subcategory": "computer",
+        "brand": "Samsung",
+        "price": 24990,
+        "old_price": null,
+        "is_promo": 0,
+        "stock": 10,
+        "in_stock": 1,
+        "status": "active",
+        "description": "Samsung Galaxy Book4 – Ordinateur portable fin et léger, écran lumineux, autonomie journée complète.",
+        "image_url": "https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg",
+        "images": [
+          {
+            "id": null,
+            "url": "https://azriel-paradise.netlify.app/img/products/galaxy-book4.jpg"
+          }
+        ],
+        "weight": 0,
+        "length": 0,
+        "width": 0,
+        "height": 0,
+        "seller": null
+      }
+    ],
+    "shippingModes": [
+      {
+        "id": "avion-premium",
+        "label": "Avion Premium (Express) – 3 à 7 jours",
+        "forbidsDevices": false
+      },
+      {
+        "id": "avion-economique",
+        "label": "Avion Économique – 10 à 30 jours",
+        "forbidsDevices": true
+      },
+      {
+        "id": "bateau-economique",
+        "label": "Bateau Économique – 45 à 60 jours",
+        "forbidsDevices": false
+      },
+      {
+        "id": "bateau-premium",
+        "label": "Bateau Premium – 30 à 45 jours",
+        "forbidsDevices": false
+      }
+    ]
+  };
+
+  // ../frontend/js/offline.js
+  var OFFLINE = typeof location !== "undefined" && (location.protocol === "file:" || new URLSearchParams(location.search).has("apercu"));
+  var OFFLINE_MESSAGE = "Mode aperçu : cette fonction (comptes, connexion, favoris, commandes, paiement, administration) nécessite la version en ligne d’Azriel Paradise.";
+  var norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function publicProducts() {
+    return CATALOG.products;
+  }
+  function offlineRequest(method, url) {
+    const u = new URL(url, "http://apercu.local");
+    const path = u.pathname;
+    const q = u.searchParams;
+    if (method === "GET") {
+      if (path === "/api/auth/me") return { status: 200, body: { ok: true, user: null } };
+      if (path === "/api/info") {
+        return { status: 200, body: {
+          ok: true,
+          version: CATALOG.version,
+          supportWhatsapp: CATALOG.supportWhatsapp,
+          supportEmail: null,
+          offline: true,
+          features: { emailReset: false, waveApi: false, twoFactor: false, pushNotifications: false, emailNotifications: false, savedPaymentMethods: false },
+          languages: ["fr"],
+          currencies: ["XOF"],
+          country: "CI"
+        } };
+      }
+      if (path === "/api/products/categories") return { status: 200, body: { categories: CATALOG.categories } };
+      if (path === "/api/products") {
+        let products = publicProducts();
+        const cat = q.get("category");
+        if (cat && cat !== "all") products = products.filter((p) => p.category === cat);
+        if (q.get("promo") === "true") products = products.filter((p) => p.is_promo || p.old_price);
+        return { status: 200, body: { products } };
+      }
+      const item = path.match(/^\/api\/products\/item\/(\d+)$/);
+      if (item) {
+        const product2 = publicProducts().find((p) => p.id === Number(item[1]));
+        if (!product2) return { status: 404, body: { ok: false, error: "Produit introuvable." } };
+        const related = publicProducts().filter((p) => p.category === product2.category && p.id !== product2.id).slice(0, 4);
+        return { status: 200, body: { product: product2, related } };
+      }
+      if (path === "/api/search") {
+        const terms = norm(q.get("q")).split(/\s+/).filter(Boolean);
+        const results = publicProducts().filter((p) => {
+          const hay = norm(`${p.title} ${p.brand} ${p.category} ${p.description}`);
+          return terms.every((t) => hay.includes(t));
+        });
+        return { status: 200, body: { results, count: results.length, correctedFrom: null, effectiveQuery: q.get("q") } };
+      }
+      if (path === "/api/orders/shipping-modes") return { status: 200, body: { ok: true, modes: CATALOG.shippingModes } };
+      if (path === "/api/payments/config") return { status: 200, body: { ok: true, mode: "manual", manual: { payUrl: null, whatsappNumber: CATALOG.supportWhatsapp } } };
+    }
+    if (method === "POST" && path === "/api/memory/viewed") return { status: 200, body: { ok: true, skipped: true } };
+    if (method === "POST" && path === "/api/auth/logout") return { status: 200, body: { ok: true } };
+    return { status: 503, body: { ok: false, code: "OFFLINE_PREVIEW", error: OFFLINE_MESSAGE } };
+  }
+
+  // ../frontend/js/api.js
+  var ApiError = class extends Error {
+    constructor(status, body) {
+      super(body && body.error || (status === 0 ? "Connexion au serveur impossible. Vérifiez votre réseau." : `Erreur ${status}`));
+      this.status = status;
+      this.code = body && body.code;
+      this.fields = body && body.fields || null;
+    }
+  };
+  var listeners = /* @__PURE__ */ new Set();
+  function onUnauthorized(fn) {
+    listeners.add(fn);
+  }
+  async function api(method, url, body, { headers = {}, raw: raw2 = false } = {}) {
+    if (OFFLINE) {
+      const r = offlineRequest(method, url);
+      if (r.status >= 400) throw new ApiError(r.status, r.body);
+      if (raw2) throw new ApiError(503, { error: "Indisponible en mode aperçu." });
+      return r.body;
+    }
+    const opts = { method, headers: { Accept: "application/json", ...headers }, credentials: "same-origin" };
+    if (body instanceof FormData) {
+      opts.body = body;
+    } else if (body !== void 0) {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body);
+    }
+    let res;
+    try {
+      res = await fetch(url, opts);
+    } catch {
+      throw new ApiError(0, null);
+    }
+    if (raw2) return res;
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (!res.ok || data && data.ok === false) {
+      if (res.status === 401 && !url.startsWith("/api/auth/")) listeners.forEach((fn) => fn());
+      throw new ApiError(res.status, data);
+    }
+    return data || {};
+  }
+  var get = (url, o) => api("GET", url, void 0, o);
+  var post = (url, b, o) => api("POST", url, b ?? {}, o);
+  var put = (url, b, o) => api("PUT", url, b ?? {}, o);
+  var patch = (url, b, o) => api("PATCH", url, b ?? {}, o);
+  var del = (url, b, o) => api("DELETE", url, b, o);
+
+  // ../frontend/js/store.js
+  var state = {
+    user: null,
+    prefs: null,
+    favoriteIds: /* @__PURE__ */ new Set(),
+    cartCount: 0,
+    unread: 0,
+    info: null,
+    categories: [],
+    ready: false
+  };
+  var subs = /* @__PURE__ */ new Set();
+  var subscribe = (fn) => {
+    subs.add(fn);
+    return () => subs.delete(fn);
+  };
+  var emit = () => subs.forEach((fn) => {
+    try {
+      fn(state);
+    } catch (e) {
+      console.error(e);
+    }
+  });
+  var GUEST_CART = "ap_guest_cart";
+  function guestCart() {
+    try {
+      return JSON.parse(localStorage.getItem(GUEST_CART) || "[]").filter((i) => Number.isInteger(i.productId) && i.quantity > 0);
+    } catch {
+      return [];
+    }
+  }
+  function saveGuestCart(items) {
+    try {
+      localStorage.setItem(GUEST_CART, JSON.stringify(items));
+    } catch {
+    }
+  }
+  function setGuestQuantity(productId, quantity) {
+    const items = guestCart().filter((i) => i.productId !== productId);
+    if (quantity > 0) items.push({ productId, quantity: Math.min(99, quantity) });
+    saveGuestCart(items);
+    state.cartCount = items.reduce((s, i) => s + i.quantity, 0);
+    emit();
+  }
+  async function loadSession() {
+    try {
+      const me = await get("/api/auth/me");
+      applyMe(me);
+    } catch {
+      state.user = null;
+    }
+    await refreshCartCount();
+    state.ready = true;
+    emit();
+  }
+  function applyMe(me) {
+    state.user = me.user || null;
+    if (me.preferences) state.prefs = me.preferences;
+    state.favoriteIds = new Set(me.favoriteIds || []);
+    emit();
+  }
+  async function afterLogin(me) {
+    applyMe(me);
+    const items = guestCart();
+    if (items.length) {
+      try {
+        await post("/api/cart/merge", { items });
+        saveGuestCart([]);
+      } catch {
+      }
+    }
+    await refreshCartCount();
+    await refreshNotifications();
+  }
+  function clearSession() {
+    state.user = null;
+    state.favoriteIds = /* @__PURE__ */ new Set();
+    state.unread = 0;
+    state.cartCount = guestCart().reduce((s, i) => s + i.quantity, 0);
+    emit();
+  }
+  async function refreshCartCount() {
+    if (!state.user) {
+      state.cartCount = guestCart().reduce((s, i) => s + i.quantity, 0);
+    } else {
+      try {
+        state.cartCount = (await get("/api/cart")).count;
+      } catch {
+      }
+    }
+    emit();
+  }
+  async function refreshNotifications() {
+    if (!state.user) {
+      state.unread = 0;
+      emit();
+      return;
+    }
+    try {
+      state.unread = (await get("/api/account/notifications")).unread;
+    } catch {
+    }
+    emit();
+  }
+  async function toggleFavorite(productId) {
+    if (!state.user) {
+      const e = new Error("Connectez-vous pour enregistrer vos favoris.");
+      e.needLogin = true;
+      throw e;
+    }
+    const isFav = state.favoriteIds.has(productId);
+    const r = isFav ? await del(`/api/favorites/${productId}`) : await post("/api/favorites", { productId });
+    state.favoriteIds = new Set(r.ids);
+    emit();
+    return !isFav;
+  }
+  async function addToCart(productId, quantity = 1) {
+    if (!state.user) {
+      const current = guestCart().find((i) => i.productId === productId);
+      setGuestQuantity(productId, (current ? current.quantity : 0) + quantity);
+      return;
+    }
+    const r = await post("/api/cart/items", { productId, quantity });
+    state.cartCount = r.count;
+    emit();
+  }
+  async function loadInfo() {
+    if (state.info) return state.info;
+    try {
+      state.info = await get("/api/info");
+    } catch {
+      state.info = { features: {} };
+    }
+    return state.info;
+  }
+  async function loadCategories({ force = false } = {}) {
+    if (!force && state.categories.length) return state.categories;
+    try {
+      state.categories = (await get("/api/products/categories")).categories || [];
+    } catch {
+    }
+    return state.categories;
+  }
+  var hasShop = (u) => !!(u && u.sellerStatus === "approved" && (u.role === "seller" || u.role === "admin"));
+
+  // ../frontend/js/prefs.js
+  var LOCAL_KEY = "ap_display_prefs";
+  var DISPLAY_KEYS = ["theme", "accent", "textSize", "highContrast", "reduceMotion", "navLabels", "dateFormat", "timezone"];
+  var DEFAULTS = {
+    theme: "dark",
+    accent: "ocean",
+    textSize: "normal",
+    highContrast: false,
+    reduceMotion: "system",
+    navLabels: true,
+    dateFormat: "short",
+    timezone: "Africa/Abidjan"
+  };
+  function localPrefs() {
+    try {
+      return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}") || {} };
+    } catch {
+      return { ...DEFAULTS };
+    }
+  }
+  function saveLocal(p) {
+    const subset = {};
+    DISPLAY_KEYS.forEach((k) => {
+      if (p[k] !== void 0) subset[k] = p[k];
+    });
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(subset));
+    } catch {
+    }
+  }
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function applyPrefs(p) {
+    const root = document.documentElement;
+    const theme = p.theme === "system" ? media && media.matches ? "light" : "dark" : p.theme || "dark";
+    root.dataset.theme = theme;
+    root.dataset.accent = p.accent || "ocean";
+    if (p.textSize && p.textSize !== "normal") root.dataset.text = p.textSize;
+    else delete root.dataset.text;
+    if (p.highContrast) root.dataset.contrast = "high";
+    else delete root.dataset.contrast;
+    if (p.reduceMotion === "on") root.dataset.motion = "reduce";
+    else if (p.reduceMotion === "off") root.dataset.motion = "allow";
+    else delete root.dataset.motion;
+    if (p.navLabels === false) root.dataset.labels = "off";
+    else delete root.dataset.labels;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "light" ? "#eef2f9" : "#1e3a8a";
+  }
+  if (media && media.addEventListener) {
+    media.addEventListener("change", () => {
+      if ((state.prefs || localPrefs()).theme === "system") applyPrefs(state.prefs || localPrefs());
+    });
+  }
+  function currentPrefs() {
+    return state.user && state.prefs ? { ...DEFAULTS, ...state.prefs } : localPrefs();
+  }
+  function initPrefs() {
+    const p = currentPrefs();
+    if (!state.user) state.prefs = p;
+    applyPrefs(p);
+    saveLocal(p);
+  }
+  async function savePrefs(patch2) {
+    const before = currentPrefs();
+    const next = { ...before, ...patch2 };
+    applyPrefs(next);
+    if (!state.user) {
+      state.prefs = next;
+      saveLocal(next);
+      emit();
+      return next;
+    }
+    try {
+      const r = await put("/api/account/preferences", patch2);
+      state.prefs = r.preferences;
+      saveLocal(r.preferences);
+      applyPrefs(r.preferences);
+      emit();
+      return r.preferences;
+    } catch (e) {
+      applyPrefs(before);
+      throw e;
+    }
+  }
+  async function resetDisplayPrefs() {
+    if (!state.user) {
+      const next = { ...localPrefs(), ...DEFAULTS };
+      state.prefs = next;
+      saveLocal(next);
+      applyPrefs(next);
+      emit();
+      return next;
+    }
+    const r = await post("/api/account/preferences/reset-display");
+    state.prefs = r.preferences;
+    saveLocal(r.preferences);
+    applyPrefs(r.preferences);
+    emit();
+    return r.preferences;
+  }
+
+  // ../frontend/js/router.js
+  var routes = [];
+  function route(pattern, handler, { navKey = null } = {}) {
+    const keys = [];
+    const re = new RegExp("^" + pattern.replace(/\/:([a-zA-Z]+)/g, (_, k) => {
+      keys.push(k);
+      return "/([^/]+)";
+    }) + "/?$");
+    routes.push({ re, keys, handler, navKey });
+  }
+  function parseHash() {
+    const h = location.hash.replace(/^#/, "") || "/";
+    const [path, qs] = h.split("?");
+    return { path: path || "/", query: new URLSearchParams(qs || "") };
+  }
+  function match(path) {
+    for (const r of routes) {
+      const m = path.match(r.re);
+      if (m) {
+        const params = {};
+        r.keys.forEach((k, i) => {
+          params[k] = decodeURIComponent(m[i + 1]);
+        });
+        return { ...r, params };
+      }
+    }
+    return null;
+  }
+  function go(hash) {
+    if (location.hash === hash) window.dispatchEvent(new HashChangeEvent("hashchange"));
+    else location.hash = hash;
+  }
+  var depth = 0;
+  window.addEventListener("hashchange", () => {
+    depth += 1;
+  });
+  function back(fallback = "#/") {
+    if (depth > 0 && history.length > 1) {
+      depth -= 2;
+      history.back();
+    } else go(fallback);
+  }
+
+  // ../frontend/js/ui.js
+  var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  var esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+  var Raw = class {
+    constructor(s) {
+      this.s = s;
+    }
+    toString() {
+      return this.s;
+    }
+  };
+  var raw = (s) => new Raw(s);
+  function html(strings, ...values) {
+    let out = "";
+    strings.forEach((s, i) => {
+      out += s;
+      if (i < values.length) out += render(values[i]);
+    });
+    return new Raw(out);
+  }
+  function render(v) {
+    if (v === null || v === void 0 || v === false) return "";
+    if (v instanceof Raw) return v.s;
+    if (Array.isArray(v)) return v.map(render).join("");
+    return esc(v);
+  }
+  var ic = (name, cls) => raw(icon(name, cls));
+  function safeImg2(url) {
+    if (!url || typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("//") || trimmed.includes("\\") || trimmed.includes("..")) return "";
+    if (/^(\/)?(img|uploads)\/[a-zA-Z0-9_\-\.\/]+$/.test(trimmed)) {
+      return trimmed;
+    }
+    try {
+      const u = new URL(trimmed);
+      return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+    } catch {
+      return "";
+    }
+  }
+  function productImage(url, { alt = "", loading = "lazy", sizes = "(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 25vw", eager = false, width = 800, height = 800, className = "" } = {}) {
+    const rawSrc = safeImg2(url);
+    if (!rawSrc) return "";
+    const src = rawSrc.replace(/^https?:\/\/azriel-paradise\.netlify\.app(?=\/img\/products\/)/i, "");
+    const load = eager ? "eager" : loading;
+    const fetch2 = eager ? ' fetchpriority="high"' : loading === "lazy" ? ' fetchpriority="low"' : "";
+    const cls = className ? ` class="${esc(className)}"` : "";
+    const m = src.match(/^(.*\/img\/products\/)([^\/?#]+)\.jpg(?:[?#].*)?$/i);
+    if (m) {
+      const base = m[1] + m[2];
+      const jpg = src;
+      const avif = `${base}-480.avif 480w, ${base}-800.avif 800w`;
+      const webp = `${base}-480.webp 480w, ${base}-800.webp 800w`;
+      const jpgSet = `${base}-480.jpg 480w, ${jpg} 800w`;
+      return `<picture><source type="image/avif" srcset="${avif}" sizes="${esc(sizes)}"><source type="image/webp" srcset="${webp}" sizes="${esc(sizes)}"><img src="${esc(jpg)}" srcset="${esc(jpgSet)}" sizes="${esc(sizes)}" alt="${esc(alt)}" loading="${load}" decoding="async"${fetch2} width="${width}" height="${height}"${cls}></picture>`;
+    }
+    return `<img src="${esc(src)}" alt="${esc(alt)}" loading="${load}" decoding="async"${fetch2} width="${width}" height="${height}"${cls}>`;
+  }
+  var fcfa = (n) => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
+  function fmtDate(sqlDate, { time = true } = {}) {
+    if (!sqlDate) return "";
+    const d = /* @__PURE__ */ new Date(String(sqlDate).replace(" ", "T") + (String(sqlDate).includes("Z") || String(sqlDate).includes("+") ? "" : "Z"));
+    if (Number.isNaN(d.getTime())) return String(sqlDate);
+    const p = state.prefs || {};
+    const opts = { timeZone: p.timezone || "Africa/Abidjan" };
+    if (p.dateFormat === "long") {
+      opts.dateStyle = "full";
+      if (time) opts.timeStyle = "short";
+    } else {
+      opts.dateStyle = "short";
+      if (time) opts.timeStyle = "short";
+    }
+    try {
+      return new Intl.DateTimeFormat("fr-FR", opts).format(d);
+    } catch {
+      return d.toLocaleString("fr-FR");
+    }
+  }
+  var initials = (u) => {
+    const s = u && (u.firstName || u.name || u.username) || "?";
+    const l = u && u.lastName || "";
+    return (s[0] + (l[0] || s[1] || "")).toUpperCase();
+  };
+  function avatarHtml(u, cls = "") {
+    const src = u && safeImg2(u.avatarUrl);
+    return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="" loading="lazy" decoding="async" width="92" height="92">` : initials(u)}</span>`;
+  }
+  function toast(message, type = "success", ms = 3800) {
+    const box = document.getElementById("toasts");
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.setAttribute("role", type === "error" ? "alert" : "status");
+    el.innerHTML = String(html`${ic(type === "error" ? "info" : "check")}<span class="msg">${message}</span><button class="remove-x" type="button" aria-label="Fermer la notification">${ic("x")}</button>`);
+    const close = () => el.remove();
+    el.querySelector("button").addEventListener("click", close);
+    box.appendChild(el);
+    setTimeout(close, ms);
+  }
+  var toastError = (err) => toast(err && err.message ? err.message : "Une erreur est survenue.", "error", 6e3);
+  var lastFocus = null;
+  function openModal(content, { label = "Fenêtre", onClose } = {}) {
+    lastFocus = document.activeElement;
+    const root = document.getElementById("modalRoot");
+    const wrap = document.createElement("div");
+    wrap.className = "modal";
+    wrap.innerHTML = String(html`<div class="modal-box" role="dialog" aria-modal="true" aria-label="${label}">${content}</div>`);
+    root.appendChild(wrap);
+    document.body.style.overflow = "hidden";
+    const close = () => {
+      wrap.remove();
+      if (!root.children.length) document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (onClose) onClose();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap || e.target.closest("[data-close]")) close();
+    });
+    const first = wrap.querySelector("input, select, textarea, button:not([data-close])") || wrap.querySelector("button");
+    if (first) setTimeout(() => first.focus(), 30);
+    return { el: wrap, close };
+  }
+  function confirmDialog({ title, message, confirmLabel = "Confirmer", danger = false, typeToConfirm = null, withReason = false, reasonLabel = "Motif" }) {
+    return new Promise((resolve) => {
+      let done = false;
+      const m = openModal(html`
+      <h2>${title}</h2>
+      <p class="muted">${message}</p>
       <form class="stack" novalidate>
-        ${o?r`<div class="field"><label for="cfReason">${l}</label><textarea id="cfReason" maxlength="300" required></textarea></div>`:""}
-        ${n?r`<div class="field"><label for="cfType">Saisissez <strong>${n}</strong> pour confirmer</label><input id="cfType" autocomplete="off"></div>`:""}
+        ${withReason ? html`<div class="field"><label for="cfReason">${reasonLabel}</label><textarea id="cfReason" maxlength="300" required></textarea></div>` : ""}
+        ${typeToConfirm ? html`<div class="field"><label for="cfType">Saisissez <strong>${typeToConfirm}</strong> pour confirmer</label><input id="cfType" autocomplete="off"></div>` : ""}
         <div class="modal-actions">
           <button type="button" class="btn" data-close>Annuler</button>
-          <button type="submit" class="btn ${t?"danger":"primary"}">${a}</button>
+          <button type="submit" class="btn ${danger ? "danger" : "primary"}">${confirmLabel}</button>
         </div>
-      </form>`,{label:e,onClose:()=>{c||i(null)}});p.el.querySelector("form").addEventListener("submit",g=>{g.preventDefault();let x=o?p.el.querySelector("#cfReason").value.trim():"",v=n?p.el.querySelector("#cfType").value.trim():"";if(o&&!x){p.el.querySelector("#cfReason").focus();return}if(n&&v.toLowerCase()!==n.toLowerCase()){p.el.querySelector("#cfType").focus();return}c=!0,p.close(),i({reason:x,typed:v})})})}function _(e){let s={};return e.querySelectorAll("[name]").forEach(a=>{a.type==="checkbox"?s[a.name]=a.checked:a.type==="radio"?a.checked&&(s[a.name]=a.value):s[a.name]=a.value}),s}function F(e){e.querySelectorAll(".field.invalid").forEach(s=>s.classList.remove("invalid")),e.querySelectorAll(".field .error, .form-error").forEach(s=>s.remove())}function N(e,s){F(e);let a=s&&s.fields,t=!1;if(a)for(let[o,l]of Object.entries(a)){let i=e.querySelector(`[name="${o}"]`),c=i&&i.closest(".field");c&&(c.classList.add("invalid"),c.insertAdjacentHTML("beforeend",String(r`<span class="error">${l}</span>`)),t=!0)}(!t||!a)&&e.insertAdjacentHTML("afterbegin",String(r`<div class="form-error" role="alert">${s.message}</div>`));let n=e.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea");n&&n.focus()}async function y(e,s){if(!e)return s();e.classList.add("loading"),e.setAttribute("aria-busy","true");try{return await s()}finally{e.classList.remove("loading"),e.removeAttribute("aria-busy")}}function M(e){document.title=e?`${e} – Azriel Paradise`:"Azriel Paradise – Fournisseurs"}var Ue=(e="#/")=>r`<button class="icon-btn back-btn" type="button" data-back="${e}" aria-label="Retour">${u("back")}</button>`;function L(e,s){return r`<div class="page-head">${s!==null?Ue(s):""}<h1>${e}</h1></div>`}function S({iconName:e="info",title:s,text:a,action:t=""}){return r`<div class="empty-state"><div class="big-icon">${u(e)}</div><h2>${s}</h2><p>${a}</p>${t}</div>`}function G({name:e,label:s,autocomplete:a="current-password",id:t=e,minlength:n}){return r`<div class="field"><label for="${t}">${s}</label>
-    <div class="password-wrap"><input id="${t}" name="${e}" type="password" autocomplete="${a}" required ${n?w(`minlength="${n}"`):""}>
-    <button class="icon-btn" type="button" data-toggle-pw aria-label="Afficher le mot de passe" aria-pressed="false">${u("eye")}</button></div></div>`}typeof document<"u"&&document.addEventListener("click",e=>{let s=e.target.closest("[data-toggle-pw]");if(!s)return;let a=s.parentElement.querySelector("input"),t=a.type==="password";a.type=t?"text":"password",s.setAttribute("aria-pressed",String(t)),s.setAttribute("aria-label",t?"Masquer le mot de passe":"Afficher le mot de passe"),s.innerHTML=z(t?"eyeOff":"eye")});var le=e=>e?r`<span class="badge verified" title="Vendeur certifié par Azriel Paradise">${u("check")} Certifié</span>`:"";function Oe(e,s=""){if(e.team)return r`<span class="avatar team ${s}">AP</span>`;let a=I(e.logoUrl||e.image);return r`<span class="avatar ${s}">${a?r`<img src="${a}" alt="" loading="lazy" decoding="async" width="92" height="92">`:we({username:e.shopName||e.name||"?"})}</span>`}function We(e){return r`<a class="list-row" href="#/boutique/${e.id}">${Oe(e,"sm")}
-    <span class="grow"><span class="title">${e.shopName} ${le(e.verified)}</span>
-      <span class="sub sub-line">${e.productCount} produit(s)${e.description?" · "+e.description.slice(0,80):""}</span></span>
-    <span class="chev">${u("chev")}</span></a>`}async function xt(e,s,a){M("Vendeurs");let t=a.get("q")||"";e.innerHTML=String(r`${L("Vendeurs","#/")}
+      </form>`, { label: title, onClose: () => {
+        if (!done) resolve(null);
+      } });
+      m.el.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const reason = withReason ? m.el.querySelector("#cfReason").value.trim() : "";
+        const typed = typeToConfirm ? m.el.querySelector("#cfType").value.trim() : "";
+        if (withReason && !reason) {
+          m.el.querySelector("#cfReason").focus();
+          return;
+        }
+        if (typeToConfirm && typed.toLowerCase() !== typeToConfirm.toLowerCase()) {
+          m.el.querySelector("#cfType").focus();
+          return;
+        }
+        done = true;
+        m.close();
+        resolve({ reason, typed });
+      });
+    });
+  }
+  function formData(form) {
+    const out = {};
+    form.querySelectorAll("[name]").forEach((el) => {
+      if (el.type === "checkbox") out[el.name] = el.checked;
+      else if (el.type === "radio") {
+        if (el.checked) out[el.name] = el.value;
+      } else out[el.name] = el.value;
+    });
+    return out;
+  }
+  function clearErrors(form) {
+    form.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+    form.querySelectorAll(".field .error, .form-error").forEach((e) => e.remove());
+  }
+  function showErrors(form, err) {
+    clearErrors(form);
+    const fields = err && err.fields;
+    let placed = false;
+    if (fields) {
+      for (const [name, msg] of Object.entries(fields)) {
+        const input = form.querySelector(`[name="${name}"]`);
+        const field = input && input.closest(".field");
+        if (field) {
+          field.classList.add("invalid");
+          field.insertAdjacentHTML("beforeend", String(html`<span class="error">${msg}</span>`));
+          placed = true;
+        }
+      }
+    }
+    if (!placed || !fields) {
+      form.insertAdjacentHTML("afterbegin", String(html`<div class="form-error" role="alert">${err.message}</div>`));
+    }
+    const firstBad = form.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea");
+    if (firstBad) firstBad.focus();
+  }
+  async function busy(btn, fn) {
+    if (!btn) return fn();
+    btn.classList.add("loading");
+    btn.setAttribute("aria-busy", "true");
+    try {
+      return await fn();
+    } finally {
+      btn.classList.remove("loading");
+      btn.removeAttribute("aria-busy");
+    }
+  }
+  function setTitle(t) {
+    document.title = t ? `${t} – Azriel Paradise` : "Azriel Paradise – Fournisseurs";
+  }
+  var backButton = (fallback = "#/") => html`<button class="icon-btn back-btn" type="button" data-back="${fallback}" aria-label="Retour">${ic("back")}</button>`;
+  function pageHead(title, fallback) {
+    return html`<div class="page-head">${fallback !== null ? backButton(fallback) : ""}<h1>${title}</h1></div>`;
+  }
+  function emptyState({ iconName = "info", title, text, action = "" }) {
+    return html`<div class="empty-state"><div class="big-icon">${ic(iconName)}</div><h2>${title}</h2><p>${text}</p>${action}</div>`;
+  }
+  function passwordField({ name, label, autocomplete = "current-password", id = name, minlength }) {
+    return html`<div class="field"><label for="${id}">${label}</label>
+    <div class="password-wrap"><input id="${id}" name="${name}" type="password" autocomplete="${autocomplete}" required ${minlength ? raw(`minlength="${minlength}"`) : ""}>
+    <button class="icon-btn" type="button" data-toggle-pw aria-label="Afficher le mot de passe" aria-pressed="false">${ic("eye")}</button></div></div>`;
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-toggle-pw]");
+      if (!b) return;
+      const input = b.parentElement.querySelector("input");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.setAttribute("aria-pressed", String(show));
+      b.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      b.innerHTML = icon(show ? "eyeOff" : "eye");
+    });
+  }
+
+  // ../frontend/js/views/community.js
+  var verifiedBadge = (on) => on ? html`<span class="badge verified" title="Vendeur certifié par Azriel Paradise">${ic("check")} Certifié</span>` : "";
+  function shopLogo(s, cls = "") {
+    if (s.team) return html`<span class="avatar team ${cls}">AP</span>`;
+    const src = safeImg2(s.logoUrl || s.image);
+    return html`<span class="avatar ${cls}">${src ? html`<img src="${src}" alt="" loading="lazy" decoding="async" width="92" height="92">` : initials({ username: s.shopName || s.name || "?" })}</span>`;
+  }
+  function sellerRow(s) {
+    return html`<a class="list-row" href="#/boutique/${s.id}">${shopLogo(s, "sm")}
+    <span class="grow"><span class="title">${s.shopName} ${verifiedBadge(s.verified)}</span>
+      <span class="sub sub-line">${s.productCount} produit(s)${s.description ? " · " + s.description.slice(0, 80) : ""}</span></span>
+    <span class="chev">${ic("chev")}</span></a>`;
+  }
+  async function sellersPage(view2, params, query) {
+    setTitle("Vendeurs");
+    const q = query.get("q") || "";
+    view2.innerHTML = String(html`${pageHead("Vendeurs", "#/")}
     <form class="toolbar" role="search" id="sellerSearch">
       <label class="sr-only" for="sq">Rechercher un vendeur</label>
-      <input class="input" id="sq" name="q" type="search" value="${t}" placeholder="Nom de boutique, vendeur…" autocomplete="off" enterkeyhint="search">
-      <button class="btn primary" type="submit">${u("search")} Rechercher</button>
+      <input class="input" id="sq" name="q" type="search" value="${q}" placeholder="Nom de boutique, vendeur…" autocomplete="off" enterkeyhint="search">
+      <button class="btn primary" type="submit">${ic("search")} Rechercher</button>
     </form>
-    <div id="sellerBox"><div class="skeleton"></div></div>`);let n=e.querySelector("#sq");e.querySelector("#sellerSearch").addEventListener("submit",l=>{l.preventDefault(),$(`#/vendeurs?q=${encodeURIComponent(n.value.trim())}`)});let o=e.querySelector("#sellerBox");try{let{sellers:l}=await f(`/api/sellers${t?"?q="+encodeURIComponent(t):""}`);o.innerHTML=l.length?String(r`<div class="list">${l.map(We)}</div>`):String(S({iconName:"store",title:t?"Aucun vendeur trouvé":"Aucun vendeur pour le moment",text:t?"Essayez un autre nom.":"Les boutiques validées par Azriel Paradise apparaîtront ici."}))}catch(l){o.innerHTML=String(S({iconName:"info",title:"Indisponible",text:l.message}))}}async function qt(e,{id:s}){e.innerHTML=String(r`${L("Boutique","#/vendeurs")}<div class="skeleton"></div>`);let a;try{a=await f(`/api/sellers/${encodeURIComponent(s)}`)}catch(o){e.innerHTML=String(r`${L("Boutique","#/vendeurs")}${S({iconName:"store",title:"Boutique introuvable",text:o.message,action:r`<a class="btn" href="#/vendeurs">Voir les vendeurs</a>`})}`);return}let t=a.seller;M(t.shopName);let n=d.user&&d.user.id===t.id;e.innerHTML=String(r`${L(t.shopName,"#/vendeurs")}
+    <div id="sellerBox"><div class="skeleton"></div></div>`);
+    const input = view2.querySelector("#sq");
+    view2.querySelector("#sellerSearch").addEventListener("submit", (e) => {
+      e.preventDefault();
+      go(`#/vendeurs?q=${encodeURIComponent(input.value.trim())}`);
+    });
+    const box = view2.querySelector("#sellerBox");
+    try {
+      const { sellers } = await get(`/api/sellers${q ? "?q=" + encodeURIComponent(q) : ""}`);
+      box.innerHTML = sellers.length ? String(html`<div class="list">${sellers.map(sellerRow)}</div>`) : String(emptyState({ iconName: "store", title: q ? "Aucun vendeur trouvé" : "Aucun vendeur pour le moment", text: q ? "Essayez un autre nom." : "Les boutiques validées par Azriel Paradise apparaîtront ici." }));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Indisponible", text: e.message }));
+    }
+  }
+  async function shopPage(view2, { id }) {
+    view2.innerHTML = String(html`${pageHead("Boutique", "#/vendeurs")}<div class="skeleton"></div>`);
+    let r;
+    try {
+      r = await get(`/api/sellers/${encodeURIComponent(id)}`);
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Boutique", "#/vendeurs")}${emptyState({ iconName: "store", title: "Boutique introuvable", text: e.message, action: html`<a class="btn" href="#/vendeurs">Voir les vendeurs</a>` })}`);
+      return;
+    }
+    const s = r.seller;
+    setTitle(s.shopName);
+    const own = state.user && state.user.id === s.id;
+    view2.innerHTML = String(html`${pageHead(s.shopName, "#/vendeurs")}
     <div class="stack">
-      <div class="card profile-head">${Oe(t,"lg")}
-        <div class="min-0"><div class="title name-lg">${t.shopName} ${le(t.verified)}</div>
-          <div class="muted small">@${t.username} · vendeur depuis ${P(t.since,{time:!1})}</div>
-          ${t.description?r`<p class="product-desc">${t.description}</p>`:""}
+      <div class="card profile-head">${shopLogo(s, "lg")}
+        <div class="min-0"><div class="title name-lg">${s.shopName} ${verifiedBadge(s.verified)}</div>
+          <div class="muted small">@${s.username} · vendeur depuis ${fmtDate(s.since, { time: false })}</div>
+          ${s.description ? html`<p class="product-desc">${s.description}</p>` : ""}
           <div class="row mt-6">
-            ${n?r`<a class="btn" href="#/seller">${u("store")} Gérer ma boutique</a><a class="btn primary" href="#/seller/product/new">${u("plus")} Ajouter un produit</a>`:r`<button class="btn primary" type="button" id="contactBtn">${u("chat")} Envoyer un message</button>`}
+            ${own ? html`<a class="btn" href="#/seller">${ic("store")} Gérer ma boutique</a><a class="btn primary" href="#/seller/product/new">${ic("plus")} Ajouter un produit</a>` : html`<button class="btn primary" type="button" id="contactBtn">${ic("chat")} Envoyer un message</button>`}
           </div></div></div>
-      <h2 class="section-title">Produits (${a.products.length})</h2>
-      ${a.products.length?r`<div class="grid">${a.products.map(xe)}</div>`:S({iconName:"bag",title:"Aucun produit publié",text:"Ce vendeur n’a pas encore de produit en ligne."})}
-    </div>`),e.querySelector("#contactBtn")?.addEventListener("click",()=>Ke(t))}function Ke(e,s=null){if(!d.user){m("Connectez-vous pour écrire au vendeur.","error"),$("#/login?next="+encodeURIComponent(location.hash));return}let a=V(r`<h2>Message à ${e.shopName}</h2>
-    ${s?r`<p class="muted small">À propos de : ${s.title}</p>`:""}
+      <h2 class="section-title">Produits (${r.products.length})</h2>
+      ${r.products.length ? html`<div class="grid">${r.products.map(productCard)}</div>` : emptyState({ iconName: "bag", title: "Aucun produit publié", text: "Ce vendeur n’a pas encore de produit en ligne." })}
+    </div>`);
+    view2.querySelector("#contactBtn")?.addEventListener("click", () => contactSeller(s));
+  }
+  function contactSeller(s, product2 = null) {
+    if (!state.user) {
+      toast("Connectez-vous pour écrire au vendeur.", "error");
+      go("#/login?next=" + encodeURIComponent(location.hash));
+      return;
+    }
+    const m = openModal(html`<h2>Message à ${s.shopName}</h2>
+    ${product2 ? html`<p class="muted small">À propos de : ${product2.title}</p>` : ""}
     <form class="stack" novalidate>
       <div class="field"><label for="msgBody">Votre message</label><textarea id="msgBody" maxlength="2000" required placeholder="Bonjour, ce produit est-il disponible ?"></textarea></div>
-      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${u("chat")} Envoyer</button></div>
-    </form>`,{label:`Message à ${e.shopName}`}),t=a.el.querySelector("form");t.addEventListener("submit",n=>{n.preventDefault();let o=a.el.querySelector("#msgBody").value.trim();if(!o){a.el.querySelector("#msgBody").focus();return}y(t.querySelector("[type=submit]"),async()=>{try{let l=await q("/api/messages",{sellerId:e.id,body:o,...s?{productId:s.id}:{}});a.close(),m("Message envoyé"),$(`#/messages/${l.conversationId}`)}catch(l){b(l)}})})}async function Lt(e){if(M("Messages"),!d.user){$("#/login?next=%23%2Fmessages");return}e.innerHTML=String(r`${L("Messages","#/account")}<div id="convBox"><div class="skeleton"></div></div>`);let s=e.querySelector("#convBox");try{let{conversations:a}=await f("/api/messages");s.innerHTML=a.length?String(r`<div class="list">${a.map(t=>r`<a class="list-row" href="#/messages/${t.id}">
-        ${Oe({name:t.other.name,image:t.other.image,team:t.other.team},"sm")}
-        <span class="grow"><span class="title">${t.other.name} ${le(t.other.verified)}${t.unread?r` <span class="status open">${t.unread} nouveau(x)</span>`:""}</span>
-          <span class="sub sub-line">${t.role==="seller"?"Client · ":""}${(t.lastMessage||"").replace(/^\[Produit : [^\]]*\]\n/,"").slice(0,90)}</span>
-          <span class="sub sub-line">${P(t.lastMessageAt)}</span></span>
-        <span class="chev">${u("chev")}</span></a>`)}</div>`):String(S({iconName:"chat",title:"Aucune conversation",text:"Trouvez un vendeur et écrivez-lui depuis sa boutique ou une fiche produit.",action:r`<a class="btn primary" href="#/vendeurs">Voir les vendeurs</a>`}))}catch(a){s.innerHTML=String(S({iconName:"info",title:"Indisponible",text:a.message}))}}async function At(e,{id:s}){if(M("Conversation"),!d.user){$("#/login?next="+encodeURIComponent(location.hash));return}let a;try{a=await f(`/api/messages/${encodeURIComponent(s)}`)}catch(i){e.innerHTML=String(r`${L("Conversation","#/messages")}${S({iconName:"chat",title:"Conversation introuvable",text:i.message})}`);return}let t=a.conversation.other;e.innerHTML=String(r`${L(t.name,"#/messages")}
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${ic("chat")} Envoyer</button></div>
+    </form>`, { label: `Message à ${s.shopName}` });
+    const form = m.el.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = m.el.querySelector("#msgBody").value.trim();
+      if (!body) {
+        m.el.querySelector("#msgBody").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post("/api/messages", { sellerId: s.id, body, ...product2 ? { productId: product2.id } : {} });
+          m.close();
+          toast("Message envoyé");
+          go(`#/messages/${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  async function inbox(view2) {
+    setTitle("Messages");
+    if (!state.user) {
+      go("#/login?next=%23%2Fmessages");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Messages", "#/account")}<div id="convBox"><div class="skeleton"></div></div>`);
+    const box = view2.querySelector("#convBox");
+    try {
+      const { conversations } = await get("/api/messages");
+      box.innerHTML = conversations.length ? String(html`<div class="list">${conversations.map((c) => html`<a class="list-row" href="#/messages/${c.id}">
+        ${shopLogo({ name: c.other.name, image: c.other.image, team: c.other.team }, "sm")}
+        <span class="grow"><span class="title">${c.other.name} ${verifiedBadge(c.other.verified)}${c.unread ? html` <span class="status open">${c.unread} nouveau(x)</span>` : ""}</span>
+          <span class="sub sub-line">${c.role === "seller" ? "Client · " : ""}${(c.lastMessage || "").replace(/^\[Produit : [^\]]*\]\n/, "").slice(0, 90)}</span>
+          <span class="sub sub-line">${fmtDate(c.lastMessageAt)}</span></span>
+        <span class="chev">${ic("chev")}</span></a>`)}</div>`) : String(emptyState({ iconName: "chat", title: "Aucune conversation", text: "Trouvez un vendeur et écrivez-lui depuis sa boutique ou une fiche produit.", action: html`<a class="btn primary" href="#/vendeurs">Voir les vendeurs</a>` }));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Indisponible", text: e.message }));
+    }
+  }
+  async function thread(view2, { id }) {
+    setTitle("Conversation");
+    if (!state.user) {
+      go("#/login?next=" + encodeURIComponent(location.hash));
+      return;
+    }
+    let r;
+    try {
+      r = await get(`/api/messages/${encodeURIComponent(id)}`);
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Conversation", "#/messages")}${emptyState({ iconName: "chat", title: "Conversation introuvable", text: e.message })}`);
+      return;
+    }
+    const o = r.conversation.other;
+    view2.innerHTML = String(html`${pageHead(o.name, "#/messages")}
     <div class="narrow stack">
-      ${t.team?r`<p class="muted small">${u("shield")} Conversation privée avec l’équipe Azriel Paradise. Nous vous répondons ici, sur la plateforme.</p>`:t.isShop?r`<a class="btn sm" href="#/boutique/${t.id}">${u("store")} Voir la boutique ${le(t.verified)}</a>`:r`<p class="muted small">Client de votre boutique</p>`}
+      ${o.team ? html`<p class="muted small">${ic("shield")} Conversation privée avec l’équipe Azriel Paradise. Nous vous répondons ici, sur la plateforme.</p>` : o.isShop ? html`<a class="btn sm" href="#/boutique/${o.id}">${ic("store")} Voir la boutique ${verifiedBadge(o.verified)}</a>` : html`<p class="muted small">Client de votre boutique</p>`}
       <p class="small muted">Pour votre sécurité, restez sur Azriel Paradise : ne payez jamais en dehors de la plateforme. L’équipe peut consulter les conversations en cas de signalement.</p>
-      <div class="chat" id="chat" aria-live="polite">${a.messages.map(i=>Se(i))}</div>
+      <div class="chat" id="chat" aria-live="polite">${r.messages.map((m) => bubble(m))}</div>
       <form class="chat-form" id="chatForm" novalidate>
         <label class="sr-only" for="reply">Votre message</label>
         <textarea id="reply" class="input" maxlength="2000" rows="2" placeholder="Écrire un message…" required></textarea>
-        <button class="btn primary" type="submit" aria-label="Envoyer">${u("chat")} Envoyer</button>
+        <button class="btn primary" type="submit" aria-label="Envoyer">${ic("chat")} Envoyer</button>
       </form>
-    </div>`);let n=e.querySelector("#chat");n.lastElementChild?.scrollIntoView({block:"end"});let o=e.querySelector("#chatForm"),l=o.querySelector("#reply");o.addEventListener("submit",i=>{i.preventDefault();let c=l.value.trim();if(!c){l.focus();return}y(o.querySelector("[type=submit]"),async()=>{try{let{message:p}=await q(`/api/messages/${encodeURIComponent(s)}`,{body:c});n.insertAdjacentHTML("beforeend",String(Se({mine:!0,body:p.body,createdAt:p.created_at}))),l.value="",n.lastElementChild.scrollIntoView({block:"end",behavior:"smooth"})}catch(p){b(p)}})}),l.addEventListener("keydown",i=>{i.key==="Enter"&&!i.shiftKey&&(i.preventDefault(),o.requestSubmit())}),K()}async function kt(e){if(M("Contacter l’équipe"),!d.user){$("#/login?next=%23%2Fcontact");return}if(d.user.role==="admin"){$("#/admin?tab=messages");return}e.innerHTML=String(r`${L("Écrire à l’équipe","#/account")}
+    </div>`);
+    const chat = view2.querySelector("#chat");
+    chat.lastElementChild?.scrollIntoView({ block: "end" });
+    const form = view2.querySelector("#chatForm");
+    const input = form.querySelector("#reply");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = input.value.trim();
+      if (!body) {
+        input.focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const { message } = await post(`/api/messages/${encodeURIComponent(id)}`, { body });
+          chat.insertAdjacentHTML("beforeend", String(bubble({ mine: true, body: message.body, createdAt: message.created_at })));
+          input.value = "";
+          chat.lastElementChild.scrollIntoView({ block: "end", behavior: "smooth" });
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    refreshNotifications();
+  }
+  async function contactTeam(view2) {
+    setTitle("Contacter l’équipe");
+    if (!state.user) {
+      go("#/login?next=%23%2Fcontact");
+      return;
+    }
+    if (state.user.role === "admin") {
+      go("#/admin?tab=messages");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Écrire à l’équipe", "#/account")}
     <form class="card narrow stack" id="teamForm" novalidate>
       <p class="muted">Un problème avec une commande, un vendeur, un paiement ? Une question sur la certification ? Écrivez-nous : un administrateur vous répond ici, dans vos messages.</p>
       <div class="field"><label for="teamBody">Votre message</label><textarea id="teamBody" maxlength="2000" required></textarea></div>
-      <button class="btn primary" type="submit">${u("chat")} Envoyer à l’équipe</button>
-    </form>`);let s=e.querySelector("#teamForm");s.addEventListener("submit",a=>{a.preventDefault();let t=s.querySelector("#teamBody").value.trim();if(!t){s.querySelector("#teamBody").focus();return}y(s.querySelector("[type=submit]"),async()=>{try{let n=await q("/api/messages/support",{body:t});m("Message envoyé à l’équipe"),$(`#/messages/${n.conversationId}`)}catch(n){b(n)}})})}function Se(e,s=!1){let a=/^\[Produit : ([^\]]*)\]\n/.exec(e.body),t=a?e.body.slice(a[0].length):e.body;return r`<div class="bubble ${e.mine?"mine":""} ${e.team?"team":""}">
-    ${(s||e.team)&&e.author?r`<span class="bubble-author">${e.author}</span>`:""}
-    ${a?r`<span class="bubble-ref">${u("bag")} ${a[1]}</span>`:""}
-    <span class="bubble-text">${t}</span><span class="bubble-time">${P(e.createdAt)}</span></div>`}var Ge=(()=>{try{let e=localStorage.getItem("ap_sid");return e||(e="sid_"+crypto.getRandomValues(new Uint32Array(4)).join(""),localStorage.setItem("ap_sid",e)),e}catch{return null}})();function xe(e,{eager:s=!1}={}){let a=I(e.image_url||e.images&&e.images[0]&&e.images[0].url),t=d.favoriteIds.has(e.id),n=!(e.stock>0);return r`<article class="product-card">
-    <a class="open" href="#/product/${e.id}" aria-label="${e.title}, ${k(e.price)}">
-      <div class="thumb">${a?w(productImage(a,{alt:e.title,eager:s,loading:s?"eager":"lazy",sizes:"(max-width: 700px) calc(50vw - 24px), (max-width: 1100px) calc((100vw - 72px) / 3), 260px",width:800,height:800})):u(ze(e))}</div>
+      <button class="btn primary" type="submit">${ic("chat")} Envoyer à l’équipe</button>
+    </form>`);
+    const form = view2.querySelector("#teamForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const body = form.querySelector("#teamBody").value.trim();
+      if (!body) {
+        form.querySelector("#teamBody").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post("/api/messages/support", { body });
+          toast("Message envoyé à l’équipe");
+          go(`#/messages/${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  function bubble(m, showAuthor = false) {
+    const product2 = /^\[Produit : ([^\]]*)\]\n/.exec(m.body);
+    const text = product2 ? m.body.slice(product2[0].length) : m.body;
+    return html`<div class="bubble ${m.mine ? "mine" : ""} ${m.team ? "team" : ""}">
+    ${(showAuthor || m.team) && m.author ? html`<span class="bubble-author">${m.author}</span>` : ""}
+    ${product2 ? html`<span class="bubble-ref">${ic("bag")} ${product2[1]}</span>` : ""}
+    <span class="bubble-text">${text}</span><span class="bubble-time">${fmtDate(m.createdAt)}</span></div>`;
+  }
+
+  // ../frontend/js/views/shop.js
+  var sessionId = (() => {
+    try {
+      let s = localStorage.getItem("ap_sid");
+      if (!s) {
+        s = "sid_" + crypto.getRandomValues(new Uint32Array(4)).join("");
+        localStorage.setItem("ap_sid", s);
+      }
+      return s;
+    } catch {
+      return null;
+    }
+  })();
+  function productCard(p, { eager = false } = {}) {
+    const img = safeImg2(p.image_url || p.images && p.images[0] && p.images[0].url);
+    const fav = state.favoriteIds.has(p.id);
+    const out = !(p.stock > 0);
+    return html`<article class="product-card">
+    <a class="open" href="#/product/${p.id}" aria-label="${p.title}, ${fcfa(p.price)}">
+      <div class="thumb">${img ? raw(productImage(img, { alt: p.title, eager, loading: eager ? "eager" : "lazy", sizes: "(max-width: 700px) calc(50vw - 24px), (max-width: 1100px) calc((100vw - 72px) / 3), 260px", width: 800, height: 800 })) : ic(categoryIcon(p))}</div>
       <div class="body">
-        <h3>${e.title}</h3>
-        <div class="price-row"><span class="price">${k(e.price)}</span>${e.old_price?r`<span class="old-price">${k(e.old_price)}</span>`:""}</div>
-        <span class="small muted card-seller">${e.seller?r`${e.seller.shopName} ${le(e.seller.verified)}`:"Azriel Paradise"}</span>
+        <h3>${p.title}</h3>
+        <div class="price-row"><span class="price">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}</div>
+        <span class="small muted card-seller">${p.seller ? html`${p.seller.shopName} ${verifiedBadge(p.seller.verified)}` : "Azriel Paradise"}</span>
       </div>
     </a>
-    <div class="badges">${n?r`<span class="badge out">Rupture</span>`:r`<span class="badge stock">En stock</span>`}${e.old_price||e.is_promo?r`<span class="badge promo">Promo</span>`:""}</div>
-    <button class="fav-btn" type="button" data-fav="${e.id}" aria-pressed="${t}" aria-label="${t?"Retirer des favoris":"Ajouter aux favoris"} : ${e.title}">${u("heart")}</button>
-  </article>`}document.addEventListener("click",async e=>{let s=e.target.closest("[data-fav]");if(!s)return;e.preventDefault();let a=Number(s.dataset.fav);try{let t=await ht(a);document.querySelectorAll(`[data-fav="${a}"]`).forEach(o=>{o.setAttribute("aria-pressed",String(t)),o.setAttribute("aria-label",t?"Retirer des favoris":"Ajouter aux favoris")}),m(t?"Ajouté à vos favoris":"Retiré de vos favoris");let n=document.querySelector('[data-nav="favorites"] .icon');n&&(n.classList.remove("bump"),n.offsetWidth,n.classList.add("bump")),!t&&location.hash.startsWith("#/favorites")&&s.closest(".product-card, .line-item")?.remove()}catch(t){t.needLogin?(m(t.message,"error"),$("#/login?next="+encodeURIComponent(location.hash))):b(t)}});async function Mt(e,s,a){M("Accueil");let t=a.get("cat")||"all",n=a.get("sort")||"default";e.innerHTML=String(r`
+    <div class="badges">${out ? html`<span class="badge out">Rupture</span>` : html`<span class="badge stock">En stock</span>`}${p.old_price || p.is_promo ? html`<span class="badge promo">Promo</span>` : ""}</div>
+    <button class="fav-btn" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"} : ${p.title}">${ic("heart")}</button>
+  </article>`;
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-fav]");
+    if (!b) return;
+    e.preventDefault();
+    const id = Number(b.dataset.fav);
+    try {
+      const now = await toggleFavorite(id);
+      document.querySelectorAll(`[data-fav="${id}"]`).forEach((x) => {
+        x.setAttribute("aria-pressed", String(now));
+        x.setAttribute("aria-label", now ? "Retirer des favoris" : "Ajouter aux favoris");
+      });
+      toast(now ? "Ajouté à vos favoris" : "Retiré de vos favoris");
+      const nav = document.querySelector('[data-nav="favorites"] .icon');
+      if (nav) {
+        nav.classList.remove("bump");
+        void nav.offsetWidth;
+        nav.classList.add("bump");
+      }
+      if (!now && location.hash.startsWith("#/favorites")) b.closest(".product-card, .line-item")?.remove();
+    } catch (err) {
+      if (err.needLogin) {
+        toast(err.message, "error");
+        go("#/login?next=" + encodeURIComponent(location.hash));
+      } else toastError(err);
+    }
+  });
+  async function home(view2, params, query) {
+    setTitle("Accueil");
+    const cat = query.get("cat") || "all";
+    const sort = query.get("sort") || "default";
+    view2.innerHTML = String(html`
     <section class="hero">
       <h1>Azriel Paradise, <span class="hero-mark">votre passerelle</span> vers les meilleurs fournisseurs</h1>
       <p class="muted">Qualité premium • petites quantités • pour lancer ou développer votre business.</p>
     </section>
     <div class="filters" id="homeCats" aria-label="Catégories">
-      <a class="chip ${t==="all"?"active":""}" href="#/">Tous</a>
-      <a class="chip ${t==="promo"?"active":""}" href="#/?cat=promo">Promotions</a>
+      <a class="chip ${cat === "all" ? "active" : ""}" href="#/">Tous</a>
+      <a class="chip ${cat === "promo" ? "active" : ""}" href="#/?cat=promo">Promotions</a>
     </div>
     <div class="section-head">
       <h2 class="section-title">Nos produits</h2>
       <select class="input sort" id="sortSel" aria-label="Trier les produits">
         <option value="default">Trier par</option>
-        <option value="price-asc" ${n==="price-asc"?w("selected"):""}>Prix croissant</option>
-        <option value="price-desc" ${n==="price-desc"?w("selected"):""}>Prix décroissant</option>
-        <option value="new" ${n==="new"?w("selected"):""}>Nouveautés</option>
+        <option value="price-asc" ${sort === "price-asc" ? raw("selected") : ""}>Prix croissant</option>
+        <option value="price-desc" ${sort === "price-desc" ? raw("selected") : ""}>Prix décroissant</option>
+        <option value="new" ${sort === "new" ? raw("selected") : ""}>Nouveautés</option>
       </select>
     </div>
-    <div id="productsGrid" class="grid">${Array.from({length:6},()=>w('<div class="skeleton"></div>'))}</div>`),e.querySelector("#sortSel").addEventListener("change",p=>{let g=new URL(location.href);p.target.value==="default"?g.hash=t==="all"?"#/":`#/?cat=${t}`:g.hash=`#/?cat=${t}&sort=${p.target.value}`,location.hash=g.hash});let o=e.querySelector("#productsGrid"),l=e.querySelector("#homeCats"),i=ee().then(p=>{!l||!p.length||(l.innerHTML=String(r`
-      <a class="chip ${t==="all"?"active":""}" href="#/">Tous</a>
-      ${p.map(g=>r`<a class="chip ${t===g.slug?"active":""}" href="#/?cat=${g.slug}">${g.name}</a>`)}
-      <a class="chip ${t==="promo"?"active":""}" href="#/?cat=promo">Promotions</a>`))}).catch(()=>{}),c=(async()=>{try{let p=t==="promo"?"?promo=true":t!=="all"?`?category=${encodeURIComponent(t)}`:"",{products:g}=await f(`/api/products${p}`);n==="price-asc"&&(g=[...g].sort((x,v)=>x.price-v.price)),n==="price-desc"&&(g=[...g].sort((x,v)=>v.price-x.price)),n==="new"&&(g=[...g].sort((x,v)=>v.id-x.id)),o.innerHTML=g.length?String(r`${g.map(xe)}`):String(S({iconName:"bag",title:"Aucun produit ici",text:"Revenez bientôt ou explorez une autre catégorie.",action:r`<a class="btn primary" href="#/">Voir tout le catalogue</a>`}))}catch(p){o.innerHTML=String(S({iconName:"info",title:"Catalogue indisponible",text:p.message}))}})();await Promise.all([i,c])}function qe(){return r`<footer class="site-footer">
+    <div id="productsGrid" class="grid">${Array.from({ length: 6 }, () => raw('<div class="skeleton"></div>'))}</div>`);
+    view2.querySelector("#sortSel").addEventListener("change", (e) => {
+      const u = new URL(location.href);
+      if (e.target.value === "default") u.hash = cat === "all" ? "#/" : `#/?cat=${cat}`;
+      else u.hash = `#/?cat=${cat}&sort=${e.target.value}`;
+      location.hash = u.hash;
+    });
+    const grid = view2.querySelector("#productsGrid");
+    const catsBox = view2.querySelector("#homeCats");
+    const catsPromise = loadCategories().then((cats) => {
+      if (!catsBox || !cats.length) return;
+      catsBox.innerHTML = String(html`
+      <a class="chip ${cat === "all" ? "active" : ""}" href="#/">Tous</a>
+      ${cats.map((c) => html`<a class="chip ${cat === c.slug ? "active" : ""}" href="#/?cat=${c.slug}">${c.name}</a>`)}
+      <a class="chip ${cat === "promo" ? "active" : ""}" href="#/?cat=promo">Promotions</a>`);
+    }).catch(() => {
+    });
+    const productsPromise = (async () => {
+      try {
+        const qs = cat === "promo" ? "?promo=true" : cat !== "all" ? `?category=${encodeURIComponent(cat)}` : "";
+        let { products } = await get(`/api/products${qs}`);
+        if (sort === "price-asc") products = [...products].sort((a, b) => a.price - b.price);
+        if (sort === "price-desc") products = [...products].sort((a, b) => b.price - a.price);
+        if (sort === "new") products = [...products].sort((a, b) => b.id - a.id);
+        grid.innerHTML = products.length ? String(html`${products.map(productCard)}`) : String(emptyState({ iconName: "bag", title: "Aucun produit ici", text: "Revenez bientôt ou explorez une autre catégorie.", action: html`<a class="btn primary" href="#/">Voir tout le catalogue</a>` }));
+      } catch (e) {
+        grid.innerHTML = String(emptyState({ iconName: "info", title: "Catalogue indisponible", text: e.message }));
+      }
+    })();
+    await Promise.all([catsPromise, productsPromise]);
+  }
+  function footer() {
+    return html`<footer class="site-footer">
     <nav aria-label="Liens utiles"><a href="#/about">À propos</a><a href="#/help">Aide</a><a href="#/legal/terms">Conditions</a><a href="#/legal/privacy">Confidentialité</a><a href="#/legal/credits">Crédits photos</a></nav>
     Azriel Paradise © 2026 – Créé par Diakité Ismaël
-  </footer>`}async function Pt(e,{id:s}){let a;try{a=await f(`/api/products/item/${encodeURIComponent(s)}`)}catch(v){e.innerHTML=String(r`${L("Produit","#/")}${S({iconName:"bag",title:"Produit introuvable",text:v.message,action:r`<a class="btn primary" href="#/">Retour au catalogue</a>`})}`);return}let t=a.product;M(t.title),q("/api/memory/viewed",{productTitle:t.title,sessionId:Ge}).catch(()=>{});let n=(t.images||[]).map(v=>I(v.url)).filter(Boolean),o=Math.max(1,Math.min(10,t.stock)),l=d.favoriteIds.has(t.id);e.innerHTML=String(r`
-    ${L(t.title,"#/")}
+  </footer>`;
+  }
+  async function product(view2, { id }) {
+    let data;
+    try {
+      data = await get(`/api/products/item/${encodeURIComponent(id)}`);
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Produit", "#/")}${emptyState({ iconName: "bag", title: "Produit introuvable", text: e.message, action: html`<a class="btn primary" href="#/">Retour au catalogue</a>` })}`);
+      return;
+    }
+    const p = data.product;
+    setTitle(p.title);
+    post("/api/memory/viewed", { productTitle: p.title, sessionId }).catch(() => {
+    });
+    const imgs = (p.images || []).map((i) => safeImg2(i.url)).filter(Boolean);
+    const maxQty = Math.max(1, Math.min(10, p.stock));
+    const fav = state.favoriteIds.has(p.id);
+    view2.innerHTML = String(html`
+    ${pageHead(p.title, "#/")}
     <div class="product-page">
       <div>
         <div class="gallery" id="gallery" tabindex="0" aria-label="Photos du produit">
-          ${n.length?n.map((v,A)=>r`<img src="${v}" alt="${t.title} – photo ${A+1}" loading="${A===0?"eager":"lazy"}" decoding="async" width="800" height="800">`):r`<div class="thumb thumb-full">${u(ze(t))}</div>`}
+          ${imgs.length ? imgs.map((src, i) => html`<img src="${src}" alt="${p.title} – photo ${i + 1}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" width="800" height="800">`) : html`<div class="thumb thumb-full">${ic(categoryIcon(p))}</div>`}
         </div>
-        ${n.length>1?r`<div class="gallery-dots" aria-hidden="true">${n.map((v,A)=>r`<span class="${A===0?"on":""}"></span>`)}</div>`:""}
+        ${imgs.length > 1 ? html`<div class="gallery-dots" aria-hidden="true">${imgs.map((_, i) => html`<span class="${i === 0 ? "on" : ""}"></span>`)}</div>` : ""}
       </div>
       <div class="stack">
-        <div class="row"><span class="price price-lg">${k(t.price)}</span>${t.old_price?r`<span class="old-price">${k(t.old_price)}</span>`:""}
-          <span class="spacer"></span>${t.stock>0?r`<span class="badge stock">En stock (${t.stock})</span>`:r`<span class="badge out">Rupture de stock</span>`}</div>
-        ${t.seller?r`<div class="row"><span class="small muted">Vendu par</span> <a class="seller-link" href="#/boutique/${t.seller.id}">${u("store")} ${t.seller.shopName}</a>${le(t.seller.verified)}${!d.user||d.user.id!==t.seller.id?r`<button class="btn sm" type="button" id="contactSeller">${u("chat")} Écrire au vendeur</button>`:""}</div>`:r`<p class="small muted">Vendu par Azriel Paradise</p>`}
-        <p class="product-desc">${t.description||"Produit premium sourcé en Chine – qualité garantie."}</p>
+        <div class="row"><span class="price price-lg">${fcfa(p.price)}</span>${p.old_price ? html`<span class="old-price">${fcfa(p.old_price)}</span>` : ""}
+          <span class="spacer"></span>${p.stock > 0 ? html`<span class="badge stock">En stock (${p.stock})</span>` : html`<span class="badge out">Rupture de stock</span>`}</div>
+        ${p.seller ? html`<div class="row"><span class="small muted">Vendu par</span> <a class="seller-link" href="#/boutique/${p.seller.id}">${ic("store")} ${p.seller.shopName}</a>${verifiedBadge(p.seller.verified)}${!state.user || state.user.id !== p.seller.id ? html`<button class="btn sm" type="button" id="contactSeller">${ic("chat")} Écrire au vendeur</button>` : ""}</div>` : html`<p class="small muted">Vendu par Azriel Paradise</p>`}
+        <p class="product-desc">${p.description || "Produit premium sourcé en Chine – qualité garantie."}</p>
         <div class="row">
           <span class="label">Quantité</span>
           <div class="qty" role="group" aria-label="Quantité">
@@ -117,61 +1473,226 @@
           </div>
         </div>
         <div class="row">
-          <button class="btn primary grow-1" id="addCart" type="button" ${t.stock>0?"":w("disabled")}>${u("cart")} Ajouter au panier</button>
-          <button class="icon-btn bordered icon-btn-lg" type="button" data-fav="${t.id}" aria-pressed="${l}" aria-label="${l?"Retirer des favoris":"Ajouter aux favoris"}">${u("heart")}</button>
+          <button class="btn primary grow-1" id="addCart" type="button" ${p.stock > 0 ? "" : raw("disabled")}>${ic("cart")} Ajouter au panier</button>
+          <button class="icon-btn bordered icon-btn-lg" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}">${ic("heart")}</button>
         </div>
       </div>
     </div>
-    ${a.related.length?r`<h2 class="section-title">Produits recommandés</h2><div class="grid">${a.related.map(xe)}</div>`:""}`);let i=1,c=e.querySelector("#qty");e.querySelectorAll("[data-q]").forEach(v=>v.addEventListener("click",()=>{i=Math.max(1,Math.min(o,i+Number(v.dataset.q))),c.textContent=i})),e.querySelector("#contactSeller")?.addEventListener("click",()=>Ke({id:t.seller.id,shopName:t.seller.shopName},t));let p=e.querySelector("#addCart");p.addEventListener("click",()=>y(p,async()=>{try{await He(t.id,i),m("Produit ajouté au panier");let v=document.querySelector('[data-nav="cart"] .icon');v&&(v.classList.remove("bump"),v.offsetWidth,v.classList.add("bump"))}catch(v){b(v)}}));let g=e.querySelector("#gallery"),x=e.querySelectorAll(".gallery-dots span");g&&x.length&&g.addEventListener("scroll",()=>{let v=Math.round(g.scrollLeft/g.clientWidth);x.forEach((A,j)=>A.classList.toggle("on",v===j))},{passive:!0})}async function Et(e,s,a){M("Recherche");let t=a.get("q")||"";e.innerHTML=String(r`
-    ${L("Recherche","#/")}
+    ${data.related.length ? html`<h2 class="section-title">Produits recommandés</h2><div class="grid">${data.related.map(productCard)}</div>` : ""}`);
+    let qty = 1;
+    const out = view2.querySelector("#qty");
+    view2.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => {
+      qty = Math.max(1, Math.min(maxQty, qty + Number(b.dataset.q)));
+      out.textContent = qty;
+    }));
+    view2.querySelector("#contactSeller")?.addEventListener("click", () => contactSeller({ id: p.seller.id, shopName: p.seller.shopName }, p));
+    const addBtn = view2.querySelector("#addCart");
+    addBtn.addEventListener("click", () => busy(addBtn, async () => {
+      try {
+        await addToCart(p.id, qty);
+        toast("Produit ajouté au panier");
+        const nav = document.querySelector('[data-nav="cart"] .icon');
+        if (nav) {
+          nav.classList.remove("bump");
+          void nav.offsetWidth;
+          nav.classList.add("bump");
+        }
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+    const gal = view2.querySelector("#gallery");
+    const dots = view2.querySelectorAll(".gallery-dots span");
+    if (gal && dots.length) {
+      gal.addEventListener("scroll", () => {
+        const i = Math.round(gal.scrollLeft / gal.clientWidth);
+        dots.forEach((d, j) => d.classList.toggle("on", i === j));
+      }, { passive: true });
+    }
+  }
+  async function search(view2, params, query) {
+    setTitle("Recherche");
+    const q = query.get("q") || "";
+    view2.innerHTML = String(html`
+    ${pageHead("Recherche", "#/")}
     <form class="toolbar" role="search" id="searchForm">
       <label class="sr-only" for="q">Rechercher un produit</label>
-      <input class="input" id="q" name="q" type="search" value="${t}" placeholder="Produit ou vendeur : iPhone, montre…" autocomplete="off" enterkeyhint="search">
-      <button class="btn primary" type="submit">${u("search")} Rechercher</button>
+      <input class="input" id="q" name="q" type="search" value="${q}" placeholder="Produit ou vendeur : iPhone, montre…" autocomplete="off" enterkeyhint="search">
+      <button class="btn primary" type="submit">${ic("search")} Rechercher</button>
     </form>
-    <div id="results"></div>`);let n=e.querySelector("#searchForm"),o=n.querySelector("#q");t||o.focus(),n.addEventListener("submit",i=>{i.preventDefault(),$(`#/search?q=${encodeURIComponent(o.value.trim())}`)});let l=e.querySelector("#results");if(!t){l.innerHTML=String(S({iconName:"search",title:"Que cherchez-vous ?",text:"La recherche comprend les fautes de frappe et les synonymes (ex. « ifone », « basket »)."}));return}try{let[i,c]=await Promise.all([f(`/api/search?q=${encodeURIComponent(t)}${Ge?"&sessionId="+Ge:""}`),f(`/api/sellers?q=${encodeURIComponent(t)}`).catch(()=>({sellers:[]}))]);l.innerHTML=String(r`
-      ${c.sellers.length?r`<h2 class="section-title">Vendeurs (${c.sellers.length})</h2><div class="list">${c.sellers.slice(0,5).map(We)}</div>${c.sellers.length>5?r`<a class="link-btn" href="#/vendeurs?q=${encodeURIComponent(t)}">Voir tous les vendeurs</a>`:""}<h2 class="section-title">Produits</h2>`:""}
-      ${i.correctedFrom?r`<p class="muted">Résultats pour « ${i.effectiveQuery} » (au lieu de « ${t} »)</p>`:""}
-      <p class="muted small">${i.count} résultat(s)</p>
-      ${i.results.length?r`<div class="grid">${i.results.map(xe)}</div>`:S({iconName:"search",title:"Aucun résultat",text:"Essayez un autre mot ou parcourez les catégories.",action:r`<a class="btn" href="#/">Voir le catalogue</a>`})}`)}catch(i){l.innerHTML=String(S({iconName:"info",title:"Recherche indisponible",text:i.message}))}}async function Ct(e){if(M("Favoris"),!d.user){e.innerHTML=String(r`${L("Mes favoris","#/")}${S({iconName:"heart",title:"Retrouvez vos coups de cœur",text:"Connectez-vous pour enregistrer des favoris et les retrouver sur tous vos appareils.",action:r`<a class="btn primary" href="#/login?next=%23%2Ffavorites">Se connecter</a><a class="link-btn" href="#/register">Créer un compte</a>`})}`);return}e.innerHTML=String(r`${L("Mes favoris","#/")}<div id="favBox"><div class="grid">${Array.from({length:4},()=>w('<div class="skeleton"></div>'))}</div></div>`);let s=e.querySelector("#favBox");try{let{products:a}=await f("/api/favorites");if(d.favoriteIds=new Set(a.map(t=>t.id)),C(),!a.length){s.innerHTML=String(S({iconName:"heart",title:"Aucun favori pour l’instant",text:"Touchez le cœur sur un produit pour l’ajouter ici. Vos favoris sont synchronisés avec votre compte et vous êtes prévenu en cas de baisse de prix ou de retour en stock.",action:r`<a class="btn primary" href="#/">Découvrir les produits</a>`}));return}s.innerHTML=String(r`<p class="muted small">${a.length} produit(s) enregistré(s) · synchronisés sur tous vos appareils</p>
-      <div class="list">${a.map(t=>r`<div class="line-item">
-        <a href="#/product/${t.id}">${I(t.image_url)?r`<img src="${I(t.image_url)}" alt="">`:r`<span class="ph"></span>`}</a>
-        <div class="grow"><a class="title plain-link" href="#/product/${t.id}">${t.title}</a>
-          <div><span class="price">${k(t.price)}</span> ${t.available?t.stock>0?"":r`<span class="status cancelled">Rupture</span>`:r`<span class="status cancelled">Indisponible</span>`}</div></div>
-        ${t.available&&t.stock>0?r`<button class="btn sm primary" type="button" data-add="${t.id}">${u("cart")}<span class="sr-only">Ajouter au panier</span></button>`:""}
-        <button class="remove-x" type="button" data-fav="${t.id}" aria-pressed="true" aria-label="Retirer ${t.title} des favoris">${u("x")}</button>
-      </div>`)}</div>`),s.querySelectorAll("[data-add]").forEach(t=>t.addEventListener("click",()=>y(t,async()=>{try{await He(Number(t.dataset.add),1),m("Produit ajouté au panier")}catch(n){b(n)}})))}catch(a){s.innerHTML=String(S({iconName:"info",title:"Favoris indisponibles",text:a.message}))}}async function Tt(e){M("Panier"),e.innerHTML=String(r`${L("Mon panier","#/")}<div id="cartBox"><div class="skeleton"></div></div>`);let s=e.querySelector("#cartBox");async function a(){let o;if(d.user)o=(await f("/api/cart")).items;else{let l=ne();o=(await Promise.all(l.map(async i=>{try{let{product:c}=await f(`/api/products/item/${i.productId}`);return{productId:c.id,title:c.title,price:c.price,imageUrl:c.image_url,quantity:i.quantity,stock:c.stock,available:c.stock>=i.quantity,lineTotal:c.price*i.quantity}}catch{return Me(i.productId,0),null}}))).filter(Boolean)}t(o)}function t(o){if(!o.length){s.innerHTML=String(S({iconName:"cart",title:"Votre panier est vide",text:"Ajoutez des produits depuis le catalogue.",action:r`<a class="btn primary" href="#/">Voir les produits</a>`}));return}let l=o.reduce((i,c)=>i+c.lineTotal,0);s.innerHTML=String(r`<div class="split">
-      <div class="list">${o.map(i=>r`<div class="line-item">
-        ${I(i.imageUrl)?r`<img src="${I(i.imageUrl)}" alt="">`:r`<span class="ph"></span>`}
+    <div id="results"></div>`);
+    const form = view2.querySelector("#searchForm");
+    const input = form.querySelector("#q");
+    if (!q) input.focus();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      go(`#/search?q=${encodeURIComponent(input.value.trim())}`);
+    });
+    const box = view2.querySelector("#results");
+    if (!q) {
+      box.innerHTML = String(emptyState({ iconName: "search", title: "Que cherchez-vous ?", text: "La recherche comprend les fautes de frappe et les synonymes (ex. « ifone », « basket »)." }));
+      return;
+    }
+    try {
+      const [r, sr] = await Promise.all([get(`/api/search?q=${encodeURIComponent(q)}${sessionId ? "&sessionId=" + sessionId : ""}`), get(`/api/sellers?q=${encodeURIComponent(q)}`).catch(() => ({ sellers: [] }))]);
+      box.innerHTML = String(html`
+      ${sr.sellers.length ? html`<h2 class="section-title">Vendeurs (${sr.sellers.length})</h2><div class="list">${sr.sellers.slice(0, 5).map(sellerRow)}</div>${sr.sellers.length > 5 ? html`<a class="link-btn" href="#/vendeurs?q=${encodeURIComponent(q)}">Voir tous les vendeurs</a>` : ""}<h2 class="section-title">Produits</h2>` : ""}
+      ${r.correctedFrom ? html`<p class="muted">Résultats pour « ${r.effectiveQuery} » (au lieu de « ${q} »)</p>` : ""}
+      <p class="muted small">${r.count} résultat(s)</p>
+      ${r.results.length ? html`<div class="grid">${r.results.map(productCard)}</div>` : emptyState({ iconName: "search", title: "Aucun résultat", text: "Essayez un autre mot ou parcourez les catégories.", action: html`<a class="btn" href="#/">Voir le catalogue</a>` })}`);
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Recherche indisponible", text: e.message }));
+    }
+  }
+  async function favorites(view2) {
+    setTitle("Favoris");
+    if (!state.user) {
+      view2.innerHTML = String(html`${pageHead("Mes favoris", "#/")}${emptyState({
+        iconName: "heart",
+        title: "Retrouvez vos coups de cœur",
+        text: "Connectez-vous pour enregistrer des favoris et les retrouver sur tous vos appareils.",
+        action: html`<a class="btn primary" href="#/login?next=%23%2Ffavorites">Se connecter</a><a class="link-btn" href="#/register">Créer un compte</a>`
+      })}`);
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Mes favoris", "#/")}<div id="favBox"><div class="grid">${Array.from({ length: 4 }, () => raw('<div class="skeleton"></div>'))}</div></div>`);
+    const box = view2.querySelector("#favBox");
+    try {
+      const { products } = await get("/api/favorites");
+      state.favoriteIds = new Set(products.map((p) => p.id));
+      emit();
+      if (!products.length) {
+        box.innerHTML = String(emptyState({
+          iconName: "heart",
+          title: "Aucun favori pour l’instant",
+          text: "Touchez le cœur sur un produit pour l’ajouter ici. Vos favoris sont synchronisés avec votre compte et vous êtes prévenu en cas de baisse de prix ou de retour en stock.",
+          action: html`<a class="btn primary" href="#/">Découvrir les produits</a>`
+        }));
+        return;
+      }
+      box.innerHTML = String(html`<p class="muted small">${products.length} produit(s) enregistré(s) · synchronisés sur tous vos appareils</p>
+      <div class="list">${products.map((p) => html`<div class="line-item">
+        <a href="#/product/${p.id}">${safeImg2(p.image_url) ? html`<img src="${safeImg2(p.image_url)}" alt="">` : html`<span class="ph"></span>`}</a>
+        <div class="grow"><a class="title plain-link" href="#/product/${p.id}">${p.title}</a>
+          <div><span class="price">${fcfa(p.price)}</span> ${p.available ? p.stock > 0 ? "" : html`<span class="status cancelled">Rupture</span>` : html`<span class="status cancelled">Indisponible</span>`}</div></div>
+        ${p.available && p.stock > 0 ? html`<button class="btn sm primary" type="button" data-add="${p.id}">${ic("cart")}<span class="sr-only">Ajouter au panier</span></button>` : ""}
+        <button class="remove-x" type="button" data-fav="${p.id}" aria-pressed="true" aria-label="Retirer ${p.title} des favoris">${ic("x")}</button>
+      </div>`)}</div>`);
+      box.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => busy(b, async () => {
+        try {
+          await addToCart(Number(b.dataset.add), 1);
+          toast("Produit ajouté au panier");
+        } catch (e) {
+          toastError(e);
+        }
+      })));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Favoris indisponibles", text: e.message }));
+    }
+  }
+  async function cart(view2) {
+    setTitle("Panier");
+    view2.innerHTML = String(html`${pageHead("Mon panier", "#/")}<div id="cartBox"><div class="skeleton"></div></div>`);
+    const box = view2.querySelector("#cartBox");
+    async function load() {
+      let items;
+      if (state.user) {
+        items = (await get("/api/cart")).items;
+      } else {
+        const local = guestCart();
+        items = (await Promise.all(local.map(async (i) => {
+          try {
+            const { product: p } = await get(`/api/products/item/${i.productId}`);
+            return { productId: p.id, title: p.title, price: p.price, imageUrl: p.image_url, quantity: i.quantity, stock: p.stock, available: p.stock >= i.quantity, lineTotal: p.price * i.quantity };
+          } catch {
+            setGuestQuantity(i.productId, 0);
+            return null;
+          }
+        }))).filter(Boolean);
+      }
+      renderCart(items);
+    }
+    function renderCart(items) {
+      if (!items.length) {
+        box.innerHTML = String(emptyState({ iconName: "cart", title: "Votre panier est vide", text: "Ajoutez des produits depuis le catalogue.", action: html`<a class="btn primary" href="#/">Voir les produits</a>` }));
+        return;
+      }
+      const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
+      box.innerHTML = String(html`<div class="split">
+      <div class="list">${items.map((i) => html`<div class="line-item">
+        ${safeImg2(i.imageUrl) ? html`<img src="${safeImg2(i.imageUrl)}" alt="">` : html`<span class="ph"></span>`}
         <div class="grow">
           <a class="title plain-link" href="#/product/${i.productId}">${i.title}</a>
-          <div class="price">${k(i.price)}</div>
-          ${i.available?"":r`<div class="small text-danger">Stock disponible : ${i.stock}</div>`}
+          <div class="price">${fcfa(i.price)}</div>
+          ${!i.available ? html`<div class="small text-danger">Stock disponible : ${i.stock}</div>` : ""}
           <div class="qty mt-6" role="group" aria-label="Quantité de ${i.title}">
-            <button type="button" data-set="${i.productId}" data-v="${i.quantity-1}" aria-label="Diminuer" ${i.quantity<=1?w("disabled"):""}>−</button>
+            <button type="button" data-set="${i.productId}" data-v="${i.quantity - 1}" aria-label="Diminuer" ${i.quantity <= 1 ? raw("disabled") : ""}>−</button>
             <output>${i.quantity}</output>
-            <button type="button" data-set="${i.productId}" data-v="${i.quantity+1}" aria-label="Augmenter" ${i.quantity>=Math.min(99,i.stock)?w("disabled"):""}>+</button>
+            <button type="button" data-set="${i.productId}" data-v="${i.quantity + 1}" aria-label="Augmenter" ${i.quantity >= Math.min(99, i.stock) ? raw("disabled") : ""}>+</button>
           </div>
         </div>
-        <button class="remove-x" type="button" data-remove="${i.productId}" aria-label="Retirer ${i.title} du panier">${u("x")}</button>
+        <button class="remove-x" type="button" data-remove="${i.productId}" aria-label="Retirer ${i.title} du panier">${ic("x")}</button>
       </div>`)}</div>
       <div class="card sticky">
-        <div class="summary-row"><span>Sous-total</span><strong>${k(l)}</strong></div>
+        <div class="summary-row"><span>Sous-total</span><strong>${fcfa(subtotal)}</strong></div>
         <p class="small muted">Les frais de livraison sont calculés à l’étape suivante selon le mode choisi.</p>
-        ${d.user?r`<a class="btn primary block" href="#/checkout">Passer à la caisse</a>`:r`<a class="btn primary block" href="#/login?next=%23%2Fcheckout">Se connecter pour commander</a><p class="small muted center">Votre panier sera conservé.</p>`}
-      </div></div>`),s.querySelectorAll("[data-remove]").forEach(i=>i.addEventListener("click",()=>n(Number(i.dataset.remove),0,i))),s.querySelectorAll("[data-set]").forEach(i=>i.addEventListener("click",()=>n(Number(i.dataset.set),Number(i.dataset.v),i)))}async function n(o,l,i){await y(i,async()=>{try{d.user?l<=0?await D(`/api/cart/items/${o}`):await ie(`/api/cart/items/${o}`,{quantity:l}):Me(o,l),l<=0&&m("Produit retiré du panier"),await ge(),await a()}catch(c){b(c)}})}try{await a()}catch(o){s.innerHTML=String(S({iconName:"info",title:"Panier indisponible",text:o.message}))}}async function _t(e){if(M("Commande"),!d.user){$("#/login?next=%23%2Fcheckout");return}let[{modes:s},a,t]=await Promise.all([f("/api/orders/shipping-modes"),f("/api/cart"),f("/api/account/addresses").catch(()=>({addresses:[]}))]);if(!a.items.length){$("#/cart");return}let n=d.user,o=t.addresses.find(A=>A.is_default),l="co_"+crypto.getRandomValues(new Uint32Array(3)).join("_"),i=n.preferredDelivery||"";e.innerHTML=String(r`
-    ${L("Finaliser la commande","#/cart")}
+        ${state.user ? html`<a class="btn primary block" href="#/checkout">Passer à la caisse</a>` : html`<a class="btn primary block" href="#/login?next=%23%2Fcheckout">Se connecter pour commander</a><p class="small muted center">Votre panier sera conservé.</p>`}
+      </div></div>`);
+      box.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => change(Number(b.dataset.remove), 0, b)));
+      box.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => change(Number(b.dataset.set), Number(b.dataset.v), b)));
+    }
+    async function change(productId, quantity, btn) {
+      await busy(btn, async () => {
+        try {
+          if (!state.user) setGuestQuantity(productId, quantity);
+          else if (quantity <= 0) await del(`/api/cart/items/${productId}`);
+          else await put(`/api/cart/items/${productId}`, { quantity });
+          if (quantity <= 0) toast("Produit retiré du panier");
+          await refreshCartCount();
+          await load();
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    }
+    try {
+      await load();
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Panier indisponible", text: e.message }));
+    }
+  }
+  async function checkout(view2) {
+    setTitle("Commande");
+    if (!state.user) {
+      go("#/login?next=%23%2Fcheckout");
+      return;
+    }
+    const [{ modes }, cartData, addrData] = await Promise.all([
+      get("/api/orders/shipping-modes"),
+      get("/api/cart"),
+      get("/api/account/addresses").catch(() => ({ addresses: [] }))
+    ]);
+    if (!cartData.items.length) {
+      go("#/cart");
+      return;
+    }
+    const u = state.user;
+    const def = addrData.addresses.find((a) => a.is_default);
+    const idem = "co_" + crypto.getRandomValues(new Uint32Array(3)).join("_");
+    const preferred = u.preferredDelivery || "";
+    view2.innerHTML = String(html`
+    ${pageHead("Finaliser la commande", "#/cart")}
     <div class="split">
       <form class="card" id="coForm" novalidate>
-        ${t.addresses.length?r`<div class="field"><label for="addrPick">Adresse enregistrée</label>
-          <select id="addrPick"><option value="">— Saisir une autre adresse —</option>${t.addresses.map(A=>r`<option value="${A.id}" ${A.is_default?w("selected"):""}>${A.label} – ${A.line}, ${A.city}</option>`)}</select></div>`:""}
-        <div class="field"><label for="customerName">Nom complet</label><input id="customerName" name="customerName" autocomplete="name" required value="${o?o.recipient:n.name||""}"></div>
-        <div class="field"><label for="customerPhone">Numéro de téléphone (WhatsApp)</label><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" required value="${o?o.phone:n.phone||""}" placeholder="+225 01 02 03 04 05"></div>
-        <div class="field"><label for="deliveryAddress">Adresse de livraison</label><input id="deliveryAddress" name="deliveryAddress" autocomplete="street-address" value="${o?`${o.line}, ${o.city}`:""}" placeholder="Quartier, rue, ville"></div>
+        ${addrData.addresses.length ? html`<div class="field"><label for="addrPick">Adresse enregistrée</label>
+          <select id="addrPick"><option value="">— Saisir une autre adresse —</option>${addrData.addresses.map((a) => html`<option value="${a.id}" ${a.is_default ? raw("selected") : ""}>${a.label} – ${a.line}, ${a.city}</option>`)}</select></div>` : ""}
+        <div class="field"><label for="customerName">Nom complet</label><input id="customerName" name="customerName" autocomplete="name" required value="${def ? def.recipient : u.name || ""}"></div>
+        <div class="field"><label for="customerPhone">Numéro de téléphone (WhatsApp)</label><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" required value="${def ? def.phone : u.phone || ""}" placeholder="+225 01 02 03 04 05"></div>
+        <div class="field"><label for="deliveryAddress">Adresse de livraison</label><input id="deliveryAddress" name="deliveryAddress" autocomplete="street-address" value="${def ? `${def.line}, ${def.city}` : ""}" placeholder="Quartier, rue, ville"></div>
         <div class="field"><label for="deliveryMode">Option de livraison</label>
           <select id="deliveryMode" name="deliveryMode" required>
-            <option value="" ${i?"":w("selected")} disabled>Choisir un mode de livraison</option>
-            ${s.map(A=>r`<option value="${A.id}" ${i===A.id?w("selected"):""}>${A.label}</option>`)}
+            <option value="" ${preferred ? "" : raw("selected")} disabled>Choisir un mode de livraison</option>
+            ${modes.map((m) => html`<option value="${m.id}" ${preferred === m.id ? raw("selected") : ""}>${m.label}</option>`)}
           </select>
           <span class="hint">Avion Premium : 25 000 F/kg – téléphone 50 000 F – ordinateur 100 000 F · Avion Économique : 20 000 F/kg, objets du quotidien uniquement · Bateau Économique : 220–230 000 F/CBM (min 23 000 F) · Bateau Premium : 240 000 F/CBM (min 30 000 F).</span>
         </div>
@@ -180,79 +1701,315 @@
         <p class="small muted center">Le total est recalculé et vérifié par nos serveurs (prix, stock, livraison).</p>
       </form>
       <aside class="card sticky" aria-live="polite" id="quoteBox"></aside>
-    </div>`);let c=e.querySelector("#coForm"),p=e.querySelector("#quoteBox"),g=new Map(t.addresses.map(A=>[String(A.id),A])),x=e.querySelector("#addrPick");x&&x.addEventListener("change",()=>{let A=g.get(x.value);A&&(c.customerName.value=A.recipient,c.customerPhone.value=A.phone,c.deliveryAddress.value=`${A.line}, ${A.city}`)});async function v(){let A=c.deliveryMode.value;try{let j=await f(`/api/cart${A?"?deliveryMode="+encodeURIComponent(A):""}`),H=j.quote;p.innerHTML=String(r`<h2 class="section-title mt-0">Récapitulatif</h2>
-        ${j.items.map(Q=>r`<div class="summary-row small"><span>${Q.title} × ${Q.quantity}</span><span>${k(Q.lineTotal)}</span></div>`)}
-        <div class="summary-row"><span>Sous-total</span><strong>${k(H.subtotal)}</strong></div>
-        <div class="summary-row"><span>Livraison</span><strong>${H.shippingFee===null?"—":k(H.shippingFee)}</strong></div>
-        ${H.shippingError?r`<div class="form-error">${H.shippingError}</div>`:""}
-        <div class="summary-row total"><span>Total</span><span>${H.total===null?"—":k(H.total)}</span></div>`),c.querySelector("#confirmBtn").disabled=!A||!!H.shippingError}catch(j){p.innerHTML=String(r`<div class="form-error">${j.message}</div>`)}}c.deliveryMode.addEventListener("change",v),v(),c.addEventListener("submit",A=>{A.preventDefault();let j=c.querySelector("#confirmBtn");y(j,async()=>{F(c);try{let H=_(c),Q=await q("/api/orders",H,{headers:{"Idempotency-Key":l}});await ge(),await K(),m(`Commande ${Q.order.reference} enregistrée`),$(`#/orders/${Q.order.id}?new=1`)}catch(H){N(c,H)}})})}async function Nt(e){if(M("Mes commandes"),!d.user){$("#/login?next=%23%2Forders");return}e.innerHTML=String(r`${L("Mes commandes","#/account")}<div id="oBox"><div class="skeleton"></div></div>`);let s=e.querySelector("#oBox");try{let{orders:a}=await f("/api/orders");s.innerHTML=a.length?String(r`<div class="list">${a.map(t=>r`<a class="list-row" href="#/orders/${t.id}">
-      <span class="lead">${u("box")}</span>
-      <span class="grow"><span class="title">${t.reference}</span><span class="sub sub-line">${P(t.created_at)} · ${t.item_count} article(s) · ${k(t.total)}</span></span>
-      <span class="status ${t.status}">${t.status_label}</span></a>`)}</div>`):String(S({iconName:"box",title:"Aucune commande",text:"Vos commandes et leur suivi apparaîtront ici.",action:r`<a class="btn primary" href="#/">Commencer mes achats</a>`}))}catch(a){s.innerHTML=String(S({iconName:"info",title:"Commandes indisponibles",text:a.message}))}}function hs(e,s){let a=x=>new Intl.NumberFormat("fr-FR").format(Number(x||0))+" FCFA",t=[{text:"AZRIEL PARADISE",size:38,bold:!0,color:"#34234f",gap:18},{text:"REÇU DE COMMANDE",size:25,bold:!0,color:"#1f2937",gap:12},{text:`Commande : ${e.reference}`,size:20,bold:!0,color:"#334155",gap:8},{text:`Date : ${P(e.created_at)}`,size:17,color:"#475569",gap:8},{text:`Client : ${e.customer_name}`,size:18,color:"#334155",gap:7},{text:`Téléphone : ${e.customer_phone}`,size:18,color:"#334155",gap:7},{text:`Livraison : ${s}`,size:18,color:"#334155",gap:18},{text:"ARTICLES",size:18,bold:!0,color:"#34234f",gap:8},...e.items.map(x=>({text:`${x.title} × ${x.quantity} — ${a(x.unit_price*x.quantity)}`,size:17,color:"#334155",gap:6})),{text:`Sous-total : ${a(e.subtotal)}`,size:18,color:"#334155",gap:7},{text:`Livraison : ${a(e.shipping_fee)}`,size:18,color:"#334155",gap:8},{text:`TOTAL : ${a(e.total)}`,size:23,bold:!0,color:"#34234f",gap:0}],n=document.createElement("canvas");n.width=1e3;let o=n.getContext("2d"),l=840,i=x=>Math.ceil(x.size*1.55),c=t.map(x=>{o.font=`${x.bold?"700 ":""}${x.size}px Arial, sans-serif`;let v=x.text.split(/\s+/),A=[],j="";for(let H of v){let Q=j?`${j} ${H}`:H;j&&o.measureText(Q).width>l?(A.push(j),j=H):j=Q}return j&&A.push(j),{...x,lines:A}}),p=80;n.height=p*2+c.reduce((x,v)=>x+i(v)*v.lines.length+v.gap,0),o=n.getContext("2d"),o.fillStyle="#f8f7fb",o.fillRect(0,0,n.width,n.height),o.fillStyle="#6d4aa1",o.fillRect(0,0,14,n.height);let g=p;for(let x of c){o.font=`${x.bold?"700 ":""}${x.size}px Arial, sans-serif`,o.fillStyle=x.color;for(let v of x.lines)o.fillText(v,p,g),g+=i(x);g+=x.gap}return n.toDataURL("image/png")}async function Ze(e,{id:s},a){let t;try{t=(await f(`/api/orders/${encodeURIComponent(s)}`)).order}catch(v){e.innerHTML=String(r`${L("Commande","#/orders")}${S({iconName:"box",title:"Commande introuvable",text:v.message})}`);return}M(`Commande ${t.reference}`);let n=await X(),o=await f("/api/payments/config").catch(()=>({mode:"manual",manual:{}})),l=o.manual&&o.manual.whatsappNumber||n.supportWhatsapp,i={"avion-premium":"Avion Premium (Express) – 3 à 7 jours","avion-economique":"Avion Économique – 10 à 30 jours","bateau-economique":"Bateau Économique – 45 à 60 jours","bateau-premium":"Bateau Premium – 30 à 45 jours"}[t.delivery_mode]||t.delivery_mode,c=encodeURIComponent(`Bonjour Azriel Paradise ! Commande ${t.reference}
-Nom : ${t.customer_name}
-Téléphone : ${t.customer_phone}
-Articles : ${t.items.map(v=>`${v.title} ×${v.quantity}`).join(", ")}
-Livraison : ${i}
-Total : ${t.total} FCFA
-Preuve de paiement Wave jointe.`);e.innerHTML=String(r`
-    ${L(`Commande ${t.reference}`,"#/orders")}
-    ${a.get("paiement")==="ok"?r`<div class="panel mb-12">Paiement transmis à Wave. Le statut se met à jour dès que Wave confirme le paiement à nos serveurs.</div>`:""}
+    </div>`);
+    const form = view2.querySelector("#coForm");
+    const quoteBox = view2.querySelector("#quoteBox");
+    const addrMap = new Map(addrData.addresses.map((a) => [String(a.id), a]));
+    const pick = view2.querySelector("#addrPick");
+    if (pick) pick.addEventListener("change", () => {
+      const a = addrMap.get(pick.value);
+      if (!a) return;
+      form.customerName.value = a.recipient;
+      form.customerPhone.value = a.phone;
+      form.deliveryAddress.value = `${a.line}, ${a.city}`;
+    });
+    async function refreshQuote() {
+      const mode = form.deliveryMode.value;
+      try {
+        const r = await get(`/api/cart${mode ? "?deliveryMode=" + encodeURIComponent(mode) : ""}`);
+        const qd = r.quote;
+        quoteBox.innerHTML = String(html`<h2 class="section-title mt-0">Récapitulatif</h2>
+        ${r.items.map((i) => html`<div class="summary-row small"><span>${i.title} × ${i.quantity}</span><span>${fcfa(i.lineTotal)}</span></div>`)}
+        <div class="summary-row"><span>Sous-total</span><strong>${fcfa(qd.subtotal)}</strong></div>
+        <div class="summary-row"><span>Livraison</span><strong>${qd.shippingFee === null ? "—" : fcfa(qd.shippingFee)}</strong></div>
+        ${qd.shippingError ? html`<div class="form-error">${qd.shippingError}</div>` : ""}
+        <div class="summary-row total"><span>Total</span><span>${qd.total === null ? "—" : fcfa(qd.total)}</span></div>`);
+        form.querySelector("#confirmBtn").disabled = !mode || !!qd.shippingError;
+      } catch (e) {
+        quoteBox.innerHTML = String(html`<div class="form-error">${e.message}</div>`);
+      }
+    }
+    form.deliveryMode.addEventListener("change", refreshQuote);
+    refreshQuote();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("#confirmBtn");
+      busy(btn, async () => {
+        clearErrors(form);
+        try {
+          const body = formData(form);
+          const r = await post("/api/orders", body, { headers: { "Idempotency-Key": idem } });
+          await refreshCartCount();
+          await refreshNotifications();
+          toast(`Commande ${r.order.reference} enregistrée`);
+          go(`#/orders/${r.order.id}?new=1`);
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+  }
+  async function orders(view2) {
+    setTitle("Mes commandes");
+    if (!state.user) {
+      go("#/login?next=%23%2Forders");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Mes commandes", "#/account")}<div id="oBox"><div class="skeleton"></div></div>`);
+    const box = view2.querySelector("#oBox");
+    try {
+      const { orders: list } = await get("/api/orders");
+      box.innerHTML = list.length ? String(html`<div class="list">${list.map((o) => html`<a class="list-row" href="#/orders/${o.id}">
+      <span class="lead">${ic("box")}</span>
+      <span class="grow"><span class="title">${o.reference}</span><span class="sub sub-line">${fmtDate(o.created_at)} · ${o.item_count} article(s) · ${fcfa(o.total)}</span></span>
+      <span class="status ${o.status}">${o.status_label}</span></a>`)}</div>`) : String(emptyState({ iconName: "box", title: "Aucune commande", text: "Vos commandes et leur suivi apparaîtront ici.", action: html`<a class="btn primary" href="#/">Commencer mes achats</a>` }));
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Commandes indisponibles", text: e.message }));
+    }
+  }
+  function receiptImageData(order, deliveryLabel) {
+    const number = (value) => new Intl.NumberFormat("fr-FR").format(Number(value || 0)) + " FCFA";
+    const entries = [
+      { text: "AZRIEL PARADISE", size: 38, bold: true, color: "#34234f", gap: 18 },
+      { text: "REÇU DE COMMANDE", size: 25, bold: true, color: "#1f2937", gap: 12 },
+      { text: `Commande : ${order.reference}`, size: 20, bold: true, color: "#334155", gap: 8 },
+      { text: `Date : ${fmtDate(order.created_at)}`, size: 17, color: "#475569", gap: 8 },
+      { text: `Client : ${order.customer_name}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Téléphone : ${order.customer_phone}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Livraison : ${deliveryLabel}`, size: 18, color: "#334155", gap: 18 },
+      { text: "ARTICLES", size: 18, bold: true, color: "#34234f", gap: 8 },
+      ...order.items.map((item) => ({ text: `${item.title} × ${item.quantity} — ${number(item.unit_price * item.quantity)}`, size: 17, color: "#334155", gap: 6 })),
+      { text: `Sous-total : ${number(order.subtotal)}`, size: 18, color: "#334155", gap: 7 },
+      { text: `Livraison : ${number(order.shipping_fee)}`, size: 18, color: "#334155", gap: 8 },
+      { text: `TOTAL : ${number(order.total)}`, size: 23, bold: true, color: "#34234f", gap: 0 }
+    ];
+    const canvas = document.createElement("canvas");
+    canvas.width = 1e3;
+    let ctx = canvas.getContext("2d");
+    const maxWidth = 840;
+    const lineHeight = (entry) => Math.ceil(entry.size * 1.55);
+    const wrapped = entries.map((entry) => {
+      ctx.font = `${entry.bold ? "700 " : ""}${entry.size}px Arial, sans-serif`;
+      const words = entry.text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? `${line} ${word}` : word;
+        if (line && ctx.measureText(next).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else line = next;
+      }
+      if (line) lines.push(line);
+      return { ...entry, lines };
+    });
+    const padding = 80;
+    canvas.height = padding * 2 + wrapped.reduce((sum, entry) => sum + lineHeight(entry) * entry.lines.length + entry.gap, 0);
+    ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#f8f7fb";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#6d4aa1";
+    ctx.fillRect(0, 0, 14, canvas.height);
+    let y = padding;
+    for (const entry of wrapped) {
+      ctx.font = `${entry.bold ? "700 " : ""}${entry.size}px Arial, sans-serif`;
+      ctx.fillStyle = entry.color;
+      for (const line of entry.lines) {
+        ctx.fillText(line, padding, y);
+        y += lineHeight(entry);
+      }
+      y += entry.gap;
+    }
+    return canvas.toDataURL("image/png");
+  }
+  async function orderDetail(view2, { id }, query) {
+    let o;
+    try {
+      o = (await get(`/api/orders/${encodeURIComponent(id)}`)).order;
+    } catch (e) {
+      view2.innerHTML = String(html`${pageHead("Commande", "#/orders")}${emptyState({ iconName: "box", title: "Commande introuvable", text: e.message })}`);
+      return;
+    }
+    setTitle(`Commande ${o.reference}`);
+    const info = await loadInfo();
+    const pay = await get("/api/payments/config").catch(() => ({ mode: "manual", manual: {} }));
+    const wa = pay.manual && pay.manual.whatsappNumber || info.supportWhatsapp;
+    const deliveryLabel = { "avion-premium": "Avion Premium (Express) – 3 à 7 jours", "avion-economique": "Avion Économique – 10 à 30 jours", "bateau-economique": "Bateau Économique – 45 à 60 jours", "bateau-premium": "Bateau Premium – 30 à 45 jours" }[o.delivery_mode] || o.delivery_mode;
+    const waText = encodeURIComponent(`Bonjour Azriel Paradise ! Commande ${o.reference}
+Nom : ${o.customer_name}
+Téléphone : ${o.customer_phone}
+Articles : ${o.items.map((i) => `${i.title} ×${i.quantity}`).join(", ")}
+Livraison : ${deliveryLabel}
+Total : ${o.total} FCFA
+Preuve de paiement Wave jointe.`);
+    view2.innerHTML = String(html`
+    ${pageHead(`Commande ${o.reference}`, "#/orders")}
+    ${query.get("paiement") === "ok" ? html`<div class="panel mb-12">Paiement transmis à Wave. Le statut se met à jour dès que Wave confirme le paiement à nos serveurs.</div>` : ""}
     <div class="split">
       <div class="stack">
         <div class="card">
-          <div class="row"><span class="status ${t.status}">${t.status_label}</span><span class="spacer"></span><span class="small muted">${P(t.created_at)}</span></div>
+          <div class="row"><span class="status ${o.status}">${o.status_label}</span><span class="spacer"></span><span class="small muted">${fmtDate(o.created_at)}</span></div>
           <h2 class="section-title">Reçu de commande</h2>
-          <div class="summary-row"><span>N° de commande</span><strong>${t.reference}</strong></div>
-          <div class="summary-row"><span>Nom</span><span>${t.customer_name}</span></div>
-          <div class="summary-row"><span>Téléphone</span><span>${t.customer_phone}</span></div>
-          ${t.delivery_address?r`<div class="summary-row"><span>Adresse</span><span>${t.delivery_address}</span></div>`:""}
-          <div class="summary-row"><span>Livraison</span><span>${i}</span></div>
+          <div class="summary-row"><span>N° de commande</span><strong>${o.reference}</strong></div>
+          <div class="summary-row"><span>Nom</span><span>${o.customer_name}</span></div>
+          <div class="summary-row"><span>Téléphone</span><span>${o.customer_phone}</span></div>
+          ${o.delivery_address ? html`<div class="summary-row"><span>Adresse</span><span>${o.delivery_address}</span></div>` : ""}
+          <div class="summary-row"><span>Livraison</span><span>${deliveryLabel}</span></div>
           <h3 class="section-title">Articles</h3>
-          ${t.items.map(v=>r`<div class="summary-row"><span>${v.title} × ${v.quantity}</span><span>${k(v.unit_price*v.quantity)}</span></div>`)}
-          <div class="summary-row"><span>Sous-total</span><span>${k(t.subtotal)}</span></div>
-          <div class="summary-row"><span>Frais de livraison</span><span>${k(t.shipping_fee)}</span></div>
-          <div class="summary-row total"><span>Total à payer</span><span>${k(t.total)}</span></div>
+          ${o.items.map((i) => html`<div class="summary-row"><span>${i.title} × ${i.quantity}</span><span>${fcfa(i.unit_price * i.quantity)}</span></div>`)}
+          <div class="summary-row"><span>Sous-total</span><span>${fcfa(o.subtotal)}</span></div>
+          <div class="summary-row"><span>Frais de livraison</span><span>${fcfa(o.shipping_fee)}</span></div>
+          <div class="summary-row total"><span>Total à payer</span><span>${fcfa(o.total)}</span></div>
         </div>
         <div class="card"><h2 class="section-title mt-0">Suivi</h2>
-          <ol class="timeline">${t.history.map(v=>r`<li><strong>${{pending_payment:"En attente de paiement",paid:"Payée",processing:"En préparation",shipped:"Expédiée",delivered:"Livrée",cancelled:"Annulée"}[v.to_status]||v.to_status}</strong><div class="small muted">${P(v.created_at)}${v.note?" · "+v.note:""}</div></li>`)}</ol>
+          <ol class="timeline">${o.history.map((h) => html`<li><strong>${{ pending_payment: "En attente de paiement", paid: "Payée", processing: "En préparation", shipped: "Expédiée", delivered: "Livrée", cancelled: "Annulée" }[h.to_status] || h.to_status}</strong><div class="small muted">${fmtDate(h.created_at)}${h.note ? " · " + h.note : ""}</div></li>`)}</ol>
         </div>
       </div>
       <aside class="card sticky" id="payBox">
-        ${t.status==="pending_payment"?r`
+        ${o.status === "pending_payment" ? html`
           <h2 class="section-title mt-0">Paiement via Wave</h2>
-          ${o.mode==="api"?r`<p class="muted">Vous allez être redirigé vers Wave pour payer ${k(t.total)} en toute sécurité.</p><button class="btn primary block" id="payBtn" type="button">${u("wave")} Payer avec Wave</button>`:r`<ol class="small steps">
-                <li>Payez <strong>${k(t.total)}</strong> via Wave avec le bouton ci-dessous.</li>
+          ${pay.mode === "api" ? html`<p class="muted">Vous allez être redirigé vers Wave pour payer ${fcfa(o.total)} en toute sécurité.</p><button class="btn primary block" id="payBtn" type="button">${ic("wave")} Payer avec Wave</button>` : html`<ol class="small steps">
+                <li>Payez <strong>${fcfa(o.total)}</strong> via Wave avec le bouton ci-dessous.</li>
                 <li>Faites une capture de ce reçu et de votre preuve de paiement Wave.</li>
                 <li>Envoyez-les sur WhatsApp : votre commande sera validée après vérification.</li></ol>
-              <button class="btn primary block" id="payBtn" type="button">${u("wave")} Payer via Wave</button>
-              ${l?r`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(l).replace(/\D/g,"")}?text=${me(c)}">${u("chat")} Envoyer la preuve sur WhatsApp</a>`:""}
+              <button class="btn primary block" id="payBtn" type="button">${ic("wave")} Payer via Wave</button>
+              ${wa ? html`<a id="sendProofBtn" class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${esc(waText)}">${ic("chat")} Envoyer la preuve sur WhatsApp</a>` : ""}
               <p class="small muted">La commande passe à « Payée » uniquement après vérification du paiement par notre équipe.</p>`}
-          <button class="btn danger block mt-10" id="cancelBtn" type="button">Annuler la commande</button>`:r`<h2 class="section-title mt-0">Paiement</h2><p>${t.payment_status==="paid"?r`Payée le ${P(t.paid_at)}.`:"Aucun paiement attendu."}</p>
-          ${l?r`<a class="btn whatsapp block" target="_blank" rel="noopener" href="https://wa.me/${String(l).replace(/\D/g,"")}?text=${encodeURIComponent("Bonjour, question sur ma commande "+t.reference)}">${u("chat")} Contacter le support</a>`:""}`}
+          <button class="btn danger block mt-10" id="cancelBtn" type="button">Annuler la commande</button>` : html`<h2 class="section-title mt-0">Paiement</h2><p>${o.payment_status === "paid" ? html`Payée le ${fmtDate(o.paid_at)}.` : "Aucun paiement attendu."}</p>
+          ${wa ? html`<a class="btn whatsapp block" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour, question sur ma commande " + o.reference)}">${ic("chat")} Contacter le support</a>` : ""}`}
       </aside>
-    </div>`);let p=e.querySelector("#sendProofBtn");p&&p.addEventListener("click",()=>{try{let v=document.createElement("a");v.href=hs(t,i),v.download=`Azriel-Paradise-${String(t.reference).replace(/[^a-z0-9_-]/gi,"-")}.png`,v.hidden=!0,document.body.appendChild(v),v.click(),v.remove(),m("Reçu téléchargé. Dans WhatsApp, joins aussi la capture Wave avant l’envoi.")}catch{m("Le reçu n’a pas pu être préparé. Tu peux joindre la capture Wave dans WhatsApp.","error")}});let g=e.querySelector("#payBtn");g&&g.addEventListener("click",()=>y(g,async()=>{try{let v=await q("/api/payments/wave/checkout",{orderId:t.id});if(v.mode==="api"&&v.launchUrl){location.href=v.launchUrl;return}v.payUrl?window.open(v.payUrl,"_blank","noopener"):m("Le lien de paiement Wave n’est pas encore configuré. Contactez le support sur WhatsApp.","error",7e3)}catch(v){b(v)}}));let x=e.querySelector("#cancelBtn");x&&x.addEventListener("click",async()=>{await R({title:"Annuler cette commande ?",message:"Les articles seront remis en vente. Cette action est définitive.",confirmLabel:"Annuler la commande",danger:!0})&&y(x,async()=>{try{await q(`/api/orders/${t.id}/cancel`),m("Commande annulée"),Ze(e,{id:s},a)}catch(A){b(A)}})})}async function Bt(e){if(M("Notifications"),!d.user){$("#/login?next=%23%2Fnotifications");return}e.innerHTML=String(r`${L("Notifications","#/account")}<div id="nBox"><div class="skeleton"></div></div>`);let s=e.querySelector("#nBox");try{let a=await f("/api/account/notifications");s.innerHTML=a.notifications.length?String(r`<div class="list">${a.notifications.map(t=>{let n=t.link&&t.link.startsWith("#/")?t.link:null,o=r`<span class="lead">${u(t.type==="security"?"shield":t.type.startsWith("order")?"box":t.type.startsWith("favorite")?"heart":"bell")}</span>
-        <span class="grow"><span class="title">${t.title}${t.read_at?"":r` <span class="status open">Nouveau</span>`}</span>${t.body?r`<span class="sub sub-line">${t.body}</span>`:""}<span class="sub sub-line">${P(t.created_at)}</span></span>`;return n?r`<a class="list-row" href="${n}">${o}</a>`:r`<div class="list-row">${o}</div>`})}</div>`):String(S({iconName:"bell",title:"Aucune notification",text:"Suivi de commande, alertes de sécurité et alertes favoris apparaîtront ici."})),a.unread&&(await q("/api/account/notifications/read"),await K())}catch(a){s.innerHTML=String(S({iconName:"info",title:"Indisponible",text:a.message}))}}function Dt(e){M("À propos"),e.innerHTML=String(r`${L("À propos d’Azriel Paradise","#/")}<div class="card narrow product-desc">
+    </div>`);
+    const sendProofBtn = view2.querySelector("#sendProofBtn");
+    if (sendProofBtn) sendProofBtn.addEventListener("click", () => {
+      try {
+        const image = document.createElement("a");
+        image.href = receiptImageData(o, deliveryLabel);
+        image.download = `Azriel-Paradise-${String(o.reference).replace(/[^a-z0-9_-]/gi, "-")}.png`;
+        image.hidden = true;
+        document.body.appendChild(image);
+        image.click();
+        image.remove();
+        toast("Reçu téléchargé. Dans WhatsApp, joins aussi la capture Wave avant l’envoi.");
+      } catch {
+        toast("Le reçu n’a pas pu être préparé. Tu peux joindre la capture Wave dans WhatsApp.", "error");
+      }
+    });
+    const payBtn = view2.querySelector("#payBtn");
+    if (payBtn) payBtn.addEventListener("click", () => busy(payBtn, async () => {
+      try {
+        const r = await post("/api/payments/wave/checkout", { orderId: o.id });
+        if (r.mode === "api" && r.launchUrl) {
+          location.href = r.launchUrl;
+          return;
+        }
+        if (r.payUrl) window.open(r.payUrl, "_blank", "noopener");
+        else toast("Le lien de paiement Wave n’est pas encore configuré. Contactez le support sur WhatsApp.", "error", 7e3);
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+    const cancelBtn = view2.querySelector("#cancelBtn");
+    if (cancelBtn) cancelBtn.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Annuler cette commande ?", message: "Les articles seront remis en vente. Cette action est définitive.", confirmLabel: "Annuler la commande", danger: true });
+      if (!ok) return;
+      busy(cancelBtn, async () => {
+        try {
+          await post(`/api/orders/${o.id}/cancel`);
+          toast("Commande annulée");
+          orderDetail(view2, { id }, query);
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    });
+  }
+  async function notifications(view2) {
+    setTitle("Notifications");
+    if (!state.user) {
+      go("#/login?next=%23%2Fnotifications");
+      return;
+    }
+    view2.innerHTML = String(html`${pageHead("Notifications", "#/account")}<div id="nBox"><div class="skeleton"></div></div>`);
+    const box = view2.querySelector("#nBox");
+    try {
+      const r = await get("/api/account/notifications");
+      box.innerHTML = r.notifications.length ? String(html`<div class="list">${r.notifications.map((n) => {
+        const safeLink = n.link && n.link.startsWith("#/") ? n.link : null;
+        const inner = html`<span class="lead">${ic(n.type === "security" ? "shield" : n.type.startsWith("order") ? "box" : n.type.startsWith("favorite") ? "heart" : "bell")}</span>
+        <span class="grow"><span class="title">${n.title}${!n.read_at ? html` <span class="status open">Nouveau</span>` : ""}</span>${n.body ? html`<span class="sub sub-line">${n.body}</span>` : ""}<span class="sub sub-line">${fmtDate(n.created_at)}</span></span>`;
+        return safeLink ? html`<a class="list-row" href="${safeLink}">${inner}</a>` : html`<div class="list-row">${inner}</div>`;
+      })}</div>`) : String(emptyState({ iconName: "bell", title: "Aucune notification", text: "Suivi de commande, alertes de sécurité et alertes favoris apparaîtront ici." }));
+      if (r.unread) {
+        await post("/api/account/notifications/read");
+        await refreshNotifications();
+      }
+    } catch (e) {
+      box.innerHTML = String(emptyState({ iconName: "info", title: "Indisponible", text: e.message }));
+    }
+  }
+  function about(view2) {
+    setTitle("À propos");
+    view2.innerHTML = String(html`${pageHead("À propos d’Azriel Paradise", "#/")}<div class="card narrow product-desc">
     <p>Azriel Paradise est votre passerelle privilégiée vers les meilleurs fournisseurs chinois. Fondée par Diakité Ismaël, notre mission est de démocratiser l’accès aux produits de qualité pour les revendeurs en Côte d’Ivoire et en Afrique.</p>
     <p>Nous sélectionnons rigoureusement nos partenaires pour vous garantir des produits authentiques et durables. Que vous soyez un revendeur débutant ou expérimenté, notre plateforme vous offre un accès direct à des fournisseurs fiables et testés.</p>
     <p><strong>Nos valeurs :</strong> transparence, qualité et accompagnement personnalisé.</p>
     <p><strong>Notre équipe :</strong> une petite équipe passionnée basée à Abidjan, disponible pour vous aider.</p>
-  </div>${qe()}`)}function Qe(e){let s=e.get("next");return s&&s.startsWith("#/")&&!s.startsWith("#/login")?s:"#/account"}function It(e,s,a){if(M("Connexion"),d.user){$(Qe(a));return}e.innerHTML=String(r`<div class="auth-wrap">
-    ${L("Connexion","#/")}
+  </div>${footer()}`);
+  }
+
+  // ../frontend/js/views/auth.js
+  function nextTarget(query) {
+    const n = query.get("next");
+    return n && n.startsWith("#/") && !n.startsWith("#/login") ? n : "#/account";
+  }
+  function login(view2, params, query) {
+    setTitle("Connexion");
+    if (state.user) {
+      go(nextTarget(query));
+      return;
+    }
+    view2.innerHTML = String(html`<div class="auth-wrap">
+    ${pageHead("Connexion", "#/")}
     <form class="card" id="loginForm" novalidate>
       <div class="field"><label for="identifier">Adresse e-mail ou nom d’utilisateur</label>
         <input id="identifier" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
-      ${G({name:"password",label:"Mot de passe"})}
+      ${passwordField({ name: "password", label: "Mot de passe" })}
       <button class="btn primary block" type="submit">Se connecter</button>
       <div class="row between mt-10">
         <a class="link-btn" href="#/forgot">Mot de passe oublié ?</a>
-        <a class="link-btn" href="#/register${a.get("next")?"?next="+encodeURIComponent(a.get("next")):""}">Créer un compte</a>
+        <a class="link-btn" href="#/register${query.get("next") ? "?next=" + encodeURIComponent(query.get("next")) : ""}">Créer un compte</a>
       </div>
-    </form></div>`);let t=e.querySelector("#loginForm");t.identifier.focus(),t.addEventListener("submit",n=>{n.preventDefault(),y(t.querySelector("[type=submit]"),async()=>{F(t);try{let o=await q("/api/auth/login",_(t));await je(o),J(),m(`Bienvenue ${o.user.firstName||o.user.username}`),$(o.user.role==="admin"&&!a.get("next")?"#/admin":Qe(a))}catch(o){N(t,o)}})})}function Rt(e,s,a){if(M("Créer un compte"),d.user){$("#/account");return}e.innerHTML=String(r`<div class="auth-wrap">
-    ${L("Créer un compte","#/login")}
+    </form></div>`);
+    const form = view2.querySelector("#loginForm");
+    form.identifier.focus();
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(form.querySelector("[type=submit]"), async () => {
+        clearErrors(form);
+        try {
+          const me = await post("/api/auth/login", formData(form));
+          await afterLogin(me);
+          initPrefs();
+          toast(`Bienvenue ${me.user.firstName || me.user.username}`);
+          go(me.user.role === "admin" && !query.get("next") ? "#/admin" : nextTarget(query));
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+  }
+  function register(view2, params, query) {
+    setTitle("Créer un compte");
+    if (state.user) {
+      go("#/account");
+      return;
+    }
+    view2.innerHTML = String(html`<div class="auth-wrap">
+    ${pageHead("Créer un compte", "#/login")}
     <form class="card" id="regForm" novalidate>
       <fieldset class="field account-type"><legend>Je m’inscris en tant que</legend>
-        <label class="type-card"><input type="radio" name="accountType" value="buyer" checked><span>${u("bag")}<strong>Acheteur</strong><span class="small muted">J’achète des produits</span></span></label>
-        <label class="type-card"><input type="radio" name="accountType" value="seller"><span>${u("store")}<strong>Vendeur</strong><span class="small muted">Je vends mes produits</span></span></label>
+        <label class="type-card"><input type="radio" name="accountType" value="buyer" checked><span>${ic("bag")}<strong>Acheteur</strong><span class="small muted">J’achète des produits</span></span></label>
+        <label class="type-card"><input type="radio" name="accountType" value="seller"><span>${ic("store")}<strong>Vendeur</strong><span class="small muted">Je vends mes produits</span></span></label>
       </fieldset>
       <div id="shopFields" hidden>
         <div class="field"><label for="shopName">Nom de votre boutique</label><input id="shopName" name="shopName" maxlength="80"></div>
@@ -262,490 +2019,1636 @@ Preuve de paiement Wave jointe.`);e.innerHTML=String(r`
         <span class="hint">3 à 30 caractères : lettres, chiffres, point, tiret.</span></div>
       <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="phone">Téléphone (facultatif)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+225 01 02 03 04 05"></div>
-      ${G({name:"password",label:"Mot de passe (8 caractères minimum)",autocomplete:"new-password",minlength:8})}
+      ${passwordField({ name: "password", label: "Mot de passe (8 caractères minimum)", autocomplete: "new-password", minlength: 8 })}
       <button class="btn primary block" type="submit">Créer mon compte</button>
       <p class="small muted center" id="typeHint">Vous pourrez aussi devenir vendeur plus tard depuis votre profil.</p>
-    </form></div>`);let t=e.querySelector("#regForm");t.username.focus();let n=t.querySelector("#shopFields");t.querySelectorAll("[name=accountType]").forEach(o=>o.addEventListener("change",()=>{let l=t.querySelector("[name=accountType]:checked").value==="seller";n.hidden=!l,t.querySelector("#typeHint").textContent=l?"Votre boutique sera ouverte dès qu’un administrateur aura validé votre demande. Vous pourrez acheter en attendant.":"Vous pourrez aussi devenir vendeur plus tard depuis votre profil."})),t.addEventListener("submit",o=>{o.preventDefault(),y(t.querySelector("[type=submit]"),async()=>{F(t);let l=_(t);l.phone||delete l.phone,l.accountType!=="seller"?(delete l.shopName,delete l.shopDescription):l.shopDescription||delete l.shopDescription;try{let i=await q("/api/auth/register",l);if(i.needsConfirmation){e.innerHTML=String(r`<div class="auth-wrap">${L("Vérifiez vos e-mails","#/login")}
-            <div class="card stack"><p>${i.message}</p>
-            <p class="muted small">Adresse : ${l.email}. Pensez à regarder dans les indésirables. Après le clic sur le lien, vous serez connecté automatiquement.</p>
-            <a class="btn primary" href="#/login">Aller à la connexion</a></div></div>`);return}await je(i),J(),m("Compte créé. Bienvenue sur Azriel Paradise !"),$(Qe(a))}catch(i){N(t,i)}})})}function zt(e){M("Mot de passe oublié"),e.innerHTML=String(r`<div class="auth-wrap">
-    ${L("Mot de passe oublié","#/login")}
+    </form></div>`);
+    const form = view2.querySelector("#regForm");
+    form.username.focus();
+    const shopBox = form.querySelector("#shopFields");
+    form.querySelectorAll("[name=accountType]").forEach((r) => r.addEventListener("change", () => {
+      const seller2 = form.querySelector("[name=accountType]:checked").value === "seller";
+      shopBox.hidden = !seller2;
+      form.querySelector("#typeHint").textContent = seller2 ? "Votre boutique sera ouverte dès qu’un administrateur aura validé votre demande. Vous pourrez acheter en attendant." : "Vous pourrez aussi devenir vendeur plus tard depuis votre profil.";
+    }));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(form.querySelector("[type=submit]"), async () => {
+        clearErrors(form);
+        const data = formData(form);
+        if (!data.phone) delete data.phone;
+        if (data.accountType !== "seller") {
+          delete data.shopName;
+          delete data.shopDescription;
+        } else if (!data.shopDescription) delete data.shopDescription;
+        try {
+          const me = await post("/api/auth/register", data);
+          if (me.needsConfirmation) {
+            view2.innerHTML = String(html`<div class="auth-wrap">${pageHead("Vérifiez vos e-mails", "#/login")}
+            <div class="card stack"><p>${me.message}</p>
+            <p class="muted small">Adresse : ${data.email}. Pensez à regarder dans les indésirables. Après le clic sur le lien, vous serez connecté automatiquement.</p>
+            <a class="btn primary" href="#/login">Aller à la connexion</a></div></div>`);
+            return;
+          }
+          await afterLogin(me);
+          initPrefs();
+          toast("Compte créé. Bienvenue sur Azriel Paradise !");
+          go(nextTarget(query));
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+  }
+  function forgot(view2) {
+    setTitle("Mot de passe oublié");
+    view2.innerHTML = String(html`<div class="auth-wrap">
+    ${pageHead("Mot de passe oublié", "#/login")}
     <form class="card" id="fForm" novalidate>
       <p class="muted">Indiquez votre e-mail ou votre nom d’utilisateur.</p>
       <div class="field"><label for="fid">Adresse e-mail ou nom d’utilisateur</label><input id="fid" name="identifier" autocomplete="username" required></div>
       <button class="btn primary block" type="submit">Continuer</button>
       <div id="fMsg" aria-live="polite"></div>
-    </form></div>`);let s=e.querySelector("#fForm");s.addEventListener("submit",a=>{a.preventDefault(),y(s.querySelector("[type=submit]"),async()=>{F(s);try{let t=await q("/api/auth/forgot",_(s)),o=(await X()).supportWhatsapp;e.querySelector("#fMsg").innerHTML=String(r`<div class="panel mt-12">${t.message}
-          ${!t.emailDelivery&&o?r`<a class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(o).replace(/\D/g,"")}?text=${encodeURIComponent("Bonjour, je souhaite réinitialiser le mot de passe de mon compte Azriel Paradise.")}">${u("chat")} Contacter le support</a>`:""}</div>`)}catch(t){N(s,t)}})})}function Ft(e,{token:s}){M("Nouveau mot de passe"),e.innerHTML=String(r`<div class="auth-wrap">
-    ${L("Choisir un nouveau mot de passe","#/login")}
+    </form></div>`);
+    const form = view2.querySelector("#fForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(form.querySelector("[type=submit]"), async () => {
+        clearErrors(form);
+        try {
+          const r = await post("/api/auth/forgot", formData(form));
+          const info = await loadInfo();
+          const wa = info.supportWhatsapp;
+          view2.querySelector("#fMsg").innerHTML = String(html`<div class="panel mt-12">${r.message}
+          ${!r.emailDelivery && wa ? html`<a class="btn whatsapp block mt-10" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour, je souhaite réinitialiser le mot de passe de mon compte Azriel Paradise.")}">${ic("chat")} Contacter le support</a>` : ""}</div>`);
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+  }
+  function reset(view2, { token }) {
+    setTitle("Nouveau mot de passe");
+    view2.innerHTML = String(html`<div class="auth-wrap">
+    ${pageHead("Choisir un nouveau mot de passe", "#/login")}
     <form class="card" id="rForm" novalidate>
-      ${G({name:"password",label:"Nouveau mot de passe (8 caractères minimum)",autocomplete:"new-password",minlength:8})}
-      ${G({name:"confirm",id:"confirmPw",label:"Confirmer le mot de passe",autocomplete:"new-password"})}
+      ${passwordField({ name: "password", label: "Nouveau mot de passe (8 caractères minimum)", autocomplete: "new-password", minlength: 8 })}
+      ${passwordField({ name: "confirm", id: "confirmPw", label: "Confirmer le mot de passe", autocomplete: "new-password" })}
       <button class="btn primary block" type="submit">Enregistrer</button>
-    </form></div>`);let a=e.querySelector("#rForm");a.addEventListener("submit",t=>{t.preventDefault();let n=_(a);if(n.password!==n.confirm){N(a,{message:"Les deux mots de passe ne correspondent pas.",fields:{confirm:"Différent du premier."}});return}y(a.querySelector("[type=submit]"),async()=>{try{let o=await q("/api/auth/reset",{token:s,password:n.password});m(o.message),$("#/login")}catch(o){N(a,o)}})})}async function gs(){try{await q("/api/auth/logout")}catch(e){b(e);return}ue(),J(),m("Vous êtes déconnecté"),$("#/")}async function jt(e){M("Mon profil");let s=d.user;if(!s){e.innerHTML=String(r`${L("Mon profil",null)}
-      ${S({iconName:"user",title:"Bienvenue sur Azriel Paradise",text:"Connectez-vous pour suivre vos commandes, retrouver vos favoris et personnaliser votre compte.",action:r`<a class="btn primary" href="#/login">Se connecter</a><a class="btn" href="#/register">Créer un compte</a>`})}
+    </form></div>`);
+    const form = view2.querySelector("#rForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = formData(form);
+      if (d.password !== d.confirm) {
+        showErrors(form, { message: "Les deux mots de passe ne correspondent pas.", fields: { confirm: "Différent du premier." } });
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post("/api/auth/reset", { token, password: d.password });
+          toast(r.message);
+          go("#/login");
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+  }
+  async function logout() {
+    try {
+      await post("/api/auth/logout");
+    } catch (e) {
+      toastError(e);
+      return;
+    }
+    clearSession();
+    initPrefs();
+    toast("Vous êtes déconnecté");
+    go("#/");
+  }
+  async function account(view2) {
+    setTitle("Mon profil");
+    const u = state.user;
+    if (!u) {
+      view2.innerHTML = String(html`${pageHead("Mon profil", null)}
+      ${emptyState({
+        iconName: "user",
+        title: "Bienvenue sur Azriel Paradise",
+        text: "Connectez-vous pour suivre vos commandes, retrouver vos favoris et personnaliser votre compte.",
+        action: html`<a class="btn primary" href="#/login">Se connecter</a><a class="btn" href="#/register">Créer un compte</a>`
+      })}
       <div class="list narrow">
-        <a class="list-row" href="#/settings"><span class="lead">${u("settings")}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Apparence, accessibilité, aide</span></span><span class="chev">${u("chev")}</span></a>
-        ${s.role!=="admin"?r`<a class="list-row" href="#/contact"><span class="lead">${u("help")}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${u("chev")}</span></a>`:""}
-        <a class="list-row" href="#/help"><span class="lead">${u("help")}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${u("chev")}</span></a>
-      </div>`);return}let a="…";e.innerHTML=String(r`${L("Mon profil",null)}
+        <a class="list-row" href="#/settings"><span class="lead">${ic("settings")}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Apparence, accessibilité, aide</span></span><span class="chev">${ic("chev")}</span></a>
+        ${u.role !== "admin" ? html`<a class="list-row" href="#/contact"><span class="lead">${ic("help")}</span><span class="grow"><span class="title">Écrire à l’équipe Azriel Paradise</span><span class="sub sub-line">Signaler un problème, poser une question</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        <a class="list-row" href="#/help"><span class="lead">${ic("help")}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${ic("chev")}</span></a>
+      </div>`);
+      return;
+    }
+    let orderCount = "…";
+    view2.innerHTML = String(html`${pageHead("Mon profil", null)}
     <div class="narrow stack">
-      <div class="card profile-head">${Te(s,"lg")}
-        <div class="min-0"><div class="title name-lg">${s.name||s.username}</div>
-          <div class="muted small">@${s.username}${s.email?" · "+s.email:""}</div>
+      <div class="card profile-head">${avatarHtml(u, "lg")}
+        <div class="min-0"><div class="title name-lg">${u.name || u.username}</div>
+          <div class="muted small">@${u.username}${u.email ? " · " + u.email : ""}</div>
           <div class="row mt-6">
-            <span class="status ${s.role==="admin"?"processing":"active"}">${{buyer:"Acheteur",seller:"Vendeur",admin:"Administrateur"}[s.role]}</span>
-            ${s.sellerStatus==="pending"?r`<span class="status pending">Demande vendeur en cours</span>`:""}
+            <span class="status ${u.role === "admin" ? "processing" : "active"}">${{ buyer: "Acheteur", seller: "Vendeur", admin: "Administrateur" }[u.role]}</span>
+            ${u.sellerStatus === "pending" ? html`<span class="status pending">Demande vendeur en cours</span>` : ""}
           </div></div></div>
-      <div class="stats"><a class="stat plain-link" href="#/orders"><div class="v" id="oc">${a}</div><div class="k">Commandes</div></a>
-        <a class="stat plain-link" href="#/favorites"><div class="v">${d.favoriteIds.size}</div><div class="k">Favoris</div></a></div>
+      <div class="stats"><a class="stat plain-link" href="#/orders"><div class="v" id="oc">${orderCount}</div><div class="k">Commandes</div></a>
+        <a class="stat plain-link" href="#/favorites"><div class="v">${state.favoriteIds.size}</div><div class="k">Favoris</div></a></div>
       <div class="list">
-        ${s.role==="admin"?r`<a class="list-row" href="#/admin"><span class="lead">${u("chart")}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${u("chev")}</span></a>`:""}
-        ${W(s)?r`<a class="list-row" href="#/seller"><span class="lead">${u("store")}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${s.shopName||"Ma boutique"}</span></span><span class="chev">${u("chev")}</span></a>`:""}
-        <a class="list-row" href="#/messages"><span class="lead">${u("chat")}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${u("chev")}</span></a>
-        ${W(s)?r`<a class="list-row" href="#/boutique/${s.id}"><span class="lead">${u("eye")}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${s.shopVerified?r`<span class="sub sub-line">Vendeur certifié</span>`:""}</span><span class="chev">${u("chev")}</span></a>`:""}
-        <a class="list-row" href="#/orders"><span class="lead">${u("box")}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${u("chev")}</span></a>
-        <a class="list-row" href="#/favorites"><span class="lead">${u("heart")}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${u("chev")}</span></a>
-        <a class="list-row" href="#/notifications"><span class="lead">${u("bell")}</span><span class="grow"><span class="title">Notifications</span>${d.unread?r`<span class="sub sub-line">${d.unread} non lue(s)</span>`:""}</span><span class="chev">${u("chev")}</span></a>
-        <a class="list-row" href="#/settings/account"><span class="lead">${u("user")}</span><span class="grow"><span class="title">Informations personnelles</span></span><span class="chev">${u("chev")}</span></a>
-        <a class="list-row" href="#/settings"><span class="lead">${u("settings")}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Sécurité, apparence, notifications, confidentialité…</span></span><span class="chev">${u("chev")}</span></a>
-        ${s.role==="buyer"&&s.sellerStatus!=="pending"&&s.sellerStatus!=="revoked"?r`<a class="list-row" href="#/settings/seller"><span class="lead">${u("store")}</span><span class="grow"><span class="title">Devenir vendeur</span><span class="sub sub-line">Publiez vos produits après validation</span></span><span class="chev">${u("chev")}</span></a>`:""}
-        <a class="list-row" href="#/help"><span class="lead">${u("help")}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${u("chev")}</span></a>
-        <button class="list-row danger" type="button" id="logoutBtn"><span class="lead">${u("logout")}</span><span class="grow"><span class="title">Se déconnecter</span></span></button>
-      </div></div>`),e.querySelector("#logoutBtn").addEventListener("click",gs);try{e.querySelector("#oc").textContent=(await f("/api/orders")).orders.length}catch{e.querySelector("#oc").textContent="–"}}var Vt=[{id:"account",title:"Mon compte",sub:"Photo, nom, e-mail, téléphone",icon:"user",auth:!0},{id:"security",title:"Sécurité",sub:"Mot de passe, sessions, connexions",icon:"lock",auth:!0},{id:"appearance",title:"Apparence",sub:"Thème, couleur, taille du texte",icon:"palette"},{id:"notifications",title:"Notifications",sub:"Commandes, favoris, offres",icon:"bell",auth:!0},{id:"privacy",title:"Confidentialité",sub:"Données, consentements, cookies",icon:"shield",auth:!0},{id:"shopping",title:"Préférences d’achat",sub:"Adresses, livraison, commandes",icon:"bag",auth:!0},{id:"favorites",title:"Favoris",sub:"Vos produits enregistrés",icon:"heart",auth:!0},{id:"seller",title:"Paramètres vendeur",sub:"Boutique, coordonnées, ventes",icon:"store",auth:!0,sellerOnly:!0},{id:"accessibility",title:"Langue et accessibilité",sub:"Langue, fuseau, contraste",icon:"globe"},{id:"help",title:"Aide et assistance",sub:"FAQ, support, signalement",icon:"help"}],Ut=()=>W(d.user),ys=()=>Vt.filter(e=>!e.sellerOnly||Ut()),Ht=()=>window.matchMedia("(min-width: 900px)").matches,ce=(e="Indisponible pour le moment")=>r`<span class="unavailable">${u("info")}${e}</span>`;function Z(e,s,a,{disabled:t=!1}={}){return r`<label class="switch"><input type="checkbox" role="switch" name="${e}" ${s?w("checked"):""} ${t?w("disabled"):""} aria-label="${a}"><span></span></label>`}function h(e,s,a){return r`<div class="setting"><div class="grow"><div class="title">${e}</div>${s?r`<div class="sub">${s}</div>`:""}</div>${a||""}</div>`}function _e(e,s,a,t){return r`<div class="segmented" role="group" aria-label="${t}">${a.map(([n,o])=>r`<button type="button" data-seg="${e}" data-v="${n}" aria-pressed="${s===n}">${o}</button>`)}</div>`}function $s(){return S({iconName:"lock",title:"Connexion requise",text:"Ces réglages sont liés à votre compte et enregistrés de façon sécurisée.",action:r`<a class="btn primary" href="#/login?next=${encodeURIComponent(location.hash)}">Se connecter</a><a class="link-btn" href="#/register">Créer un compte</a>`})}async function Ye(e,s){let a=s.section||null,t=ys(),n=Vt.find(l=>l.id===a);if(!n&&Ht()){$(`#/settings/${d.user?"account":"appearance"}`);return}if(a&&!n){$("#/settings");return}if(M(n?n.title:"Paramètres"),e.innerHTML=String(r`
-    <div class="page-head">${Ue(n?"#/settings":"#/account")}<h1>${n&&!Ht()?n.title:"Paramètres"}</h1></div>
-    <div class="settings ${n?"has-section":""}">
+        ${u.role === "admin" ? html`<a class="list-row" href="#/admin"><span class="lead">${ic("chart")}</span><span class="grow"><span class="title">Administration</span><span class="sub sub-line">Utilisateurs, produits, commandes, paiements</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        ${hasShop(u) ? html`<a class="list-row" href="#/seller"><span class="lead">${ic("store")}</span><span class="grow"><span class="title">Espace vendeur</span><span class="sub sub-line">${u.shopName || "Ma boutique"}</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        <a class="list-row" href="#/messages"><span class="lead">${ic("chat")}</span><span class="grow"><span class="title">Messages</span><span class="sub sub-line">Vos conversations avec les vendeurs et clients</span></span><span class="chev">${ic("chev")}</span></a>
+        ${hasShop(u) ? html`<a class="list-row" href="#/boutique/${u.id}"><span class="lead">${ic("eye")}</span><span class="grow"><span class="title">Voir ma boutique publique</span>${u.shopVerified ? html`<span class="sub sub-line">Vendeur certifié</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>` : ""}
+        <a class="list-row" href="#/orders"><span class="lead">${ic("box")}</span><span class="grow"><span class="title">Mes commandes</span><span class="sub sub-line">Suivi, reçus, paiement</span></span><span class="chev">${ic("chev")}</span></a>
+        <a class="list-row" href="#/favorites"><span class="lead">${ic("heart")}</span><span class="grow"><span class="title">Mes favoris</span></span><span class="chev">${ic("chev")}</span></a>
+        <a class="list-row" href="#/notifications"><span class="lead">${ic("bell")}</span><span class="grow"><span class="title">Notifications</span>${state.unread ? html`<span class="sub sub-line">${state.unread} non lue(s)</span>` : ""}</span><span class="chev">${ic("chev")}</span></a>
+        <a class="list-row" href="#/settings/account"><span class="lead">${ic("user")}</span><span class="grow"><span class="title">Informations personnelles</span></span><span class="chev">${ic("chev")}</span></a>
+        <a class="list-row" href="#/settings"><span class="lead">${ic("settings")}</span><span class="grow"><span class="title">Paramètres</span><span class="sub sub-line">Sécurité, apparence, notifications, confidentialité…</span></span><span class="chev">${ic("chev")}</span></a>
+        ${u.role === "buyer" && u.sellerStatus !== "pending" && u.sellerStatus !== "revoked" ? html`<a class="list-row" href="#/settings/seller"><span class="lead">${ic("store")}</span><span class="grow"><span class="title">Devenir vendeur</span><span class="sub sub-line">Publiez vos produits après validation</span></span><span class="chev">${ic("chev")}</span></a>` : ""}
+        <a class="list-row" href="#/help"><span class="lead">${ic("help")}</span><span class="grow"><span class="title">Aide et assistance</span></span><span class="chev">${ic("chev")}</span></a>
+        <button class="list-row danger" type="button" id="logoutBtn"><span class="lead">${ic("logout")}</span><span class="grow"><span class="title">Se déconnecter</span></span></button>
+      </div></div>`);
+    view2.querySelector("#logoutBtn").addEventListener("click", logout);
+    try {
+      view2.querySelector("#oc").textContent = (await get("/api/orders")).orders.length;
+    } catch {
+      view2.querySelector("#oc").textContent = "–";
+    }
+  }
+
+  // ../frontend/js/views/settings.js
+  var SECTIONS = [
+    { id: "account", title: "Mon compte", sub: "Photo, nom, e-mail, téléphone", icon: "user", auth: true },
+    { id: "security", title: "Sécurité", sub: "Mot de passe, sessions, connexions", icon: "lock", auth: true },
+    { id: "appearance", title: "Apparence", sub: "Thème, couleur, taille du texte", icon: "palette" },
+    { id: "notifications", title: "Notifications", sub: "Commandes, favoris, offres", icon: "bell", auth: true },
+    { id: "privacy", title: "Confidentialité", sub: "Données, consentements, cookies", icon: "shield", auth: true },
+    { id: "shopping", title: "Préférences d’achat", sub: "Adresses, livraison, commandes", icon: "bag", auth: true },
+    { id: "favorites", title: "Favoris", sub: "Vos produits enregistrés", icon: "heart", auth: true },
+    { id: "seller", title: "Paramètres vendeur", sub: "Boutique, coordonnées, ventes", icon: "store", auth: true, sellerOnly: true },
+    { id: "accessibility", title: "Langue et accessibilité", sub: "Langue, fuseau, contraste", icon: "globe" },
+    { id: "help", title: "Aide et assistance", sub: "FAQ, support, signalement", icon: "help" }
+  ];
+  var isSeller = () => hasShop(state.user);
+  var visibleSections = () => SECTIONS.filter((s) => !s.sellerOnly || isSeller());
+  var desktop = () => window.matchMedia("(min-width: 900px)").matches;
+  var unavailable = (why = "Indisponible pour le moment") => html`<span class="unavailable">${ic("info")}${why}</span>`;
+  function toggle(name, checked, label, { disabled = false } = {}) {
+    return html`<label class="switch"><input type="checkbox" role="switch" name="${name}" ${checked ? raw("checked") : ""} ${disabled ? raw("disabled") : ""} aria-label="${label}"><span></span></label>`;
+  }
+  function setting(title, sub, control) {
+    return html`<div class="setting"><div class="grow"><div class="title">${title}</div>${sub ? html`<div class="sub">${sub}</div>` : ""}</div>${control || ""}</div>`;
+  }
+  function segmented(name, value, options, label) {
+    return html`<div class="segmented" role="group" aria-label="${label}">${options.map(([v, l]) => html`<button type="button" data-seg="${name}" data-v="${v}" aria-pressed="${value === v}">${l}</button>`)}</div>`;
+  }
+  function loginPrompt() {
+    return emptyState({
+      iconName: "lock",
+      title: "Connexion requise",
+      text: "Ces réglages sont liés à votre compte et enregistrés de façon sécurisée.",
+      action: html`<a class="btn primary" href="#/login?next=${encodeURIComponent(location.hash)}">Se connecter</a><a class="link-btn" href="#/register">Créer un compte</a>`
+    });
+  }
+  async function settings(view2, params) {
+    const sectionId = params.section || null;
+    const sections = visibleSections();
+    const section = SECTIONS.find((s) => s.id === sectionId);
+    if (!section && desktop()) {
+      go(`#/settings/${state.user ? "account" : "appearance"}`);
+      return;
+    }
+    if (sectionId && !section) {
+      go("#/settings");
+      return;
+    }
+    setTitle(section ? section.title : "Paramètres");
+    view2.innerHTML = String(html`
+    <div class="page-head">${backButton(section ? "#/settings" : "#/account")}<h1>${section && !desktop() ? section.title : "Paramètres"}</h1></div>
+    <div class="settings ${section ? "has-section" : ""}">
       <nav class="settings-nav" aria-label="Catégories de paramètres">
-        <div class="list">${t.map(l=>r`<a class="list-row" href="#/settings/${l.id}" ${l.id===a?w('aria-current="page"'):""}>
-          <span class="lead">${u(l.icon)}</span><span class="grow"><span class="title">${l.title}</span><span class="sub sub-line">${l.sub}</span></span><span class="chev">${u("chev")}</span></a>`)}</div>
-        ${d.user?"":r`<p class="small muted note-pad">Les réglages d’apparence s’appliquent à ce navigateur. Connectez-vous pour les retrouver sur tous vos appareils.</p>`}
+        <div class="list">${sections.map((s) => html`<a class="list-row" href="#/settings/${s.id}" ${s.id === sectionId ? raw('aria-current="page"') : ""}>
+          <span class="lead">${ic(s.icon)}</span><span class="grow"><span class="title">${s.title}</span><span class="sub sub-line">${s.sub}</span></span><span class="chev">${ic("chev")}</span></a>`)}</div>
+        ${state.user ? "" : html`<p class="small muted note-pad">Les réglages d’apparence s’appliquent à ce navigateur. Connectez-vous pour les retrouver sur tous vos appareils.</p>`}
       </nav>
       <section class="settings-content settings-section" id="settingsContent" aria-live="polite">
-        ${n?r`<h2 class="desktop-only">${n.title}</h2>`:""}
+        ${section ? html`<h2 class="desktop-only">${section.title}</h2>` : ""}
         <div id="sectionBody"></div>
       </section>
-    </div>`),!n)return;let o=e.querySelector("#sectionBody");if(n.auth&&!d.user){o.innerHTML=String($s());return}try{await T[n.id](o)}catch(l){o.innerHTML=String(S({iconName:"info",title:"Chargement impossible",text:l.message}))}}function Ne(e,s){e.querySelectorAll('input[role="switch"]').forEach(a=>{let t=s[a.name];t&&a.addEventListener("change",async()=>{a.disabled=!0;try{await pe({[t]:a.checked}),m("Préférence enregistrée")}catch(n){a.checked=!a.checked,b(n)}finally{a.disabled=!1}})})}function Ot(e,s){e.querySelectorAll("[data-seg]").forEach(a=>a.addEventListener("click",async()=>{let t=e.querySelectorAll(`[data-seg="${a.dataset.seg}"]`),n=[...t].find(o=>o.getAttribute("aria-pressed")==="true");t.forEach(o=>o.setAttribute("aria-pressed",String(o===a)));try{await s(a.dataset.seg,a.dataset.v),m("Préférence enregistrée")}catch(o){t.forEach(l=>l.setAttribute("aria-pressed",String(l===n))),b(o)}}))}var T={};T.account=async e=>{let s=d.user;e.innerHTML=String(r`
+    </div>`);
+    if (!section) return;
+    const body = view2.querySelector("#sectionBody");
+    if (section.auth && !state.user) {
+      body.innerHTML = String(loginPrompt());
+      return;
+    }
+    try {
+      await RENDER[section.id](body);
+    } catch (e) {
+      body.innerHTML = String(emptyState({ iconName: "info", title: "Chargement impossible", text: e.message }));
+    }
+  }
+  function bindPrefToggles(root, map) {
+    root.querySelectorAll('input[role="switch"]').forEach((inp) => {
+      const key = map[inp.name];
+      if (!key) return;
+      inp.addEventListener("change", async () => {
+        inp.disabled = true;
+        try {
+          await savePrefs({ [key]: inp.checked });
+          toast("Préférence enregistrée");
+        } catch (e) {
+          inp.checked = !inp.checked;
+          toastError(e);
+        } finally {
+          inp.disabled = false;
+        }
+      });
+    });
+  }
+  function bindSegments(root, onChange) {
+    root.querySelectorAll("[data-seg]").forEach((b) => b.addEventListener("click", async () => {
+      const group = root.querySelectorAll(`[data-seg="${b.dataset.seg}"]`);
+      const prev = [...group].find((x) => x.getAttribute("aria-pressed") === "true");
+      group.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      try {
+        await onChange(b.dataset.seg, b.dataset.v);
+        toast("Préférence enregistrée");
+      } catch (e) {
+        group.forEach((x) => x.setAttribute("aria-pressed", String(x === prev)));
+        toastError(e);
+      }
+    }));
+  }
+  var RENDER = {};
+  RENDER.account = async (body) => {
+    const u = state.user;
+    body.innerHTML = String(html`
     <h2>Photo de profil</h2>
-    <div class="settings-group"><div class="setting">${Te(s,"lg")}
-      <div class="grow"><div class="title">${s.name||s.username}</div><div class="sub">JPEG, PNG ou WebP, 5 Mo maximum. L’image est recadrée et ses métadonnées supprimées.</div></div>
-      <label class="btn sm" for="avatarFile">${u("camera")} Changer</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
-      ${s.avatarUrl?r`<button class="btn sm danger" type="button" id="avatarDel">Retirer</button>`:""}
+    <div class="settings-group"><div class="setting">${avatarHtml(u, "lg")}
+      <div class="grow"><div class="title">${u.name || u.username}</div><div class="sub">JPEG, PNG ou WebP, 5 Mo maximum. L’image est recadrée et ses métadonnées supprimées.</div></div>
+      <label class="btn sm" for="avatarFile">${ic("camera")} Changer</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+      ${u.avatarUrl ? html`<button class="btn sm danger" type="button" id="avatarDel">Retirer</button>` : ""}
     </div></div>
 
     <h2>Informations personnelles</h2>
     <form class="settings-group" id="profileForm" novalidate><div class="setting block">
       <div class="form-grid two">
-        <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="60" value="${s.firstName||""}"></div>
-        <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="60" value="${s.lastName||""}"></div>
+        <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="60" value="${u.firstName || ""}"></div>
+        <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="60" value="${u.lastName || ""}"></div>
       </div>
-      <div class="field"><label for="phone">Numéro de téléphone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${s.phone||""}" placeholder="+225 01 02 03 04 05"></div>
-      <div class="field"><span class="label">Nom d’utilisateur</span><input value="${s.username}" disabled aria-label="Nom d’utilisateur"><span class="hint">Identifiant de connexion, non modifiable.</span></div>
+      <div class="field"><label for="phone">Numéro de téléphone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${u.phone || ""}" placeholder="+225 01 02 03 04 05"></div>
+      <div class="field"><span class="label">Nom d’utilisateur</span><input value="${u.username}" disabled aria-label="Nom d’utilisateur"><span class="hint">Identifiant de connexion, non modifiable.</span></div>
       <button class="btn primary" type="submit">Enregistrer</button>
     </div></form>
 
     <h2>Adresse e-mail</h2>
-    <div class="settings-group">${h(s.email||"Aucune adresse","Utilisée pour la connexion et la récupération du mot de passe.",r`<button class="btn sm" type="button" id="emailBtn">${u("edit")} Modifier</button>`)}</div>
+    <div class="settings-group">${setting(u.email || "Aucune adresse", "Utilisée pour la connexion et la récupération du mot de passe.", html`<button class="btn sm" type="button" id="emailBtn">${ic("edit")} Modifier</button>`)}</div>
 
     <h2>Mot de passe</h2>
     <div class="settings-group">
-      ${h("Changer le mot de passe","Depuis la rubrique Sécurité.",r`<a class="btn sm" href="#/settings/security">Ouvrir</a>`)}
-      ${h("Mot de passe oublié","Récupération par e-mail ou via le support.",r`<a class="btn sm" href="#/forgot">Récupérer</a>`)}
+      ${setting("Changer le mot de passe", "Depuis la rubrique Sécurité.", html`<a class="btn sm" href="#/settings/security">Ouvrir</a>`)}
+      ${setting("Mot de passe oublié", "Récupération par e-mail ou via le support.", html`<a class="btn sm" href="#/forgot">Récupérer</a>`)}
     </div>
 
     <h2>Mes données</h2>
     <div class="settings-group">
-      ${h("Télécharger mes données","Fichier JSON : compte, préférences, adresses, favoris, commandes, historique.",r`<button class="btn sm" type="button" id="exportBtn">${u("download")} Télécharger</button>`)}
-      ${h("Supprimer mon compte","Vos données personnelles sont effacées. Les commandes sont conservées de façon anonyme (obligations comptables).",s.role==="admin"?ce("Non disponible pour un administrateur"):r`<button class="btn sm danger" type="button" id="deleteBtn">${u("trash")} Supprimer</button>`)}
-    </div>`);let a=e.querySelector("#avatarFile");a.addEventListener("change",async()=>{if(!a.files[0])return;let l=new FormData;l.append("images",a.files[0]);try{let i=await q("/api/account/avatar",l);d.user=i.user,C(),m("Photo de profil mise à jour"),T.account(e)}catch(i){b(i)}});let t=e.querySelector("#avatarDel");t&&t.addEventListener("click",()=>y(t,async()=>{try{let l=await D("/api/account/avatar");d.user=l.user,C(),m("Photo retirée"),T.account(e)}catch(l){b(l)}}));let n=e.querySelector("#profileForm");n.addEventListener("submit",l=>{l.preventDefault(),y(n.querySelector("[type=submit]"),async()=>{F(n);try{let i=await B("/api/account/profile",_(n));d.user=i.user,C(),m("Informations enregistrées")}catch(i){N(n,i)}})}),e.querySelector("#emailBtn").addEventListener("click",()=>{let l=V(r`<h2>Modifier l’adresse e-mail</h2><form id="emForm" novalidate>
+      ${setting("Télécharger mes données", "Fichier JSON : compte, préférences, adresses, favoris, commandes, historique.", html`<button class="btn sm" type="button" id="exportBtn">${ic("download")} Télécharger</button>`)}
+      ${setting("Supprimer mon compte", "Vos données personnelles sont effacées. Les commandes sont conservées de façon anonyme (obligations comptables).", u.role === "admin" ? unavailable("Non disponible pour un administrateur") : html`<button class="btn sm danger" type="button" id="deleteBtn">${ic("trash")} Supprimer</button>`)}
+    </div>`);
+    const file = body.querySelector("#avatarFile");
+    file.addEventListener("change", async () => {
+      if (!file.files[0]) return;
+      const fd = new FormData();
+      fd.append("images", file.files[0]);
+      try {
+        const r = await post("/api/account/avatar", fd);
+        state.user = r.user;
+        emit();
+        toast("Photo de profil mise à jour");
+        RENDER.account(body);
+      } catch (e) {
+        toastError(e);
+      }
+    });
+    const avDel = body.querySelector("#avatarDel");
+    if (avDel) avDel.addEventListener("click", () => busy(avDel, async () => {
+      try {
+        const r = await del("/api/account/avatar");
+        state.user = r.user;
+        emit();
+        toast("Photo retirée");
+        RENDER.account(body);
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+    const pf = body.querySelector("#profileForm");
+    pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(pf.querySelector("[type=submit]"), async () => {
+        clearErrors(pf);
+        try {
+          const r = await patch("/api/account/profile", formData(pf));
+          state.user = r.user;
+          emit();
+          toast("Informations enregistrées");
+        } catch (err) {
+          showErrors(pf, err);
+        }
+      });
+    });
+    body.querySelector("#emailBtn").addEventListener("click", () => {
+      const m = openModal(html`<h2>Modifier l’adresse e-mail</h2><form id="emForm" novalidate>
       <div class="field"><label for="newEmail">Nouvelle adresse</label><input id="newEmail" name="email" type="email" autocomplete="email" required></div>
-      ${G({name:"password",id:"emPw",label:"Mot de passe actuel (confirmation)"})}
-      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`,{label:"Modifier l’adresse e-mail"}),i=l.el.querySelector("form");i.addEventListener("submit",c=>{c.preventDefault(),y(i.querySelector("[type=submit]"),async()=>{try{let p=await B("/api/account/email",_(i));d.user=p.user,C(),l.close(),m("Adresse e-mail modifiée"),T.account(e)}catch(p){N(i,p)}})})}),e.querySelector("#exportBtn").addEventListener("click",l=>y(l.currentTarget,async()=>{try{let i=await re("GET","/api/account/export",void 0,{raw:!0});if(!i.ok)throw new Error("Export impossible.");let c=await i.blob(),p=document.createElement("a");p.href=URL.createObjectURL(c),p.download="azriel-paradise-mes-donnees.json",p.click(),setTimeout(()=>URL.revokeObjectURL(p.href),2e3),m("Export téléchargé")}catch(i){b(i)}}));let o=e.querySelector("#deleteBtn");o&&o.addEventListener("click",()=>{let l=V(r`<h2>Supprimer définitivement mon compte</h2>
+      ${passwordField({ name: "password", id: "emPw", label: "Mot de passe actuel (confirmation)" })}
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`, { label: "Modifier l’adresse e-mail" });
+      const f = m.el.querySelector("form");
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        busy(f.querySelector("[type=submit]"), async () => {
+          try {
+            const r = await patch("/api/account/email", formData(f));
+            state.user = r.user;
+            emit();
+            m.close();
+            toast("Adresse e-mail modifiée");
+            RENDER.account(body);
+          } catch (err) {
+            showErrors(f, err);
+          }
+        });
+      });
+    });
+    body.querySelector("#exportBtn").addEventListener("click", (e) => busy(e.currentTarget, async () => {
+      try {
+        const res = await api("GET", "/api/account/export", void 0, { raw: true });
+        if (!res.ok) throw new Error("Export impossible.");
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `azriel-paradise-mes-donnees.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2e3);
+        toast("Export téléchargé");
+      } catch (err) {
+        toastError(err);
+      }
+    }));
+    const delBtn = body.querySelector("#deleteBtn");
+    if (delBtn) delBtn.addEventListener("click", () => {
+      const m = openModal(html`<h2>Supprimer définitivement mon compte</h2>
       <p class="muted">Vos informations personnelles, favoris, adresses et sessions seront effacés. Cette action est irréversible.</p>
-      <form id="delForm" novalidate>${G({name:"password",id:"delPw",label:"Mot de passe (confirmation)"})}
-      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn danger" type="submit">Supprimer mon compte</button></div></form>`,{label:"Supprimer mon compte"}),i=l.el.querySelector("form");i.addEventListener("submit",c=>{c.preventDefault(),y(i.querySelector("[type=submit]"),async()=>{try{await D("/api/account",_(i)),l.close(),ue(),J(),m("Compte supprimé"),$("#/")}catch(p){N(i,p)}})})})};T.security=async e=>{let[{sessions:s},{logins:a}]=await Promise.all([f("/api/account/sessions"),f("/api/account/logins")]),t=s.filter(c=>!c.current).length,n=c=>{if(!c)return"Appareil inconnu";let p=/Android/i.test(c)?"Android":/iPhone|iPad/i.test(c)?"iOS":/Windows/i.test(c)?"Windows":/Mac OS/i.test(c)?"macOS":/Linux/i.test(c)?"Linux":"",g=/Edg\//.test(c)?"Edge":/Chrome\//.test(c)?"Chrome":/Firefox\//.test(c)?"Firefox":/Safari\//.test(c)?"Safari":"Navigateur";return p?`${g} · ${p}`:g},o={password:"mot de passe incorrect",locked:"compte verrouillé",suspended:"compte suspendu",banned:"compte banni"};e.innerHTML=String(r`
+      <form id="delForm" novalidate>${passwordField({ name: "password", id: "delPw", label: "Mot de passe (confirmation)" })}
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn danger" type="submit">Supprimer mon compte</button></div></form>`, { label: "Supprimer mon compte" });
+      const f = m.el.querySelector("form");
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        busy(f.querySelector("[type=submit]"), async () => {
+          try {
+            await del("/api/account", formData(f));
+            m.close();
+            clearSession();
+            initPrefs();
+            toast("Compte supprimé");
+            go("#/");
+          } catch (err) {
+            showErrors(f, err);
+          }
+        });
+      });
+    });
+  };
+  RENDER.security = async (body) => {
+    const [{ sessions }, { logins }] = await Promise.all([get("/api/account/sessions"), get("/api/account/logins")]);
+    const others = sessions.filter((s) => !s.current).length;
+    const device = (ua) => {
+      if (!ua) return "Appareil inconnu";
+      const os = /Android/i.test(ua) ? "Android" : /iPhone|iPad/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : "";
+      const br = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Navigateur";
+      return os ? `${br} · ${os}` : br;
+    };
+    const reasons = { password: "mot de passe incorrect", locked: "compte verrouillé", suspended: "compte suspendu", banned: "compte banni" };
+    body.innerHTML = String(html`
     <h2>Modifier le mot de passe</h2>
     <form class="settings-group" id="pwForm" novalidate><div class="setting block">
-      ${G({name:"currentPassword",id:"curPw",label:"Mot de passe actuel"})}
-      ${G({name:"newPassword",id:"newPw",label:"Nouveau mot de passe (8 caractères minimum)",autocomplete:"new-password",minlength:8})}
+      ${passwordField({ name: "currentPassword", id: "curPw", label: "Mot de passe actuel" })}
+      ${passwordField({ name: "newPassword", id: "newPw", label: "Nouveau mot de passe (8 caractères minimum)", autocomplete: "new-password", minlength: 8 })}
       <p class="hint">Vos autres appareils seront déconnectés automatiquement.</p>
       <button class="btn primary" type="submit">Modifier le mot de passe</button>
     </div></form>
 
     <h2>Authentification à deux facteurs</h2>
-    <div class="settings-group">${h("Double authentification","Code de vérification en plus du mot de passe.",ce("Bientôt disponible"))}</div>
+    <div class="settings-group">${setting("Double authentification", "Code de vérification en plus du mot de passe.", unavailable("Bientôt disponible"))}</div>
 
     <h2>Sessions actives</h2>
     <div class="settings-group">
-      ${s.map(c=>r`<div class="setting"><div class="grow"><div class="title">${n(c.userAgent)}${c.current?r` <span class="status active">Cet appareil</span>`:""}</div>
-        <div class="sub">Dernière activité : ${P(c.lastSeenAt)} · connecté le ${P(c.createdAt,{time:!1})}${c.ip?" · IP "+c.ip:""}</div></div>
-        ${c.current?"":r`<button class="remove-x" type="button" data-revoke="${c.id}" aria-label="Déconnecter cet appareil">${u("x")}</button>`}</div>`)}
-      ${h("Déconnecter les autres appareils",t?`${t} autre(s) session(s) active(s).`:"Aucune autre session active.",r`<button class="btn sm danger" type="button" id="revokeAll" ${t?"":w("disabled")}>Déconnecter</button>`)}
+      ${sessions.map((s) => html`<div class="setting"><div class="grow"><div class="title">${device(s.userAgent)}${s.current ? html` <span class="status active">Cet appareil</span>` : ""}</div>
+        <div class="sub">Dernière activité : ${fmtDate(s.lastSeenAt)} · connecté le ${fmtDate(s.createdAt, { time: false })}${s.ip ? " · IP " + s.ip : ""}</div></div>
+        ${s.current ? "" : html`<button class="remove-x" type="button" data-revoke="${s.id}" aria-label="Déconnecter cet appareil">${ic("x")}</button>`}</div>`)}
+      ${setting("Déconnecter les autres appareils", others ? `${others} autre(s) session(s) active(s).` : "Aucune autre session active.", html`<button class="btn sm danger" type="button" id="revokeAll" ${others ? "" : raw("disabled")}>Déconnecter</button>`)}
     </div>
 
     <h2>Historique des connexions</h2>
-    <div class="settings-group">${a.length?a.map(c=>r`<div class="setting"><span class="status ${c.success?"active":"cancelled"}">${c.success?"Réussie":"Échouée"}</span>
-      <div class="grow"><div class="title">${n(c.user_agent)}</div><div class="sub">${P(c.created_at)}${c.ip?" · IP "+c.ip:""}${!c.success&&c.reason?" · "+(o[c.reason]||c.reason):""}</div></div></div>`):h("Aucune connexion enregistrée","","")}</div>
+    <div class="settings-group">${logins.length ? logins.map((l) => html`<div class="setting"><span class="status ${l.success ? "active" : "cancelled"}">${l.success ? "Réussie" : "Échouée"}</span>
+      <div class="grow"><div class="title">${device(l.user_agent)}</div><div class="sub">${fmtDate(l.created_at)}${l.ip ? " · IP " + l.ip : ""}${!l.success && l.reason ? " · " + (reasons[l.reason] || l.reason) : ""}</div></div></div>`) : setting("Aucune connexion enregistrée", "", "")}</div>
 
     <h2>Alertes de sécurité</h2>
-    <div class="settings-group">${h("Alertes de sécurité","Nouvel appareil, changement de mot de passe ou d’e-mail, verrouillage après échecs. Toujours actives pour votre protection.",Z("sec",!0,"Alertes de sécurité",{disabled:!0}))}</div>`);let l=e.querySelector("#pwForm");l.addEventListener("submit",c=>{c.preventDefault(),y(l.querySelector("[type=submit]"),async()=>{F(l);try{let p=await q("/api/account/password",_(l));m(p.otherSessionsClosed?`Mot de passe modifié · ${p.otherSessionsClosed} appareil(s) déconnecté(s)`:"Mot de passe modifié"),T.security(e)}catch(p){N(l,p)}})}),e.querySelectorAll("[data-revoke]").forEach(c=>c.addEventListener("click",()=>y(c,async()=>{try{await D(`/api/account/sessions/${c.dataset.revoke}`),m("Appareil déconnecté"),T.security(e)}catch(p){b(p)}})));let i=e.querySelector("#revokeAll");i.addEventListener("click",async()=>{await R({title:"Déconnecter les autres appareils ?",message:"Ils devront se reconnecter avec votre mot de passe.",confirmLabel:"Déconnecter",danger:!0})&&y(i,async()=>{try{let p=await D("/api/account/sessions");m(`${p.closed} appareil(s) déconnecté(s)`),T.security(e)}catch(p){b(p)}})})};var ws=[["ocean","Bleu Azriel (d’origine)","#3b82f6"],["emerald","Émeraude","#10b981"],["rose","Rose","#ec4899"],["purple","Violet","#8b5cf6"],["amber","Ambre","#f59e0b"],["pearl","Perle","#94a3b8"]];T.appearance=async e=>{let s=Y();e.innerHTML=String(r`
+    <div class="settings-group">${setting("Alertes de sécurité", "Nouvel appareil, changement de mot de passe ou d’e-mail, verrouillage après échecs. Toujours actives pour votre protection.", toggle("sec", true, "Alertes de sécurité", { disabled: true }))}</div>`);
+    const pw = body.querySelector("#pwForm");
+    pw.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(pw.querySelector("[type=submit]"), async () => {
+        clearErrors(pw);
+        try {
+          const r = await post("/api/account/password", formData(pw));
+          toast(r.otherSessionsClosed ? `Mot de passe modifié · ${r.otherSessionsClosed} appareil(s) déconnecté(s)` : "Mot de passe modifié");
+          RENDER.security(body);
+        } catch (err) {
+          showErrors(pw, err);
+        }
+      });
+    });
+    body.querySelectorAll("[data-revoke]").forEach((b) => b.addEventListener("click", () => busy(b, async () => {
+      try {
+        await del(`/api/account/sessions/${b.dataset.revoke}`);
+        toast("Appareil déconnecté");
+        RENDER.security(body);
+      } catch (e) {
+        toastError(e);
+      }
+    })));
+    const all = body.querySelector("#revokeAll");
+    all.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Déconnecter les autres appareils ?", message: "Ils devront se reconnecter avec votre mot de passe.", confirmLabel: "Déconnecter", danger: true });
+      if (!ok) return;
+      busy(all, async () => {
+        try {
+          const r = await del("/api/account/sessions");
+          toast(`${r.closed} appareil(s) déconnecté(s)`);
+          RENDER.security(body);
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    });
+  };
+  var ACCENTS = [["ocean", "Bleu Azriel (d’origine)", "#3b82f6"], ["emerald", "Émeraude", "#10b981"], ["rose", "Rose", "#ec4899"], ["purple", "Violet", "#8b5cf6"], ["amber", "Ambre", "#f59e0b"], ["pearl", "Perle", "#94a3b8"]];
+  RENDER.appearance = async (body) => {
+    const p = currentPrefs();
+    body.innerHTML = String(html`
     <h2>Thème</h2>
     <div class="settings-group"><div class="setting block">
-      ${_e("theme",s.theme,[["dark","Sombre"],["light","Clair"],["system","Automatique"]],"Thème")}
+      ${segmented("theme", p.theme, [["dark", "Sombre"], ["light", "Clair"], ["system", "Automatique"]], "Thème")}
       <p class="hint">« Automatique » suit le réglage de votre appareil.</p></div></div>
     <h2>Couleur principale</h2>
     <div class="settings-group"><div class="setting block">
-      <div class="swatches" role="group" aria-label="Couleur principale">${ws.map(([t,n,o])=>r`<button class="swatch" type="button" data-accent="${t}" aria-pressed="${s.accent===t}" aria-label="${n}" title="${n}"></button>`)}</div>
+      <div class="swatches" role="group" aria-label="Couleur principale">${ACCENTS.map(([v, l, c]) => html`<button class="swatch" type="button" data-accent="${v}" aria-pressed="${p.accent === v}" aria-label="${l}" title="${l}"></button>`)}</div>
       <p class="hint">Le bleu d’origine d’Azriel Paradise est la couleur par défaut.</p></div></div>
     <h2>Taille du texte</h2>
-    <div class="settings-group"><div class="setting block">${_e("textSize",s.textSize,[["normal","Normale"],["large","Grande"],["xlarge","Très grande"]],"Taille du texte")}</div></div>
+    <div class="settings-group"><div class="setting block">${segmented("textSize", p.textSize, [["normal", "Normale"], ["large", "Grande"], ["xlarge", "Très grande"]], "Taille du texte")}</div></div>
     <h2>Animations et navigation</h2>
     <div class="settings-group">
       <div class="setting block"><div class="title">Réduire les animations</div><div class="sub mb-8">« Système » respecte le réglage d’accessibilité de votre appareil.</div>
-        ${_e("reduceMotion",s.reduceMotion,[["system","Système"],["on","Réduites"],["off","Normales"]],"Réduire les animations")}</div>
-      ${h("Libellés de la barre du bas","Afficher « Accueil », « Favoris »… sous les icônes.",Z("navLabels",s.navLabels!==!1,"Libellés de la barre du bas"))}
+        ${segmented("reduceMotion", p.reduceMotion, [["system", "Système"], ["on", "Réduites"], ["off", "Normales"]], "Réduire les animations")}</div>
+      ${setting("Libellés de la barre du bas", "Afficher « Accueil », « Favoris »… sous les icônes.", toggle("navLabels", p.navLabels !== false, "Libellés de la barre du bas"))}
     </div>
     <h2>Restauration</h2>
-    <div class="settings-group">${h("Paramètres d’affichage par défaut","Thème sombre, bleu d’origine, texte normal. Vos notifications et consentements ne sont pas modifiés.",r`<button class="btn sm" type="button" id="resetBtn">Restaurer</button>`)}</div>`),Ot(e,(t,n)=>pe({[t]:n})),e.querySelectorAll("[data-accent]").forEach(t=>t.addEventListener("click",async()=>{let n=e.querySelectorAll("[data-accent]"),o=[...n].find(l=>l.getAttribute("aria-pressed")==="true");n.forEach(l=>l.setAttribute("aria-pressed",String(l===t)));try{await pe({accent:t.dataset.accent}),m("Couleur enregistrée")}catch(l){n.forEach(i=>i.setAttribute("aria-pressed",String(i===o))),b(l)}})),Ne(e,{navLabels:"navLabels"});let a=e.querySelector("#resetBtn");a.addEventListener("click",()=>y(a,async()=>{try{await gt(),m("Affichage par défaut restauré"),T.appearance(e)}catch(t){b(t)}}))};T.notifications=async e=>{let s=Y();e.innerHTML=String(r`
+    <div class="settings-group">${setting("Paramètres d’affichage par défaut", "Thème sombre, bleu d’origine, texte normal. Vos notifications et consentements ne sont pas modifiés.", html`<button class="btn sm" type="button" id="resetBtn">Restaurer</button>`)}</div>`);
+    bindSegments(body, (k, v) => savePrefs({ [k]: v }));
+    body.querySelectorAll("[data-accent]").forEach((b) => b.addEventListener("click", async () => {
+      const all = body.querySelectorAll("[data-accent]");
+      const prev = [...all].find((x) => x.getAttribute("aria-pressed") === "true");
+      all.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      try {
+        await savePrefs({ accent: b.dataset.accent });
+        toast("Couleur enregistrée");
+      } catch (e) {
+        all.forEach((x) => x.setAttribute("aria-pressed", String(x === prev)));
+        toastError(e);
+      }
+    }));
+    bindPrefToggles(body, { navLabels: "navLabels" });
+    const rb = body.querySelector("#resetBtn");
+    rb.addEventListener("click", () => busy(rb, async () => {
+      try {
+        await resetDisplayPrefs();
+        toast("Affichage par défaut restauré");
+        RENDER.appearance(body);
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+  };
+  RENDER.notifications = async (body) => {
+    const p = currentPrefs();
+    body.innerHTML = String(html`
     <h2>Dans l’application</h2>
     <div class="settings-group">
-      ${h("Commandes, paiements et livraisons","Confirmation, paiement validé, expédition, livraison.",Z("notifOrders",s.notifOrders,"Commandes, paiements et livraisons"))}
-      ${Ut()?h("Ventes et activité vendeur","Nouvelle vente payée, décisions de l’administration sur vos produits.",Z("notifSeller",s.notifSeller,"Ventes et activité vendeur")):""}
-      ${h("Alertes favoris","Baisse de prix ou retour en stock d’un produit de vos favoris.",Z("notifFavorites",s.notifFavorites,"Alertes favoris"))}
-      ${h("Alertes de sécurité","Toujours actives (connexion inhabituelle, mot de passe modifié…).",Z("sec",!0,"Alertes de sécurité",{disabled:!0}))}
+      ${setting("Commandes, paiements et livraisons", "Confirmation, paiement validé, expédition, livraison.", toggle("notifOrders", p.notifOrders, "Commandes, paiements et livraisons"))}
+      ${isSeller() ? setting("Ventes et activité vendeur", "Nouvelle vente payée, décisions de l’administration sur vos produits.", toggle("notifSeller", p.notifSeller, "Ventes et activité vendeur")) : ""}
+      ${setting("Alertes favoris", "Baisse de prix ou retour en stock d’un produit de vos favoris.", toggle("notifFavorites", p.notifFavorites, "Alertes favoris"))}
+      ${setting("Alertes de sécurité", "Toujours actives (connexion inhabituelle, mot de passe modifié…).", toggle("sec", true, "Alertes de sécurité", { disabled: true }))}
     </div>
     <h2>Offres commerciales</h2>
     <div class="settings-group">
-      ${h("Promotions et offres",s.marketingConsentAt?`Consentement donné le ${P(s.marketingConsentAt)}. Vous pouvez le retirer à tout moment.`:"Désactivé par défaut : nous ne vous envoyons des offres qu’avec votre accord.",Z("notifPromos",s.notifPromos,"Promotions et offres"))}
+      ${setting("Promotions et offres", p.marketingConsentAt ? `Consentement donné le ${fmtDate(p.marketingConsentAt)}. Vous pouvez le retirer à tout moment.` : "Désactivé par défaut : nous ne vous envoyons des offres qu’avec votre accord.", toggle("notifPromos", p.notifPromos, "Promotions et offres"))}
     </div>
     <h2>Autres canaux</h2>
     <div class="settings-group">
-      ${h("Notifications par e-mail","Envoi des notifications par e-mail.",ce())}
-      ${h("Notifications push","Alertes sur l’écran de votre téléphone.",ce())}
+      ${setting("Notifications par e-mail", "Envoi des notifications par e-mail.", unavailable())}
+      ${setting("Notifications push", "Alertes sur l’écran de votre téléphone.", unavailable())}
     </div>
-    <p class="hint">Les messages essentiels (sécurité, validation de compte vendeur) sont toujours envoyés.</p>`),Ne(e,{notifOrders:"notifOrders",notifSeller:"notifSeller",notifFavorites:"notifFavorites",notifPromos:"notifPromos"}),e.querySelector('[name="notifPromos"]').addEventListener("change",()=>setTimeout(()=>T.notifications(e),400))};T.privacy=async e=>{let s=Y(),a=d.user;e.innerHTML=String(r`
+    <p class="hint">Les messages essentiels (sécurité, validation de compte vendeur) sont toujours envoyés.</p>`);
+    bindPrefToggles(body, { notifOrders: "notifOrders", notifSeller: "notifSeller", notifFavorites: "notifFavorites", notifPromos: "notifPromos" });
+    body.querySelector('[name="notifPromos"]').addEventListener("change", () => setTimeout(() => RENDER.notifications(body), 400));
+  };
+  RENDER.privacy = async (body) => {
+    const p = currentPrefs();
+    const u = state.user;
+    body.innerHTML = String(html`
     <h2>Visibilité du profil</h2>
     <div class="settings-group">
-      ${h("Profil acheteur","Votre profil acheteur n’est jamais public : seuls vous et l’administration y avez accès.",r`<span class="status active">Privé</span>`)}
-      ${W(a)?h("Boutique",`Le nom et la description de votre boutique (« ${a.shopName||""} ») sont visibles sur vos produits.`,r`<a class="btn sm" href="#/settings/seller">Gérer</a>`):""}
+      ${setting("Profil acheteur", "Votre profil acheteur n’est jamais public : seuls vous et l’administration y avez accès.", html`<span class="status active">Privé</span>`)}
+      ${hasShop(u) ? setting("Boutique", `Le nom et la description de votre boutique (« ${u.shopName || ""} ») sont visibles sur vos produits.`, html`<a class="btn sm" href="#/settings/seller">Gérer</a>`) : ""}
     </div>
     <h2>Consentements</h2>
     <div class="settings-group">
-      ${h("Personnalisation","Enregistrer mes recherches et les produits consultés pour améliorer mes recommandations. Désactivé : plus rien n’est enregistré.",Z("personalization",s.personalization,"Personnalisation"))}
-      ${h("Offres commerciales",s.notifPromos?`Accordé le ${P(s.marketingConsentAt)}`:"Non accordé",r`<a class="btn sm" href="#/settings/notifications">Modifier</a>`)}
+      ${setting("Personnalisation", "Enregistrer mes recherches et les produits consultés pour améliorer mes recommandations. Désactivé : plus rien n’est enregistré.", toggle("personalization", p.personalization, "Personnalisation"))}
+      ${setting("Offres commerciales", p.notifPromos ? `Accordé le ${fmtDate(p.marketingConsentAt)}` : "Non accordé", html`<a class="btn sm" href="#/settings/notifications">Modifier</a>`)}
     </div>
     <h2>Cookies</h2>
     <div class="settings-group">
-      ${h("Cookie de session (essentiel)","Garde votre connexion active. Protégé (HttpOnly), sans publicité ni pistage.",r`<span class="status active">Nécessaire</span>`)}
-      ${h("Stockage local","Préférences d’affichage et panier visiteur, conservés uniquement dans ce navigateur.",r`<span class="status active">Nécessaire</span>`)}
-      ${h("Cookies publicitaires ou de mesure d’audience","Azriel Paradise n’en utilise aucun.",r`<span class="status">Aucun</span>`)}
+      ${setting("Cookie de session (essentiel)", "Garde votre connexion active. Protégé (HttpOnly), sans publicité ni pistage.", html`<span class="status active">Nécessaire</span>`)}
+      ${setting("Stockage local", "Préférences d’affichage et panier visiteur, conservés uniquement dans ce navigateur.", html`<span class="status active">Nécessaire</span>`)}
+      ${setting("Cookies publicitaires ou de mesure d’audience", "Azriel Paradise n’en utilise aucun.", html`<span class="status">Aucun</span>`)}
     </div>
     <h2>Contrôle de mes données</h2>
     <div class="settings-group">
-      ${h("Effacer mon historique","Recherches et produits consultés.",r`<button class="btn sm" type="button" id="histBtn">Effacer</button>`)}
-      ${h("Exporter mes données","Téléchargement au format JSON.",r`<a class="btn sm" href="#/settings/account">Ouvrir</a>`)}
-      ${h("Supprimer mon compte","Depuis la rubrique Mon compte.",r`<a class="btn sm danger" href="#/settings/account">Ouvrir</a>`)}
-      ${h("Politique de confidentialité","",r`<a class="btn sm" href="#/legal/privacy">Lire</a>`)}
-    </div>`),Ne(e,{personalization:"personalization"});let t=e.querySelector("#histBtn");t.addEventListener("click",async()=>{await R({title:"Effacer votre historique ?",message:"Vos recherches et produits consultés seront supprimés.",confirmLabel:"Effacer",danger:!0})&&y(t,async()=>{try{await D("/api/account/history"),m("Historique effacé")}catch(o){b(o)}})})};T.shopping=async e=>{let[{addresses:s},{modes:a}]=await Promise.all([f("/api/account/addresses"),f("/api/orders/shipping-modes")]),t=d.user;e.innerHTML=String(r`
+      ${setting("Effacer mon historique", "Recherches et produits consultés.", html`<button class="btn sm" type="button" id="histBtn">Effacer</button>`)}
+      ${setting("Exporter mes données", "Téléchargement au format JSON.", html`<a class="btn sm" href="#/settings/account">Ouvrir</a>`)}
+      ${setting("Supprimer mon compte", "Depuis la rubrique Mon compte.", html`<a class="btn sm danger" href="#/settings/account">Ouvrir</a>`)}
+      ${setting("Politique de confidentialité", "", html`<a class="btn sm" href="#/legal/privacy">Lire</a>`)}
+    </div>`);
+    bindPrefToggles(body, { personalization: "personalization" });
+    const hb = body.querySelector("#histBtn");
+    hb.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Effacer votre historique ?", message: "Vos recherches et produits consultés seront supprimés.", confirmLabel: "Effacer", danger: true });
+      if (ok) busy(hb, async () => {
+        try {
+          await del("/api/account/history");
+          toast("Historique effacé");
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    });
+  };
+  RENDER.shopping = async (body) => {
+    const [{ addresses }, { modes }] = await Promise.all([get("/api/account/addresses"), get("/api/orders/shipping-modes")]);
+    const u = state.user;
+    body.innerHTML = String(html`
     <h2>Adresses de livraison</h2>
     <div class="settings-group">
-      ${s.length?s.map(i=>r`<div class="setting"><div class="grow"><div class="title">${i.label} ${i.is_default?r`<span class="status active">Principale</span>`:""}</div>
-        <div class="sub">${i.recipient} · ${i.phone}<br>${i.line}, ${i.city}</div></div>
-        ${i.is_default?"":r`<button class="btn sm" type="button" data-default="${i.id}">Principale</button>`}
-        <button class="btn sm" type="button" data-edit="${i.id}">${u("edit")}<span class="sr-only">Modifier</span></button>
-        <button class="remove-x" type="button" data-del="${i.id}" aria-label="Supprimer l’adresse ${i.label}">${u("x")}</button></div>`):h("Aucune adresse enregistrée","Ajoutez une adresse pour la retrouver lors de vos commandes.","")}
-      <div class="setting"><button class="btn primary" type="button" id="addAddr">${u("plus")} Ajouter une adresse</button></div>
+      ${addresses.length ? addresses.map((a) => html`<div class="setting"><div class="grow"><div class="title">${a.label} ${a.is_default ? html`<span class="status active">Principale</span>` : ""}</div>
+        <div class="sub">${a.recipient} · ${a.phone}<br>${a.line}, ${a.city}</div></div>
+        ${a.is_default ? "" : html`<button class="btn sm" type="button" data-default="${a.id}">Principale</button>`}
+        <button class="btn sm" type="button" data-edit="${a.id}">${ic("edit")}<span class="sr-only">Modifier</span></button>
+        <button class="remove-x" type="button" data-del="${a.id}" aria-label="Supprimer l’adresse ${a.label}">${ic("x")}</button></div>`) : setting("Aucune adresse enregistrée", "Ajoutez une adresse pour la retrouver lors de vos commandes.", "")}
+      <div class="setting"><button class="btn primary" type="button" id="addAddr">${ic("plus")} Ajouter une adresse</button></div>
     </div>
     <h2>Livraison</h2>
     <form class="settings-group" id="delivForm"><div class="setting block"><div class="field"><label for="preferredDelivery">Mode de livraison préféré</label>
-      <select id="preferredDelivery" name="preferredDelivery"><option value="">Aucune préférence</option>${a.map(i=>r`<option value="${i.id}" ${t.preferredDelivery===i.id?w("selected"):""}>${i.label}</option>`)}</select>
+      <select id="preferredDelivery" name="preferredDelivery"><option value="">Aucune préférence</option>${modes.map((m) => html`<option value="${m.id}" ${u.preferredDelivery === m.id ? raw("selected") : ""}>${m.label}</option>`)}</select>
       <span class="hint">Présélectionné lors de vos prochaines commandes.</span></div></div></form>
     <h2>Langue et devise</h2>
     <div class="settings-group">
-      ${h("Langue","Seule langue proposée actuellement.",r`<span class="status">Français</span>`)}
-      ${h("Devise","Paiements en franc CFA (XOF) via Wave.",r`<span class="status">FCFA</span>`)}
+      ${setting("Langue", "Seule langue proposée actuellement.", html`<span class="status">Français</span>`)}
+      ${setting("Devise", "Paiements en franc CFA (XOF) via Wave.", html`<span class="status">FCFA</span>`)}
     </div>
     <h2>Paiement</h2>
-    <div class="settings-group">${h("Moyens de paiement enregistrés","Chaque paiement est effectué directement dans Wave ; aucune donnée bancaire n’est conservée par Azriel Paradise.",ce("Non proposé"))}</div>
+    <div class="settings-group">${setting("Moyens de paiement enregistrés", "Chaque paiement est effectué directement dans Wave ; aucune donnée bancaire n’est conservée par Azriel Paradise.", unavailable("Non proposé"))}</div>
     <h2>Commandes</h2>
-    <div class="settings-group">${h("Historique des commandes","Suivi, reçus et paiement.",r`<a class="btn sm" href="#/orders">Voir</a>`)}</div>`);let n=e.querySelector("#preferredDelivery");n.addEventListener("change",async()=>{try{let i=await B("/api/account/profile",{preferredDelivery:n.value});d.user=i.user,C(),m("Préférence de livraison enregistrée")}catch(i){b(i)}});let o=new Map(s.map(i=>[String(i.id),i])),l=i=>{let c=V(r`<h2>${i?"Modifier l’adresse":"Nouvelle adresse"}</h2><form novalidate>
-      <div class="field"><label for="aLabel">Nom de l’adresse</label><input id="aLabel" name="label" required maxlength="40" placeholder="Maison, Bureau…" value="${i?i.label:""}"></div>
-      <div class="field"><label for="aRec">Destinataire</label><input id="aRec" name="recipient" required autocomplete="name" value="${i?i.recipient:t.name||""}"></div>
-      <div class="field"><label for="aPhone">Téléphone</label><input id="aPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" value="${i?i.phone:t.phone||""}"></div>
-      <div class="field"><label for="aLine">Adresse</label><input id="aLine" name="line" required autocomplete="street-address" placeholder="Quartier, rue, repère" value="${i?i.line:""}"></div>
-      <div class="field"><label for="aCity">Ville</label><input id="aCity" name="city" required autocomplete="address-level2" value="${i?i.city:"Abidjan"}"></div>
-      <label class="row"><input type="checkbox" name="isDefault" ${i&&i.is_default?w("checked"):""}> Adresse principale</label>
-      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`,{label:"Adresse"}),p=c.el.querySelector("form");p.addEventListener("submit",g=>{g.preventDefault(),y(p.querySelector("[type=submit]"),async()=>{try{i?await ie(`/api/account/addresses/${i.id}`,_(p)):await q("/api/account/addresses",_(p)),c.close(),m("Adresse enregistrée"),T.shopping(e)}catch(x){N(p,x)}})})};e.querySelector("#addAddr").addEventListener("click",()=>l(null)),e.querySelectorAll("[data-edit]").forEach(i=>i.addEventListener("click",()=>l(o.get(i.dataset.edit)))),e.querySelectorAll("[data-default]").forEach(i=>i.addEventListener("click",()=>y(i,async()=>{try{await q(`/api/account/addresses/${i.dataset.default}/default`),m("Adresse principale modifiée"),T.shopping(e)}catch(c){b(c)}}))),e.querySelectorAll("[data-del]").forEach(i=>i.addEventListener("click",async()=>{await R({title:"Supprimer cette adresse ?",message:o.get(i.dataset.del).line,confirmLabel:"Supprimer",danger:!0})&&y(i,async()=>{try{await D(`/api/account/addresses/${i.dataset.del}`),m("Adresse supprimée"),T.shopping(e)}catch(p){b(p)}})}))};T.favorites=async e=>{let{products:s}=await f("/api/favorites"),a=Y();e.innerHTML=String(r`
+    <div class="settings-group">${setting("Historique des commandes", "Suivi, reçus et paiement.", html`<a class="btn sm" href="#/orders">Voir</a>`)}</div>`);
+    const sel = body.querySelector("#preferredDelivery");
+    sel.addEventListener("change", async () => {
+      try {
+        const r = await patch("/api/account/profile", { preferredDelivery: sel.value });
+        state.user = r.user;
+        emit();
+        toast("Préférence de livraison enregistrée");
+      } catch (e) {
+        toastError(e);
+      }
+    });
+    const byId = new Map(addresses.map((a) => [String(a.id), a]));
+    const openForm = (a) => {
+      const m = openModal(html`<h2>${a ? "Modifier l’adresse" : "Nouvelle adresse"}</h2><form novalidate>
+      <div class="field"><label for="aLabel">Nom de l’adresse</label><input id="aLabel" name="label" required maxlength="40" placeholder="Maison, Bureau…" value="${a ? a.label : ""}"></div>
+      <div class="field"><label for="aRec">Destinataire</label><input id="aRec" name="recipient" required autocomplete="name" value="${a ? a.recipient : u.name || ""}"></div>
+      <div class="field"><label for="aPhone">Téléphone</label><input id="aPhone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" value="${a ? a.phone : u.phone || ""}"></div>
+      <div class="field"><label for="aLine">Adresse</label><input id="aLine" name="line" required autocomplete="street-address" placeholder="Quartier, rue, repère" value="${a ? a.line : ""}"></div>
+      <div class="field"><label for="aCity">Ville</label><input id="aCity" name="city" required autocomplete="address-level2" value="${a ? a.city : "Abidjan"}"></div>
+      <label class="row"><input type="checkbox" name="isDefault" ${a && a.is_default ? raw("checked") : ""}> Adresse principale</label>
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`, { label: "Adresse" });
+      const f = m.el.querySelector("form");
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        busy(f.querySelector("[type=submit]"), async () => {
+          try {
+            if (a) await put(`/api/account/addresses/${a.id}`, formData(f));
+            else await post("/api/account/addresses", formData(f));
+            m.close();
+            toast("Adresse enregistrée");
+            RENDER.shopping(body);
+          } catch (err) {
+            showErrors(f, err);
+          }
+        });
+      });
+    };
+    body.querySelector("#addAddr").addEventListener("click", () => openForm(null));
+    body.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => openForm(byId.get(b.dataset.edit))));
+    body.querySelectorAll("[data-default]").forEach((b) => b.addEventListener("click", () => busy(b, async () => {
+      try {
+        await post(`/api/account/addresses/${b.dataset.default}/default`);
+        toast("Adresse principale modifiée");
+        RENDER.shopping(body);
+      } catch (e) {
+        toastError(e);
+      }
+    })));
+    body.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Supprimer cette adresse ?", message: byId.get(b.dataset.del).line, confirmLabel: "Supprimer", danger: true });
+      if (ok) busy(b, async () => {
+        try {
+          await del(`/api/account/addresses/${b.dataset.del}`);
+          toast("Adresse supprimée");
+          RENDER.shopping(body);
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    }));
+  };
+  RENDER.favorites = async (body) => {
+    const { products } = await get("/api/favorites");
+    const p = currentPrefs();
+    body.innerHTML = String(html`
     <div class="settings-group">
-      ${h("Mes favoris",`${s.length} produit(s) enregistré(s).`,r`<a class="btn sm primary" href="#/favorites">Consulter</a>`)}
-      ${h("Ajouter ou retirer","Touchez le cœur sur une fiche produit ou la croix dans la liste des favoris.","")}
-      ${h("Synchronisation","Vos favoris sont liés à votre compte : ils sont identiques sur tous vos appareils.",r`<span class="status active">Active</span>`)}
-      ${h("Alertes prix et disponibilité",a.notifFavorites?"Activées : vous êtes prévenu des baisses de prix et retours en stock.":"Désactivées.",r`<a class="btn sm" href="#/settings/notifications">Régler</a>`)}
-      ${s.length?h("Vider mes favoris","Retire tous les produits de la liste.",r`<button class="btn sm danger" type="button" id="clearFav">Tout retirer</button>`):""}
-    </div>`);let t=e.querySelector("#clearFav");t&&t.addEventListener("click",async()=>{await R({title:"Retirer tous vos favoris ?",message:`${s.length} produit(s) seront retirés.`,confirmLabel:"Tout retirer",danger:!0})&&y(t,async()=>{try{await D("/api/favorites"),d.favoriteIds=new Set,C(),m("Favoris vidés"),T.favorites(e)}catch(o){b(o)}})})};T.seller=async e=>{let s=d.user;if(!W(s)){if(s.role==="admin"){e.innerHTML=String(S({iconName:"store",title:"Compte administrateur",text:"Un compte administrateur ne peut pas ouvrir de boutique."}));return}if(s.sellerStatus==="pending"){e.innerHTML=String(S({iconName:"clock",title:"Demande en cours d’examen",text:`Boutique « ${s.shopName||""} ». Vous serez notifié dès qu’un administrateur aura validé votre demande.`}));return}if(s.sellerStatus==="revoked"){e.innerHTML=String(S({iconName:"info",title:"Droits vendeur retirés",text:"Contactez l’administration depuis la rubrique Aide."}));return}e.innerHTML=String(r`<h2>Devenir vendeur</h2><form class="settings-group" id="reqForm" novalidate><div class="setting block">
-      ${s.sellerStatus==="rejected"?r`<div class="form-error">Votre précédente demande a été refusée. Vous pouvez en envoyer une nouvelle.</div>`:""}
+      ${setting("Mes favoris", `${products.length} produit(s) enregistré(s).`, html`<a class="btn sm primary" href="#/favorites">Consulter</a>`)}
+      ${setting("Ajouter ou retirer", "Touchez le cœur sur une fiche produit ou la croix dans la liste des favoris.", "")}
+      ${setting("Synchronisation", "Vos favoris sont liés à votre compte : ils sont identiques sur tous vos appareils.", html`<span class="status active">Active</span>`)}
+      ${setting("Alertes prix et disponibilité", p.notifFavorites ? "Activées : vous êtes prévenu des baisses de prix et retours en stock." : "Désactivées.", html`<a class="btn sm" href="#/settings/notifications">Régler</a>`)}
+      ${products.length ? setting("Vider mes favoris", "Retire tous les produits de la liste.", html`<button class="btn sm danger" type="button" id="clearFav">Tout retirer</button>`) : ""}
+    </div>`);
+    const c = body.querySelector("#clearFav");
+    if (c) c.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Retirer tous vos favoris ?", message: `${products.length} produit(s) seront retirés.`, confirmLabel: "Tout retirer", danger: true });
+      if (ok) busy(c, async () => {
+        try {
+          await del("/api/favorites");
+          state.favoriteIds = /* @__PURE__ */ new Set();
+          emit();
+          toast("Favoris vidés");
+          RENDER.favorites(body);
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    });
+  };
+  RENDER.seller = async (body) => {
+    const u = state.user;
+    if (!hasShop(u)) {
+      if (u.role === "admin") {
+        body.innerHTML = String(emptyState({ iconName: "store", title: "Compte administrateur", text: "Un compte administrateur ne peut pas ouvrir de boutique." }));
+        return;
+      }
+      if (u.sellerStatus === "pending") {
+        body.innerHTML = String(emptyState({ iconName: "clock", title: "Demande en cours d’examen", text: `Boutique « ${u.shopName || ""} ». Vous serez notifié dès qu’un administrateur aura validé votre demande.` }));
+        return;
+      }
+      if (u.sellerStatus === "revoked") {
+        body.innerHTML = String(emptyState({ iconName: "info", title: "Droits vendeur retirés", text: "Contactez l’administration depuis la rubrique Aide." }));
+        return;
+      }
+      body.innerHTML = String(html`<h2>Devenir vendeur</h2><form class="settings-group" id="reqForm" novalidate><div class="setting block">
+      ${u.sellerStatus === "rejected" ? html`<div class="form-error">Votre précédente demande a été refusée. Vous pouvez en envoyer une nouvelle.</div>` : ""}
       <p class="muted">Votre demande sera examinée par l’administration. Une fois validée, vous pourrez publier et gérer vos produits.</p>
       <div class="field"><label for="shopName">Nom de la boutique</label><input id="shopName" name="shopName" required minlength="2" maxlength="80"></div>
       <div class="field"><label for="shopDescription">Description (facultatif)</label><textarea id="shopDescription" name="shopDescription" maxlength="1000"></textarea></div>
-      <button class="btn primary" type="submit">Envoyer ma demande</button></div></form>`);let l=e.querySelector("#reqForm");l.addEventListener("submit",i=>{i.preventDefault(),y(l.querySelector("[type=submit]"),async()=>{F(l);try{let c=await q("/api/account/seller-request",_(l));d.user=c.user,C(),m(c.message),T.seller(e)}catch(c){N(l,c)}})});return}e.innerHTML=String(r`
+      <button class="btn primary" type="submit">Envoyer ma demande</button></div></form>`);
+      const f2 = body.querySelector("#reqForm");
+      f2.addEventListener("submit", (e) => {
+        e.preventDefault();
+        busy(f2.querySelector("[type=submit]"), async () => {
+          clearErrors(f2);
+          try {
+            const r = await post("/api/account/seller-request", formData(f2));
+            state.user = r.user;
+            emit();
+            toast(r.message);
+            RENDER.seller(body);
+          } catch (err) {
+            showErrors(f2, err);
+          }
+        });
+      });
+      return;
+    }
+    body.innerHTML = String(html`
     <h2>Boutique</h2>
     <div class="settings-group"><div class="setting">
-      <span class="avatar lg">${s.shopLogoUrl?r`<img src="${safeImg(s.shopLogoUrl)||s.shopLogoUrl}" alt="" loading="lazy" decoding="async" width="92" height="92">`:u("store")}</span>
+      <span class="avatar lg">${u.shopLogoUrl ? html`<img src="${safeImg(u.shopLogoUrl) || u.shopLogoUrl}" alt="" loading="lazy" decoding="async" width="92" height="92">` : ic("store")}</span>
       <div class="grow"><div class="title">Logo de la boutique</div><div class="sub">Image carrée recommandée, 5 Mo maximum.</div></div>
-      <label class="btn sm" for="logoFile">${u("camera")} Changer</label><input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
-      ${s.shopLogoUrl?r`<button class="btn sm danger" type="button" id="logoDel">Retirer</button>`:""}
+      <label class="btn sm" for="logoFile">${ic("camera")} Changer</label><input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+      ${u.shopLogoUrl ? html`<button class="btn sm danger" type="button" id="logoDel">Retirer</button>` : ""}
     </div></div>
     <form class="settings-group" id="shopForm" novalidate><div class="setting block">
-      <div class="field"><label for="shopName">Nom de la boutique</label><input id="shopName" name="shopName" required maxlength="80" value="${s.shopName||""}"></div>
-      <div class="field"><label for="shopDescription">Description</label><textarea id="shopDescription" name="shopDescription" maxlength="1000">${s.shopDescription||""}</textarea></div>
+      <div class="field"><label for="shopName">Nom de la boutique</label><input id="shopName" name="shopName" required maxlength="80" value="${u.shopName || ""}"></div>
+      <div class="field"><label for="shopDescription">Description</label><textarea id="shopDescription" name="shopDescription" maxlength="1000">${u.shopDescription || ""}</textarea></div>
       <div class="form-grid two">
-        <div class="field"><label for="shopPhone">Téléphone professionnel</label><input id="shopPhone" name="shopPhone" type="tel" inputmode="tel" value="${s.shopPhone||""}"></div>
-        <div class="field"><label for="shopEmail">E-mail professionnel</label><input id="shopEmail" name="shopEmail" type="email" value="${s.shopEmail||""}"></div>
+        <div class="field"><label for="shopPhone">Téléphone professionnel</label><input id="shopPhone" name="shopPhone" type="tel" inputmode="tel" value="${u.shopPhone || ""}"></div>
+        <div class="field"><label for="shopEmail">E-mail professionnel</label><input id="shopEmail" name="shopEmail" type="email" value="${u.shopEmail || ""}"></div>
       </div>
-      <div class="field"><label for="shopPreparationDays">Délai de préparation des commandes (jours)</label><input id="shopPreparationDays" name="shopPreparationDays" type="number" min="0" max="60" inputmode="numeric" value="${s.shopPreparationDays??""}"></div>
+      <div class="field"><label for="shopPreparationDays">Délai de préparation des commandes (jours)</label><input id="shopPreparationDays" name="shopPreparationDays" type="number" min="0" max="60" inputmode="numeric" value="${u.shopPreparationDays ?? ""}"></div>
       <button class="btn primary" type="submit">Enregistrer</button></div></form>
     <h2>Activité</h2>
     <div class="settings-group">
-      ${h("Fermeture temporaire",s.shopClosed?"Boutique fermée : vos produits sont masqués du catalogue.":"Masque tous vos produits du catalogue sans les supprimer.",Z("shopClosed",s.shopClosed,"Fermeture temporaire de la boutique"))}
-      ${h("Gestion des produits","Ajouter, modifier, photos, stock.",r`<a class="btn sm primary" href="#/seller">Ouvrir l’espace vendeur</a>`)}
-      ${h("Notifications de ventes","Réglées dans Notifications.",r`<a class="btn sm" href="#/settings/notifications">Régler</a>`)}
-      ${h("Informations de versement","Les reversements aux vendeurs sont gérés directement avec l’administration ; aucune coordonnée bancaire n’est stockée sur le site.",ce("Géré par l’administration"))}
-    </div>`);let a=e.querySelector("#logoFile");a.addEventListener("change",async()=>{if(!a.files[0])return;let l=new FormData;l.append("images",a.files[0]);try{let i=await q("/api/seller/logo",l);d.user=i.user,C(),m("Logo mis à jour"),T.seller(e)}catch(i){b(i)}});let t=e.querySelector("#logoDel");t&&t.addEventListener("click",()=>y(t,async()=>{try{let l=await D("/api/seller/logo");d.user=l.user,C(),m("Logo retiré"),T.seller(e)}catch(l){b(l)}}));let n=e.querySelector("#shopForm");n.addEventListener("submit",l=>{l.preventDefault(),y(n.querySelector("[type=submit]"),async()=>{F(n);let i=_(n);i.shopPreparationDays=i.shopPreparationDays===""?void 0:Number(i.shopPreparationDays);try{let c=await B("/api/seller/profile",i);d.user=c.user,C(),m("Boutique enregistrée")}catch(c){N(n,c)}})});let o=e.querySelector('[name="shopClosed"]');o.addEventListener("change",async()=>{o.disabled=!0;try{let l=await B("/api/seller/profile",{shopClosed:o.checked});d.user=l.user,C(),m(o.checked?"Boutique fermée temporairement":"Boutique rouverte"),T.seller(e)}catch(l){o.checked=!o.checked,b(l)}finally{o.disabled=!1}})};T.accessibility=async e=>{let s=Y(),a=[["Africa/Abidjan","Abidjan (GMT)"],["Africa/Dakar","Dakar (GMT)"],["Africa/Lagos","Lagos (GMT+1)"],["Europe/Paris","Paris"],["UTC","UTC"]];e.innerHTML=String(r`
+      ${setting("Fermeture temporaire", u.shopClosed ? "Boutique fermée : vos produits sont masqués du catalogue." : "Masque tous vos produits du catalogue sans les supprimer.", toggle("shopClosed", u.shopClosed, "Fermeture temporaire de la boutique"))}
+      ${setting("Gestion des produits", "Ajouter, modifier, photos, stock.", html`<a class="btn sm primary" href="#/seller">Ouvrir l’espace vendeur</a>`)}
+      ${setting("Notifications de ventes", "Réglées dans Notifications.", html`<a class="btn sm" href="#/settings/notifications">Régler</a>`)}
+      ${setting("Informations de versement", "Les reversements aux vendeurs sont gérés directement avec l’administration ; aucune coordonnée bancaire n’est stockée sur le site.", unavailable("Géré par l’administration"))}
+    </div>`);
+    const logo = body.querySelector("#logoFile");
+    logo.addEventListener("change", async () => {
+      if (!logo.files[0]) return;
+      const fd = new FormData();
+      fd.append("images", logo.files[0]);
+      try {
+        const r = await post("/api/seller/logo", fd);
+        state.user = r.user;
+        emit();
+        toast("Logo mis à jour");
+        RENDER.seller(body);
+      } catch (e) {
+        toastError(e);
+      }
+    });
+    const ld = body.querySelector("#logoDel");
+    if (ld) ld.addEventListener("click", () => busy(ld, async () => {
+      try {
+        const r = await del("/api/seller/logo");
+        state.user = r.user;
+        emit();
+        toast("Logo retiré");
+        RENDER.seller(body);
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+    const f = body.querySelector("#shopForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(f.querySelector("[type=submit]"), async () => {
+        clearErrors(f);
+        const d = formData(f);
+        d.shopPreparationDays = d.shopPreparationDays === "" ? void 0 : Number(d.shopPreparationDays);
+        try {
+          const r = await patch("/api/seller/profile", d);
+          state.user = r.user;
+          emit();
+          toast("Boutique enregistrée");
+        } catch (err) {
+          showErrors(f, err);
+        }
+      });
+    });
+    const closed = body.querySelector('[name="shopClosed"]');
+    closed.addEventListener("change", async () => {
+      closed.disabled = true;
+      try {
+        const r = await patch("/api/seller/profile", { shopClosed: closed.checked });
+        state.user = r.user;
+        emit();
+        toast(closed.checked ? "Boutique fermée temporairement" : "Boutique rouverte");
+        RENDER.seller(body);
+      } catch (e) {
+        closed.checked = !closed.checked;
+        toastError(e);
+      } finally {
+        closed.disabled = false;
+      }
+    });
+  };
+  RENDER.accessibility = async (body) => {
+    const p = currentPrefs();
+    const zones = [["Africa/Abidjan", "Abidjan (GMT)"], ["Africa/Dakar", "Dakar (GMT)"], ["Africa/Lagos", "Lagos (GMT+1)"], ["Europe/Paris", "Paris"], ["UTC", "UTC"]];
+    body.innerHTML = String(html`
     <h2>Langue et région</h2>
     <div class="settings-group">
-      ${h("Langue de l’interface","Le site est disponible en français uniquement pour le moment.",r`<span class="status">Français</span>`)}
-      ${h("Pays","Livraison disponible en Côte d’Ivoire pour le moment.",r`<span class="status">Côte d’Ivoire</span>`)}
-      <div class="setting block"><div class="field"><label for="tz">Fuseau horaire</label><select id="tz">${a.map(([n,o])=>r`<option value="${n}" ${s.timezone===n?w("selected"):""}>${o}</option>`)}</select><span class="hint">Utilisé pour afficher les dates de vos commandes et connexions.</span></div></div>
+      ${setting("Langue de l’interface", "Le site est disponible en français uniquement pour le moment.", html`<span class="status">Français</span>`)}
+      ${setting("Pays", "Livraison disponible en Côte d’Ivoire pour le moment.", html`<span class="status">Côte d’Ivoire</span>`)}
+      <div class="setting block"><div class="field"><label for="tz">Fuseau horaire</label><select id="tz">${zones.map(([v, l]) => html`<option value="${v}" ${p.timezone === v ? raw("selected") : ""}>${l}</option>`)}</select><span class="hint">Utilisé pour afficher les dates de vos commandes et connexions.</span></div></div>
       <div class="setting block"><div class="title mb-8">Format de date</div>
-        ${_e("dateFormat",s.dateFormat,[["short","Court (16/10/2026)"],["long","Long (vendredi 16 octobre 2026)"]],"Format de date")}</div>
+        ${segmented("dateFormat", p.dateFormat, [["short", "Court (16/10/2026)"], ["long", "Long (vendredi 16 octobre 2026)"]], "Format de date")}</div>
     </div>
     <h2>Lisibilité</h2>
     <div class="settings-group">
-      ${h("Contraste élevé","Bordures et textes secondaires plus marqués.",Z("highContrast",s.highContrast,"Contraste élevé"))}
-      ${h("Taille du texte","Réglée dans Apparence.",r`<a class="btn sm" href="#/settings/appearance">Régler</a>`)}
+      ${setting("Contraste élevé", "Bordures et textes secondaires plus marqués.", toggle("highContrast", p.highContrast, "Contraste élevé"))}
+      ${setting("Taille du texte", "Réglée dans Apparence.", html`<a class="btn sm" href="#/settings/appearance">Régler</a>`)}
     </div>
     <h2>Navigation</h2>
     <div class="settings-group">
-      ${h("Navigation au clavier","Tab / Maj+Tab pour parcourir, Entrée pour activer, Échap pour fermer une fenêtre. Un lien « Aller au contenu » apparaît en premier.",r`<span class="status active">Prise en charge</span>`)}
-      ${h("Lecteurs d’écran","Libellés sur tous les boutons, annonces des confirmations et erreurs.",r`<span class="status active">Prise en charge</span>`)}
-    </div>`);let t=e.querySelector("#tz");t.addEventListener("change",async()=>{try{await pe({timezone:t.value}),m("Fuseau horaire enregistré")}catch(n){b(n)}}),Ot(e,(n,o)=>pe({[n]:o})),Ne(e,{highContrast:"highContrast"})};var Ss=[["Comment payer ma commande ?","Le paiement se fait via Wave. Après la commande, ouvrez-la dans « Mes commandes » et touchez « Payer via Wave ». Envoyez ensuite la preuve sur WhatsApp : la commande passe à « Payée » après vérification."],["Quels sont les délais de livraison ?","Avion Premium : 3 à 7 jours · Avion Économique : 10 à 30 jours · Bateau Premium : 30 à 45 jours · Bateau Économique : 45 à 60 jours."],["Pourquoi l’Avion Économique est-il refusé ?","Ce mode n’accepte pas les téléphones ni les ordinateurs. Choisissez un autre mode pour ces articles."],["Puis-je annuler une commande ?","Oui, tant qu’elle est en attente de paiement, depuis sa page. Ensuite, contactez le support."],["Comment devenir vendeur ?","Depuis Profil > Devenir vendeur. Un administrateur examine votre demande avant l’ouverture de votre boutique."],["J’ai oublié mon mot de passe","Utilisez « Mot de passe oublié » sur la page de connexion, ou contactez le support pour recevoir un lien sécurisé."]];T.help=async e=>{let s=await X(),a=s.supportWhatsapp?String(s.supportWhatsapp).replace(/\D/g,""):null;e.innerHTML=String(r`
+      ${setting("Navigation au clavier", "Tab / Maj+Tab pour parcourir, Entrée pour activer, Échap pour fermer une fenêtre. Un lien « Aller au contenu » apparaît en premier.", html`<span class="status active">Prise en charge</span>`)}
+      ${setting("Lecteurs d’écran", "Libellés sur tous les boutons, annonces des confirmations et erreurs.", html`<span class="status active">Prise en charge</span>`)}
+    </div>`);
+    const tz = body.querySelector("#tz");
+    tz.addEventListener("change", async () => {
+      try {
+        await savePrefs({ timezone: tz.value });
+        toast("Fuseau horaire enregistré");
+      } catch (e) {
+        toastError(e);
+      }
+    });
+    bindSegments(body, (k, v) => savePrefs({ [k]: v }));
+    bindPrefToggles(body, { highContrast: "highContrast" });
+  };
+  var FAQ = [
+    ["Comment payer ma commande ?", "Le paiement se fait via Wave. Après la commande, ouvrez-la dans « Mes commandes » et touchez « Payer via Wave ». Envoyez ensuite la preuve sur WhatsApp : la commande passe à « Payée » après vérification."],
+    ["Quels sont les délais de livraison ?", "Avion Premium : 3 à 7 jours · Avion Économique : 10 à 30 jours · Bateau Premium : 30 à 45 jours · Bateau Économique : 45 à 60 jours."],
+    ["Pourquoi l’Avion Économique est-il refusé ?", "Ce mode n’accepte pas les téléphones ni les ordinateurs. Choisissez un autre mode pour ces articles."],
+    ["Puis-je annuler une commande ?", "Oui, tant qu’elle est en attente de paiement, depuis sa page. Ensuite, contactez le support."],
+    ["Comment devenir vendeur ?", "Depuis Profil > Devenir vendeur. Un administrateur examine votre demande avant l’ouverture de votre boutique."],
+    ["J’ai oublié mon mot de passe", "Utilisez « Mot de passe oublié » sur la page de connexion, ou contactez le support pour recevoir un lien sécurisé."]
+  ];
+  RENDER.help = async (body) => {
+    const info = await loadInfo();
+    const wa = info.supportWhatsapp ? String(info.supportWhatsapp).replace(/\D/g, "") : null;
+    body.innerHTML = String(html`
     <h2>Questions fréquentes</h2>
-    <div class="settings-group">${Ss.map(([l,i])=>r`<details class="setting block"><summary class="title summary-toggle">${l}</summary><p class="sub mt-8 mb-0">${i}</p></details>`)}</div>
+    <div class="settings-group">${FAQ.map(([q, a]) => html`<details class="setting block"><summary class="title summary-toggle">${q}</summary><p class="sub mt-8 mb-0">${a}</p></details>`)}</div>
     <h2>Contacter le support</h2>
     <div class="settings-group">
-      ${h("WhatsApp","Réponse rapide pendant les heures d’ouverture.",a?r`<a class="btn sm whatsapp" target="_blank" rel="noopener" href="https://wa.me/${a}?text=${encodeURIComponent("Bonjour Azriel Paradise !")}">${u("chat")} Écrire</a>`:ce("Non configuré"))}
-      ${s.supportEmail?h("E-mail",s.supportEmail,r`<a class="btn sm" href="mailto:${s.supportEmail}">Écrire</a>`):""}
+      ${setting("WhatsApp", "Réponse rapide pendant les heures d’ouverture.", wa ? html`<a class="btn sm whatsapp" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent("Bonjour Azriel Paradise !")}">${ic("chat")} Écrire</a>` : unavailable("Non configuré"))}
+      ${info.supportEmail ? setting("E-mail", info.supportEmail, html`<a class="btn sm" href="mailto:${info.supportEmail}">Écrire</a>`) : ""}
     </div>
     <h2>Signaler un problème</h2>
     <div id="reportBox"></div>
     <h2>Informations légales</h2>
     <div class="settings-group">
-      ${h("Conditions générales d’utilisation","",r`<a class="btn sm" href="#/legal/terms">Lire</a>`)}
-      ${h("Politique de confidentialité","",r`<a class="btn sm" href="#/legal/privacy">Lire</a>`)}
-      ${h("Version du site",`Azriel Paradise ${s.version||""}`,"")}
-    </div>`);let t=e.querySelector("#reportBox");if(!d.user){t.innerHTML=String(r`<div class="settings-group">${h("Connexion requise","Connectez-vous pour envoyer un signalement et suivre sa résolution, ou écrivez-nous sur WhatsApp.",r`<a class="btn sm" href="#/login?next=%23%2Fsettings%2Fhelp">Se connecter</a>`)}</div>`);return}let{reports:n}=await f("/api/account/reports");t.innerHTML=String(r`<form class="settings-group" id="repForm" novalidate><div class="setting block">
+      ${setting("Conditions générales d’utilisation", "", html`<a class="btn sm" href="#/legal/terms">Lire</a>`)}
+      ${setting("Politique de confidentialité", "", html`<a class="btn sm" href="#/legal/privacy">Lire</a>`)}
+      ${setting("Version du site", `Azriel Paradise ${info.version || ""}`, "")}
+    </div>`);
+    const box = body.querySelector("#reportBox");
+    if (!state.user) {
+      box.innerHTML = String(html`<div class="settings-group">${setting("Connexion requise", "Connectez-vous pour envoyer un signalement et suivre sa résolution, ou écrivez-nous sur WhatsApp.", html`<a class="btn sm" href="#/login?next=%23%2Fsettings%2Fhelp">Se connecter</a>`)}</div>`);
+      return;
+    }
+    const { reports } = await get("/api/account/reports");
+    box.innerHTML = String(html`<form class="settings-group" id="repForm" novalidate><div class="setting block">
       <div class="field"><label for="repCat">Sujet</label><select id="repCat" name="category">
         <option value="bug">Problème technique</option><option value="order">Commande</option><option value="payment">Paiement</option><option value="account">Compte</option><option value="seller">Vendeur / produit</option><option value="other">Autre</option></select></div>
       <div class="field"><label for="repMsg">Description</label><textarea id="repMsg" name="message" minlength="10" maxlength="2000" required placeholder="Décrivez ce qui s’est passé…"></textarea></div>
       <button class="btn primary" type="submit">Envoyer le signalement</button></div></form>
-    ${n.length?r`<div class="settings-group mt-10">${n.map(l=>r`<div class="setting"><span class="status ${l.status}">${l.status==="open"?"Ouvert":"Traité"}</span><div class="grow"><div class="title">${l.message.slice(0,80)}</div><div class="sub">${P(l.created_at)}${l.admin_note?" · Réponse : "+l.admin_note:""}</div></div></div>`)}</div>`:""}`);let o=t.querySelector("#repForm");o.addEventListener("submit",l=>{l.preventDefault(),y(o.querySelector("[type=submit]"),async()=>{F(o);try{let i=await q("/api/account/reports",{..._(o),page:location.hash.slice(0,200)});m(i.message),T.help(e)}catch(i){N(o,i)}})})};var xs={active:"Publié",hidden:"Masqué",blocked:"Bloqué par l’administration",removed:"Retiré"};async function Wt(e,s,a){M("Espace vendeur");let t=d.user;if(!t){$("#/login?next=%23%2Fseller");return}if(!W(t)){$("#/settings/seller");return}let n=a.get("tab")||"dashboard";e.innerHTML=String(r`${L(t.shopName||"Espace vendeur","#/account")}
-    ${t.shopClosed?r`<div class="form-error">Votre boutique est fermée temporairement : vos produits sont masqués. <a href="#/settings/seller">Rouvrir</a></div>`:""}
+    ${reports.length ? html`<div class="settings-group mt-10">${reports.map((r) => html`<div class="setting"><span class="status ${r.status}">${r.status === "open" ? "Ouvert" : "Traité"}</span><div class="grow"><div class="title">${r.message.slice(0, 80)}</div><div class="sub">${fmtDate(r.created_at)}${r.admin_note ? " · Réponse : " + r.admin_note : ""}</div></div></div>`)}</div>` : ""}`);
+    const f = box.querySelector("#repForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(f.querySelector("[type=submit]"), async () => {
+        clearErrors(f);
+        try {
+          const r = await post("/api/account/reports", { ...formData(f), page: location.hash.slice(0, 200) });
+          toast(r.message);
+          RENDER.help(body);
+        } catch (err) {
+          showErrors(f, err);
+        }
+      });
+    });
+  };
+
+  // ../frontend/js/views/seller.js
+  var STATUS = { active: "Publié", hidden: "Masqué", blocked: "Bloqué par l’administration", removed: "Retiré" };
+  async function seller(view2, params, query) {
+    setTitle("Espace vendeur");
+    const u = state.user;
+    if (!u) {
+      go("#/login?next=%23%2Fseller");
+      return;
+    }
+    if (!hasShop(u)) {
+      go("#/settings/seller");
+      return;
+    }
+    const tab = query.get("tab") || "dashboard";
+    view2.innerHTML = String(html`${pageHead(u.shopName || "Espace vendeur", "#/account")}
+    ${u.shopClosed ? html`<div class="form-error">Votre boutique est fermée temporairement : vos produits sont masqués. <a href="#/settings/seller">Rouvrir</a></div>` : ""}
     <div class="tabs" role="tablist" aria-label="Espace vendeur">
-      ${[["dashboard","Tableau de bord"],["products","Mes produits"],["orders","Commandes"]].map(([l,i])=>r`<button role="tab" type="button" data-tab="${l}" aria-selected="${n===l}">${i}</button>`)}
-      <a class="btn sm" href="#/settings/seller">${u("settings")} Boutique</a>
+      ${[["dashboard", "Tableau de bord"], ["products", "Mes produits"], ["orders", "Commandes"]].map(([k, l]) => html`<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`)}
+      <a class="btn sm" href="#/settings/seller">${ic("settings")} Boutique</a>
     </div>
-    <div id="tabBody"><div class="skeleton"></div></div>`),e.querySelectorAll("[data-tab]").forEach(l=>l.addEventListener("click",()=>$(`#/seller?tab=${l.dataset.tab}`)));let o=e.querySelector("#tabBody");try{await Kt[n](o)}catch(l){o.innerHTML=String(S({iconName:"info",title:"Chargement impossible",text:l.message}))}}var Kt={async dashboard(e){let{stats:s}=await f("/api/seller/dashboard");e.innerHTML=String(r`<div class="stats">
-      <div class="stat"><div class="v">${s.active_products}</div><div class="k">Produits publiés</div></div>
-      <div class="stat"><div class="v">${s.out_of_stock}</div><div class="k">En rupture</div></div>
-      <div class="stat"><div class="v">${s.hidden_products}</div><div class="k">Masqués / bloqués</div></div>
-      <div class="stat"><div class="v">${s.orders}</div><div class="k">Commandes</div></div>
-      <div class="stat"><div class="v">${k(s.revenue_paid)}</div><div class="k">Ventes payées</div></div>
+    <div id="tabBody"><div class="skeleton"></div></div>`);
+    view2.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => go(`#/seller?tab=${b.dataset.tab}`)));
+    const body = view2.querySelector("#tabBody");
+    try {
+      await TABS[tab](body);
+    } catch (e) {
+      body.innerHTML = String(emptyState({ iconName: "info", title: "Chargement impossible", text: e.message }));
+    }
+  }
+  var TABS = {
+    async dashboard(body) {
+      const { stats } = await get("/api/seller/dashboard");
+      body.innerHTML = String(html`<div class="stats">
+      <div class="stat"><div class="v">${stats.active_products}</div><div class="k">Produits publiés</div></div>
+      <div class="stat"><div class="v">${stats.out_of_stock}</div><div class="k">En rupture</div></div>
+      <div class="stat"><div class="v">${stats.hidden_products}</div><div class="k">Masqués / bloqués</div></div>
+      <div class="stat"><div class="v">${stats.orders}</div><div class="k">Commandes</div></div>
+      <div class="stat"><div class="v">${fcfa(stats.revenue_paid)}</div><div class="k">Ventes payées</div></div>
     </div>
-    <div class="row mt-16"><a class="btn primary" href="#/seller/product/new">${u("plus")} Ajouter un produit</a><a class="btn" href="#/seller?tab=orders">Voir les commandes</a></div>`)},async products(e){let{products:s}=await f("/api/seller/products");if(!s.length){e.innerHTML=String(S({iconName:"box",title:"Aucun produit",text:"Publiez votre premier produit : il apparaîtra dans le catalogue.",action:r`<a class="btn primary" href="#/seller/product/new">${u("plus")} Ajouter un produit</a>`}));return}e.innerHTML=String(r`<div class="row mb-12"><a class="btn primary" href="#/seller/product/new">${u("plus")} Ajouter un produit</a></div>
-      <div class="list">${s.map(a=>r`<div class="line-item">
-        ${I(a.image_url)?r`<img src="${I(a.image_url)}" alt="" loading="lazy" decoding="async" width="72" height="72">`:r`<span class="ph"></span>`}
-        <div class="grow"><div class="title">${a.title}</div><div class="small"><span class="price">${k(a.price)}</span> · stock ${a.stock}</div><span class="status ${a.status}">${xs[a.status]}</span></div>
-        <a class="btn sm" href="#/seller/product/${a.id}">${u("edit")}<span class="sr-only">Modifier ${a.title}</span></a>
-        <button class="remove-x" type="button" data-remove="${a.id}" aria-label="Retirer ${a.title} du catalogue">${u("trash")}</button>
-      </div>`)}</div>`),e.querySelectorAll("[data-remove]").forEach(a=>a.addEventListener("click",async()=>{await R({title:"Retirer ce produit ?",message:"Il disparaîtra du catalogue. Les commandes passées restent consultables.",confirmLabel:"Retirer",danger:!0})&&y(a,async()=>{try{await D(`/api/seller/products/${a.dataset.remove}`),m("Produit retiré"),Kt.products(e)}catch(n){b(n)}})}))},async orders(e){let{orders:s}=await f("/api/seller/orders");e.innerHTML=s.length?String(r`<div class="stack">${s.map(a=>r`<div class="card">
-        <div class="row"><strong>${a.reference}</strong><span class="status ${a.status}">${a.status_label}</span><span class="spacer"></span><span class="small muted">${P(a.created_at)}</span></div>
-        ${a.items.map(t=>r`<div class="summary-row small"><span>${t.title} × ${t.quantity}</span><span>${k(t.unit_price*t.quantity)}</span></div>`)}
-        <div class="summary-row"><span>Votre part</span><strong>${k(a.seller_total)}</strong></div>
-        ${a.customer_name?r`<p class="small">Client : ${a.customer_name} · ${a.customer_phone}${a.delivery_address?" · "+a.delivery_address:""}</p>`:r`<p class="small muted">Coordonnées du client visibles après confirmation du paiement.</p>`}
-      </div>`)}</div>`):String(S({iconName:"box",title:"Aucune commande",text:"Les commandes contenant vos produits apparaîtront ici."}))}};async function Be(e,{id:s}){if(!W(d.user)){$("#/seller");return}let a=s==="new",t=await ee(),n={subcategory:"ordinary",stock:1,status:"active"};if(!a){let{products:i}=await f("/api/seller/products");if(n=i.find(c=>String(c.id)===String(s)),!n){e.innerHTML=String(r`${L("Produit","#/seller?tab=products")}${S({iconName:"box",title:"Produit introuvable",text:"Ce produit n’existe pas ou ne vous appartient pas."})}`);return}}M(a?"Nouveau produit":n.title),e.innerHTML=String(r`${L(a?"Nouveau produit":"Modifier le produit","#/seller?tab=products")}
+    <div class="row mt-16"><a class="btn primary" href="#/seller/product/new">${ic("plus")} Ajouter un produit</a><a class="btn" href="#/seller?tab=orders">Voir les commandes</a></div>`);
+    },
+    async products(body) {
+      const { products } = await get("/api/seller/products");
+      if (!products.length) {
+        body.innerHTML = String(emptyState({ iconName: "box", title: "Aucun produit", text: "Publiez votre premier produit : il apparaîtra dans le catalogue.", action: html`<a class="btn primary" href="#/seller/product/new">${ic("plus")} Ajouter un produit</a>` }));
+        return;
+      }
+      body.innerHTML = String(html`<div class="row mb-12"><a class="btn primary" href="#/seller/product/new">${ic("plus")} Ajouter un produit</a></div>
+      <div class="list">${products.map((p) => html`<div class="line-item">
+        ${safeImg2(p.image_url) ? html`<img src="${safeImg2(p.image_url)}" alt="" loading="lazy" decoding="async" width="72" height="72">` : html`<span class="ph"></span>`}
+        <div class="grow"><div class="title">${p.title}</div><div class="small"><span class="price">${fcfa(p.price)}</span> · stock ${p.stock}</div><span class="status ${p.status}">${STATUS[p.status]}</span></div>
+        <a class="btn sm" href="#/seller/product/${p.id}">${ic("edit")}<span class="sr-only">Modifier ${p.title}</span></a>
+        <button class="remove-x" type="button" data-remove="${p.id}" aria-label="Retirer ${p.title} du catalogue">${ic("trash")}</button>
+      </div>`)}</div>`);
+      body.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", async () => {
+        const ok = await confirmDialog({ title: "Retirer ce produit ?", message: "Il disparaîtra du catalogue. Les commandes passées restent consultables.", confirmLabel: "Retirer", danger: true });
+        if (ok) busy(b, async () => {
+          try {
+            await del(`/api/seller/products/${b.dataset.remove}`);
+            toast("Produit retiré");
+            TABS.products(body);
+          } catch (e) {
+            toastError(e);
+          }
+        });
+      }));
+    },
+    async orders(body) {
+      const { orders: orders2 } = await get("/api/seller/orders");
+      body.innerHTML = orders2.length ? String(html`<div class="stack">${orders2.map((o) => html`<div class="card">
+        <div class="row"><strong>${o.reference}</strong><span class="status ${o.status}">${o.status_label}</span><span class="spacer"></span><span class="small muted">${fmtDate(o.created_at)}</span></div>
+        ${o.items.map((i) => html`<div class="summary-row small"><span>${i.title} × ${i.quantity}</span><span>${fcfa(i.unit_price * i.quantity)}</span></div>`)}
+        <div class="summary-row"><span>Votre part</span><strong>${fcfa(o.seller_total)}</strong></div>
+        ${o.customer_name ? html`<p class="small">Client : ${o.customer_name} · ${o.customer_phone}${o.delivery_address ? " · " + o.delivery_address : ""}</p>` : html`<p class="small muted">Coordonnées du client visibles après confirmation du paiement.</p>`}
+      </div>`)}</div>`) : String(emptyState({ iconName: "box", title: "Aucune commande", text: "Les commandes contenant vos produits apparaîtront ici." }));
+    }
+  };
+  async function sellerProduct(view2, { id }) {
+    if (!hasShop(state.user)) {
+      go("#/seller");
+      return;
+    }
+    const isNew = id === "new";
+    const cats = await loadCategories();
+    let p = { subcategory: "ordinary", stock: 1, status: "active" };
+    if (!isNew) {
+      const { products } = await get("/api/seller/products");
+      p = products.find((x) => String(x.id) === String(id));
+      if (!p) {
+        view2.innerHTML = String(html`${pageHead("Produit", "#/seller?tab=products")}${emptyState({ iconName: "box", title: "Produit introuvable", text: "Ce produit n’existe pas ou ne vous appartient pas." })}`);
+        return;
+      }
+    }
+    setTitle(isNew ? "Nouveau produit" : p.title);
+    view2.innerHTML = String(html`${pageHead(isNew ? "Nouveau produit" : "Modifier le produit", "#/seller?tab=products")}
     <div class="split">
       <form class="card" id="pForm" novalidate>
-        ${n.status==="blocked"?r`<div class="form-error">Ce produit a été bloqué par l’administration et n’est pas visible.</div>`:""}
-        <div class="field"><label for="title">Titre</label><input id="title" name="title" required minlength="3" maxlength="120" value="${n.title||""}"></div>
+        ${p.status === "blocked" ? html`<div class="form-error">Ce produit a été bloqué par l’administration et n’est pas visible.</div>` : ""}
+        <div class="field"><label for="title">Titre</label><input id="title" name="title" required minlength="3" maxlength="120" value="${p.title || ""}"></div>
         <div class="form-grid two">
-          <div class="field"><label for="category">Catégorie</label><select id="category" name="category" required>${t.map(i=>r`<option value="${i.slug}" ${n.category===i.slug?w("selected"):""}>${i.name}</option>`)}</select></div>
+          <div class="field"><label for="category">Catégorie</label><select id="category" name="category" required>${cats.map((c) => html`<option value="${c.slug}" ${p.category === c.slug ? raw("selected") : ""}>${c.name}</option>`)}</select></div>
           <div class="field"><label for="subcategory">Type (calcul de la livraison)</label><select id="subcategory" name="subcategory">
-            ${[["ordinary","Objet ordinaire"],["phone","Téléphone"],["computer","Ordinateur / tablette"],["restricted","Article sensible (montre, audio…)"]].map(([i,c])=>r`<option value="${i}" ${n.subcategory===i?w("selected"):""}>${c}</option>`)}</select></div>
-          <div class="field"><label for="brand">Marque</label><input id="brand" name="brand" maxlength="60" value="${n.brand||""}"></div>
-          <div class="field"><label for="price">Prix (FCFA)</label><input id="price" name="price" type="number" inputmode="numeric" min="100" required value="${n.price||""}"></div>
-          <div class="field"><label for="old_price">Ancien prix (promotion, facultatif)</label><input id="old_price" name="old_price" type="number" inputmode="numeric" min="100" value="${n.old_price||""}"></div>
-          <div class="field"><label for="stock">Stock disponible</label><input id="stock" name="stock" type="number" inputmode="numeric" min="0" required value="${n.stock??0}"></div>
+            ${[["ordinary", "Objet ordinaire"], ["phone", "Téléphone"], ["computer", "Ordinateur / tablette"], ["restricted", "Article sensible (montre, audio…)"]].map(([v, l]) => html`<option value="${v}" ${p.subcategory === v ? raw("selected") : ""}>${l}</option>`)}</select></div>
+          <div class="field"><label for="brand">Marque</label><input id="brand" name="brand" maxlength="60" value="${p.brand || ""}"></div>
+          <div class="field"><label for="price">Prix (FCFA)</label><input id="price" name="price" type="number" inputmode="numeric" min="100" required value="${p.price || ""}"></div>
+          <div class="field"><label for="old_price">Ancien prix (promotion, facultatif)</label><input id="old_price" name="old_price" type="number" inputmode="numeric" min="100" value="${p.old_price || ""}"></div>
+          <div class="field"><label for="stock">Stock disponible</label><input id="stock" name="stock" type="number" inputmode="numeric" min="0" required value="${p.stock ?? 0}"></div>
         </div>
-        <div class="field"><label for="description">Description</label><textarea id="description" name="description" maxlength="4000">${n.description||""}</textarea></div>
+        <div class="field"><label for="description">Description</label><textarea id="description" name="description" maxlength="4000">${p.description || ""}</textarea></div>
         <fieldset class="panel mb-14"><legend class="small muted">Poids et dimensions (frais de livraison)</legend>
           <div class="form-grid two">
-            <div class="field"><label for="weight">Poids (kg)</label><input id="weight" name="weight" type="number" step="0.01" min="0" value="${n.weight||""}"></div>
-            <div class="field"><label for="length">Longueur (cm)</label><input id="length" name="length" type="number" step="0.1" min="0" value="${n.length||""}"></div>
-            <div class="field"><label for="width">Largeur (cm)</label><input id="width" name="width" type="number" step="0.1" min="0" value="${n.width||""}"></div>
-            <div class="field"><label for="height">Hauteur (cm)</label><input id="height" name="height" type="number" step="0.1" min="0" value="${n.height||""}"></div>
+            <div class="field"><label for="weight">Poids (kg)</label><input id="weight" name="weight" type="number" step="0.01" min="0" value="${p.weight || ""}"></div>
+            <div class="field"><label for="length">Longueur (cm)</label><input id="length" name="length" type="number" step="0.1" min="0" value="${p.length || ""}"></div>
+            <div class="field"><label for="width">Largeur (cm)</label><input id="width" name="width" type="number" step="0.1" min="0" value="${p.width || ""}"></div>
+            <div class="field"><label for="height">Hauteur (cm)</label><input id="height" name="height" type="number" step="0.1" min="0" value="${p.height || ""}"></div>
           </div></fieldset>
-        <label class="row mb-14"><input type="checkbox" name="published" ${n.status==="active"?w("checked"):""} ${n.status==="blocked"?w("disabled"):""}> Publié dans le catalogue</label>
-        <button class="btn primary block" type="submit">${a?"Créer le produit":"Enregistrer"}</button>
+        <label class="row mb-14"><input type="checkbox" name="published" ${p.status === "active" ? raw("checked") : ""} ${p.status === "blocked" ? raw("disabled") : ""}> Publié dans le catalogue</label>
+        <button class="btn primary block" type="submit">${isNew ? "Créer le produit" : "Enregistrer"}</button>
       </form>
       <div class="card sticky">
         <h2 class="section-title mt-0">Photos</h2>
-        ${a?r`<p class="muted small">Enregistrez d’abord le produit pour ajouter des photos.</p>`:r`
-          <div class="grid" id="imgs">${(n.images||[]).map(i=>r`<div class="product-card"><div class="thumb"><img src="${I(i.url)}" alt="" loading="lazy" decoding="async" width="400" height="400"></div>
-            ${i.id?r`<button class="fav-btn" type="button" data-img="${i.id}" aria-label="Supprimer cette photo">${u("x")}</button>`:""}</div>`)}</div>
-          <label class="btn block mt-12" for="imgFile">${u("camera")} Ajouter des photos</label>
+        ${isNew ? html`<p class="muted small">Enregistrez d’abord le produit pour ajouter des photos.</p>` : html`
+          <div class="grid" id="imgs">${(p.images || []).map((img) => html`<div class="product-card"><div class="thumb"><img src="${safeImg2(img.url)}" alt="" loading="lazy" decoding="async" width="400" height="400"></div>
+            ${img.id ? html`<button class="fav-btn" type="button" data-img="${img.id}" aria-label="Supprimer cette photo">${ic("x")}</button>` : ""}</div>`)}</div>
+          <label class="btn block mt-12" for="imgFile">${ic("camera")} Ajouter des photos</label>
           <input id="imgFile" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
           <p class="hint">JPEG, PNG ou WebP · 5 Mo maximum par photo · 8 photos par produit. La première photo est l’image principale.</p>`}
       </div>
-    </div>`);let o=e.querySelector("#pForm");o.addEventListener("submit",i=>{i.preventDefault(),y(o.querySelector("[type=submit]"),async()=>{F(o);let c=_(o),p={title:c.title,category:c.category,subcategory:c.subcategory,brand:c.brand||void 0,price:Number(c.price),stock:Number(c.stock),description:c.description||void 0,old_price:c.old_price?Number(c.old_price):void 0,weight:c.weight?Number(c.weight):0,length:c.length?Number(c.length):0,width:c.width?Number(c.width):0,height:c.height?Number(c.height):0};n.status!=="blocked"&&(p.status=c.published?"active":"hidden");try{let g=a?await q("/api/seller/products",p):await B(`/api/seller/products/${n.id}`,p);m(a?"Produit créé":"Produit enregistré"),a&&$(`#/seller/product/${g.product.id}`)}catch(g){N(o,g)}})});let l=e.querySelector("#imgFile");l&&l.addEventListener("change",async()=>{if(!l.files.length)return;let i=new FormData;[...l.files].slice(0,5).forEach(c=>i.append("images",c));try{await q(`/api/seller/products/${n.id}/images`,i),m("Photos ajoutées"),Be(e,{id:s})}catch(c){b(c)}}),e.querySelectorAll("[data-img]").forEach(i=>i.addEventListener("click",async()=>{if(await R({title:"Supprimer cette photo ?",message:"Elle sera retirée de la fiche produit.",confirmLabel:"Supprimer",danger:!0}))try{await D(`/api/seller/products/${n.id}/images/${i.dataset.img}`),m("Photo supprimée"),Be(e,{id:s})}catch(p){b(p)}}))}var De={buyer:"Acheteur",seller:"Vendeur",admin:"Administrateur"},Je={active:"Actif",suspended:"Suspendu",banned:"Banni"},Xe={none:"—",pending:"Demande en attente",approved:"Approuvé",rejected:"Refusé",revoked:"Retiré"},Gt={active:"Publié",hidden:"Masqué",blocked:"Bloqué",removed:"Retiré"},ve={pending_payment:"En attente de paiement",paid:"Payée",processing:"En préparation",shipped:"Expédiée",delivered:"Livrée",cancelled:"Annulée"},qs={paid:["processing","cancelled"],processing:["shipped","cancelled"],shipped:["delivered"],pending_payment:["cancelled"]},Zt=[["overview","Vue d’ensemble"],["users","Utilisateurs"],["products","Produits"],["messages","Messages"],["orders","Commandes"],["categories","Catégories"],["reports","Signalements"],["payments","Paiements"],["logs","Journal"]];async function Jt(e,s,a){if(M("Administration"),!d.user){$("#/login?next=%23%2Fadmin");return}if(d.user.role!=="admin"){e.innerHTML=String(r`${L("Administration","#/")}${S({iconName:"lock",title:"Accès réservé",text:"Cet espace est réservé aux administrateurs."})}`);return}let t=Zt.some(([l])=>l===a.get("tab"))?a.get("tab"):"overview";e.innerHTML=String(r`${L("Administration","#/account")}
-    <div class="tabs" role="tablist" aria-label="Administration">${Zt.map(([l,i])=>r`<button role="tab" type="button" data-tab="${l}" aria-selected="${t===l}">${i}</button>`)}</div>
-    <div id="tabBody"><div class="skeleton"></div></div>`),e.querySelectorAll("[data-tab]").forEach(l=>l.addEventListener("click",()=>$(`#/admin?tab=${l.dataset.tab}`)));let n=e.querySelector('[aria-selected="true"]');n&&n.scrollIntoView({block:"nearest",inline:"center"});let o=e.querySelector("#tabBody");try{await U[t](o,a)}catch(l){o.innerHTML=String(S({iconName:"info",title:"Chargement impossible",text:l.message}))}}var U={};U.messages=async(e,s)=>{let a=s.get("kind")==="shop"?"shop":"support",t=s.get("c");e.innerHTML=String(r`<div class="segmented mt-8" role="group" aria-label="Type de conversation">
-      <button type="button" data-kind="support" aria-pressed="${a==="support"}">Support (écrits à l’équipe)</button>
-      <button type="button" data-kind="shop" aria-pressed="${a==="shop"}">Acheteurs ↔ vendeurs</button>
+    </div>`);
+    const form = view2.querySelector("#pForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(form.querySelector("[type=submit]"), async () => {
+        clearErrors(form);
+        const d = formData(form);
+        const body = {
+          title: d.title,
+          category: d.category,
+          subcategory: d.subcategory,
+          brand: d.brand || void 0,
+          price: Number(d.price),
+          stock: Number(d.stock),
+          description: d.description || void 0,
+          old_price: d.old_price ? Number(d.old_price) : void 0,
+          weight: d.weight ? Number(d.weight) : 0,
+          length: d.length ? Number(d.length) : 0,
+          width: d.width ? Number(d.width) : 0,
+          height: d.height ? Number(d.height) : 0
+        };
+        if (p.status !== "blocked") body.status = d.published ? "active" : "hidden";
+        try {
+          const r = isNew ? await post("/api/seller/products", body) : await patch(`/api/seller/products/${p.id}`, body);
+          toast(isNew ? "Produit créé" : "Produit enregistré");
+          if (isNew) go(`#/seller/product/${r.product.id}`);
+        } catch (err) {
+          showErrors(form, err);
+        }
+      });
+    });
+    const file = view2.querySelector("#imgFile");
+    if (file) file.addEventListener("change", async () => {
+      if (!file.files.length) return;
+      const fd = new FormData();
+      [...file.files].slice(0, 5).forEach((f) => fd.append("images", f));
+      try {
+        await post(`/api/seller/products/${p.id}/images`, fd);
+        toast("Photos ajoutées");
+        sellerProduct(view2, { id });
+      } catch (e) {
+        toastError(e);
+      }
+    });
+    view2.querySelectorAll("[data-img]").forEach((b) => b.addEventListener("click", async () => {
+      const ok = await confirmDialog({ title: "Supprimer cette photo ?", message: "Elle sera retirée de la fiche produit.", confirmLabel: "Supprimer", danger: true });
+      if (ok) {
+        try {
+          await del(`/api/seller/products/${p.id}/images/${b.dataset.img}`);
+          toast("Photo supprimée");
+          sellerProduct(view2, { id });
+        } catch (e) {
+          toastError(e);
+        }
+      }
+    }));
+  }
+
+  // ../frontend/js/views/admin.js
+  var ROLE = { buyer: "Acheteur", seller: "Vendeur", admin: "Administrateur" };
+  var USTATUS = { active: "Actif", suspended: "Suspendu", banned: "Banni" };
+  var SELLER = { none: "—", pending: "Demande en attente", approved: "Approuvé", rejected: "Refusé", revoked: "Retiré" };
+  var PSTATUS = { active: "Publié", hidden: "Masqué", blocked: "Bloqué", removed: "Retiré" };
+  var OSTATUS = { pending_payment: "En attente de paiement", paid: "Payée", processing: "En préparation", shipped: "Expédiée", delivered: "Livrée", cancelled: "Annulée" };
+  var NEXT = { paid: ["processing", "cancelled"], processing: ["shipped", "cancelled"], shipped: ["delivered"], pending_payment: ["cancelled"] };
+  var TABS2 = [["overview", "Vue d’ensemble"], ["users", "Utilisateurs"], ["products", "Produits"], ["messages", "Messages"], ["orders", "Commandes"], ["categories", "Catégories"], ["reports", "Signalements"], ["payments", "Paiements"], ["logs", "Journal"]];
+  async function admin(view2, params, query) {
+    setTitle("Administration");
+    if (!state.user) {
+      go("#/login?next=%23%2Fadmin");
+      return;
+    }
+    if (state.user.role !== "admin") {
+      view2.innerHTML = String(html`${pageHead("Administration", "#/")}${emptyState({ iconName: "lock", title: "Accès réservé", text: "Cet espace est réservé aux administrateurs." })}`);
+      return;
+    }
+    const tab = TABS2.some(([k]) => k === query.get("tab")) ? query.get("tab") : "overview";
+    view2.innerHTML = String(html`${pageHead("Administration", "#/account")}
+    <div class="tabs" role="tablist" aria-label="Administration">${TABS2.map(([k, l]) => html`<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`)}</div>
+    <div id="tabBody"><div class="skeleton"></div></div>`);
+    view2.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => go(`#/admin?tab=${b.dataset.tab}`)));
+    const active = view2.querySelector('[aria-selected="true"]');
+    if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
+    const body = view2.querySelector("#tabBody");
+    try {
+      await RENDER2[tab](body, query);
+    } catch (e) {
+      body.innerHTML = String(emptyState({ iconName: "info", title: "Chargement impossible", text: e.message }));
+    }
+  }
+  var RENDER2 = {};
+  RENDER2.messages = async (body, query) => {
+    const kind = query.get("kind") === "shop" ? "shop" : "support";
+    const open = query.get("c");
+    body.innerHTML = String(html`<div class="segmented mt-8" role="group" aria-label="Type de conversation">
+      <button type="button" data-kind="support" aria-pressed="${kind === "support"}">Support (écrits à l’équipe)</button>
+      <button type="button" data-kind="shop" aria-pressed="${kind === "shop"}">Acheteurs ↔ vendeurs</button>
     </div>
-    <p class="small muted">${a==="support"?"Les messages que les acheteurs et vendeurs envoient à l’équipe. Tous les administrateurs les voient et peuvent répondre.":"Lecture seule, pour vérifier les échanges en cas de signalement. Pour intervenir, écrivez à l’utilisateur depuis sa fiche."}</p>
-    <div id="convList"><div class="skeleton"></div></div>`),e.querySelectorAll("[data-kind]").forEach(l=>l.addEventListener("click",()=>$(`#/admin?tab=messages&kind=${l.dataset.kind}`)));let{conversations:n}=await f(`/api/admin/conversations?kind=${a}`),o=e.querySelector("#convList");o.innerHTML=n.length?String(r`<div class="list">${n.map(l=>r`<button class="list-row" type="button" data-conv="${l.id}">
-      <span class="lead">${u(l.kind==="support"?"help":"chat")}</span>
-      <span class="grow"><span class="title">${l.kind==="support"?r`${l.buyer.username} <span class="small muted">(${De[l.buyer.role]})</span>`:r`${l.buyer.username} → ${l.seller.shopName||l.seller.username}`}${l.unread?r` <span class="status open">${l.unread} nouveau(x)</span>`:""}</span>
-        <span class="sub sub-line">${(l.lastMessage||"").slice(0,100)}</span><span class="sub sub-line">${P(l.lastMessageAt)} · ${l.total} message(s)</span></span>
-      <span class="chev">${u("chev")}</span></button>`)}</div>`):String(S({iconName:"chat",title:"Aucune conversation",text:a==="support"?"Aucun utilisateur n’a encore écrit à l’équipe.":"Aucun échange entre acheteurs et vendeurs pour le moment."})),o.querySelectorAll("[data-conv]").forEach(l=>l.addEventListener("click",()=>Qt(Number(l.dataset.conv)))),t&&Qt(Number(t))};async function Qt(e){let s;try{s=await f(`/api/admin/conversations/${e}`)}catch(i){b(i);return}let a=s.conversation,t=a.kind==="support"?`Support – ${a.other.name}`:`${a.participants.buyer.username} → ${a.participants.seller.shopName||a.participants.seller.username}`,n=V(r`<h2>${t}</h2>
-    <div class="chat chat-modal">${s.messages.map(i=>Se(i,!0))}</div>
-    ${a.kind==="support"?r`<form class="chat-form" novalidate>
+    <p class="small muted">${kind === "support" ? "Les messages que les acheteurs et vendeurs envoient à l’équipe. Tous les administrateurs les voient et peuvent répondre." : "Lecture seule, pour vérifier les échanges en cas de signalement. Pour intervenir, écrivez à l’utilisateur depuis sa fiche."}</p>
+    <div id="convList"><div class="skeleton"></div></div>`);
+    body.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => go(`#/admin?tab=messages&kind=${b.dataset.kind}`)));
+    const { conversations } = await get(`/api/admin/conversations?kind=${kind}`);
+    const box = body.querySelector("#convList");
+    box.innerHTML = conversations.length ? String(html`<div class="list">${conversations.map((c) => html`<button class="list-row" type="button" data-conv="${c.id}">
+      <span class="lead">${ic(c.kind === "support" ? "help" : "chat")}</span>
+      <span class="grow"><span class="title">${c.kind === "support" ? html`${c.buyer.username} <span class="small muted">(${ROLE[c.buyer.role]})</span>` : html`${c.buyer.username} → ${c.seller.shopName || c.seller.username}`}${c.unread ? html` <span class="status open">${c.unread} nouveau(x)</span>` : ""}</span>
+        <span class="sub sub-line">${(c.lastMessage || "").slice(0, 100)}</span><span class="sub sub-line">${fmtDate(c.lastMessageAt)} · ${c.total} message(s)</span></span>
+      <span class="chev">${ic("chev")}</span></button>`)}</div>`) : String(emptyState({ iconName: "chat", title: "Aucune conversation", text: kind === "support" ? "Aucun utilisateur n’a encore écrit à l’équipe." : "Aucun échange entre acheteurs et vendeurs pour le moment." }));
+    box.querySelectorAll("[data-conv]").forEach((b) => b.addEventListener("click", () => openConversation(Number(b.dataset.conv))));
+    if (open) openConversation(Number(open));
+  };
+  async function openConversation(id) {
+    let r;
+    try {
+      r = await get(`/api/admin/conversations/${id}`);
+    } catch (e) {
+      toastError(e);
+      return;
+    }
+    const c = r.conversation;
+    const title = c.kind === "support" ? `Support – ${c.other.name}` : `${c.participants.buyer.username} → ${c.participants.seller.shopName || c.participants.seller.username}`;
+    const m = openModal(html`<h2>${title}</h2>
+    <div class="chat chat-modal">${r.messages.map((msg) => bubble(msg, true))}</div>
+    ${c.kind === "support" ? html`<form class="chat-form" novalidate>
         <label class="sr-only" for="admReply">Réponse</label>
         <textarea id="admReply" class="input" maxlength="2000" rows="2" placeholder="Répondre au nom de l’équipe…" required></textarea>
-        <button class="btn primary" type="submit">${u("chat")} Envoyer</button>
-      </form>`:r`<p class="small muted">Lecture seule.</p>`}
-    <div class="modal-actions"><button type="button" class="btn" data-close>Fermer</button></div>`,{label:t}),o=n.el.querySelector(".chat");o.lastElementChild?.scrollIntoView({block:"end"});let l=n.el.querySelector("form");l&&l.addEventListener("submit",i=>{i.preventDefault();let c=l.querySelector("textarea"),p=c.value.trim();if(!p){c.focus();return}y(l.querySelector("[type=submit]"),async()=>{try{let{message:g}=await q(`/api/admin/conversations/${e}`,{body:p});o.insertAdjacentHTML("beforeend",String(Se({mine:!0,team:!0,author:"Vous (équipe)",body:g.body,createdAt:g.created_at},!0))),c.value="",o.lastElementChild.scrollIntoView({block:"end"})}catch(g){b(g)}})})}function Ls(e){let s=V(r`<h2>Écrire à ${e.username}</h2>
+        <button class="btn primary" type="submit">${ic("chat")} Envoyer</button>
+      </form>` : html`<p class="small muted">Lecture seule.</p>`}
+    <div class="modal-actions"><button type="button" class="btn" data-close>Fermer</button></div>`, { label: title });
+    const chat = m.el.querySelector(".chat");
+    chat.lastElementChild?.scrollIntoView({ block: "end" });
+    const form = m.el.querySelector("form");
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = form.querySelector("textarea");
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const { message } = await post(`/api/admin/conversations/${id}`, { body: text });
+          chat.insertAdjacentHTML("beforeend", String(bubble({ mine: true, team: true, author: "Vous (équipe)", body: message.body, createdAt: message.created_at }, true)));
+          input.value = "";
+          chat.lastElementChild.scrollIntoView({ block: "end" });
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  function writeToUser(u) {
+    const m = openModal(html`<h2>Écrire à ${u.username}</h2>
     <p class="muted small">Le message arrive dans sa messagerie, signé « Équipe Azriel Paradise ». Il pourra vous répondre au même endroit.</p>
     <form class="stack" novalidate>
       <div class="field"><label for="wuBody">Message</label><textarea id="wuBody" maxlength="2000" required></textarea></div>
-      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${u("chat")} Envoyer</button></div>
-    </form>`,{label:`Écrire à ${e.username}`}),a=s.el.querySelector("form");a.addEventListener("submit",t=>{t.preventDefault();let n=a.querySelector("textarea").value.trim();if(!n){a.querySelector("textarea").focus();return}y(a.querySelector("[type=submit]"),async()=>{try{let o=await q(`/api/admin/users/${e.id}/message`,{body:n});s.close(),m("Message envoyé"),$(`#/admin?tab=messages&kind=support&c=${o.conversationId}`)}catch(o){b(o)}})})}U.overview=async e=>{let s=await f("/api/admin/stats"),a=(t,n,o)=>r`<a class="stat plain-link" href="${o}"><div class="v">${t??0}</div><div class="k">${n}</div></a>`;e.innerHTML=String(r`
+      <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button type="submit" class="btn primary">${ic("chat")} Envoyer</button></div>
+    </form>`, { label: `Écrire à ${u.username}` });
+    const form = m.el.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = form.querySelector("textarea").value.trim();
+      if (!text) {
+        form.querySelector("textarea").focus();
+        return;
+      }
+      busy(form.querySelector("[type=submit]"), async () => {
+        try {
+          const r = await post(`/api/admin/users/${u.id}/message`, { body: text });
+          m.close();
+          toast("Message envoyé");
+          go(`#/admin?tab=messages&kind=support&c=${r.conversationId}`);
+        } catch (err) {
+          toastError(err);
+        }
+      });
+    });
+  }
+  RENDER2.overview = async (body) => {
+    const s = await get("/api/admin/stats");
+    const stat = (v, k, href) => html`<a class="stat plain-link" href="${href}"><div class="v">${v ?? 0}</div><div class="k">${k}</div></a>`;
+    body.innerHTML = String(html`
     <h2 class="section-title">Comptes</h2>
-    <div class="stats">${a(s.users.total,"Utilisateurs","#/admin?tab=users")}${a(s.users.buyers,"Acheteurs","#/admin?tab=users&role=buyer")}${a(s.users.sellers,"Vendeurs","#/admin?tab=users&role=seller")}
-      ${a(s.users.pending_sellers,"Demandes vendeur","#/admin?tab=users&sellerStatus=pending")}${a(s.users.suspended,"Suspendus","#/admin?tab=users&status=suspended")}${a(s.users.banned,"Bannis","#/admin?tab=users&status=banned")}
-      ${a(s.users.new_7d,"Inscrits (7 jours)","#/admin?tab=users")}${a(s.users.open_reports,"Signalements ouverts","#/admin?tab=reports")}</div>
+    <div class="stats">${stat(s.users.total, "Utilisateurs", "#/admin?tab=users")}${stat(s.users.buyers, "Acheteurs", "#/admin?tab=users&role=buyer")}${stat(s.users.sellers, "Vendeurs", "#/admin?tab=users&role=seller")}
+      ${stat(s.users.pending_sellers, "Demandes vendeur", "#/admin?tab=users&sellerStatus=pending")}${stat(s.users.suspended, "Suspendus", "#/admin?tab=users&status=suspended")}${stat(s.users.banned, "Bannis", "#/admin?tab=users&status=banned")}
+      ${stat(s.users.new_7d, "Inscrits (7 jours)", "#/admin?tab=users")}${stat(s.users.open_reports, "Signalements ouverts", "#/admin?tab=reports")}</div>
     <h2 class="section-title">Ventes</h2>
-    <div class="stats">${a(k(s.orders.revenue),"Chiffre d’affaires payé","#/admin?tab=orders")}${a(k(s.orders.revenue_30d),"Payé (30 jours)","#/admin?tab=orders")}
-      ${a(s.orders.pending_payment,"En attente de paiement","#/admin?tab=orders&status=pending_payment")}${a(s.orders.paid,"À préparer","#/admin?tab=orders&status=paid")}
-      ${a(s.orders.shipped,"Expédiées","#/admin?tab=orders&status=shipped")}${a(s.orders.delivered,"Livrées","#/admin?tab=orders&status=delivered")}</div>
+    <div class="stats">${stat(fcfa(s.orders.revenue), "Chiffre d’affaires payé", "#/admin?tab=orders")}${stat(fcfa(s.orders.revenue_30d), "Payé (30 jours)", "#/admin?tab=orders")}
+      ${stat(s.orders.pending_payment, "En attente de paiement", "#/admin?tab=orders&status=pending_payment")}${stat(s.orders.paid, "À préparer", "#/admin?tab=orders&status=paid")}
+      ${stat(s.orders.shipped, "Expédiées", "#/admin?tab=orders&status=shipped")}${stat(s.orders.delivered, "Livrées", "#/admin?tab=orders&status=delivered")}</div>
     <h2 class="section-title">Catalogue</h2>
-    <div class="stats">${a(s.products.active,"Publiés","#/admin?tab=products&status=active")}${a(s.products.out_of_stock,"En rupture","#/admin?tab=products")}${a(s.products.hidden,"Masqués","#/admin?tab=products&status=hidden")}${a(s.products.blocked,"Bloqués","#/admin?tab=products&status=blocked")}</div>
+    <div class="stats">${stat(s.products.active, "Publiés", "#/admin?tab=products&status=active")}${stat(s.products.out_of_stock, "En rupture", "#/admin?tab=products")}${stat(s.products.hidden, "Masqués", "#/admin?tab=products&status=hidden")}${stat(s.products.blocked, "Bloqués", "#/admin?tab=products&status=blocked")}</div>
     <div class="split mt-16">
-      <div><h2 class="section-title">Dernières commandes</h2>${Xt(s.recentOrders)}</div>
-      <div><h2 class="section-title">Recherches fréquentes</h2><div class="list">${s.topSearches.length?s.topSearches.map(t=>r`<div class="list-row"><span class="grow">${t.query}</span><span class="status">${t.occurrences}</span></div>`):r`<div class="list-row muted">Aucune recherche enregistrée</div>`}</div></div>
-    </div>`),es(e)};U.users=async(e,s)=>{let a={q:s.get("q")||"",role:s.get("role")||"",status:s.get("status")||"",sellerStatus:s.get("sellerStatus")||""},t=new URLSearchParams(Object.entries(a).filter(([,o])=>o)).toString(),n=await f("/api/admin/users"+(t?"?"+t:""));e.innerHTML=String(r`
+      <div><h2 class="section-title">Dernières commandes</h2>${ordersTable(s.recentOrders)}</div>
+      <div><h2 class="section-title">Recherches fréquentes</h2><div class="list">${s.topSearches.length ? s.topSearches.map((t) => html`<div class="list-row"><span class="grow">${t.query}</span><span class="status">${t.occurrences}</span></div>`) : html`<div class="list-row muted">Aucune recherche enregistrée</div>`}</div></div>
+    </div>`);
+    bindOrderRows(body);
+  };
+  RENDER2.users = async (body, query) => {
+    const f = { q: query.get("q") || "", role: query.get("role") || "", status: query.get("status") || "", sellerStatus: query.get("sellerStatus") || "" };
+    const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
+    const r = await get("/api/admin/users" + (qs ? "?" + qs : ""));
+    body.innerHTML = String(html`
     <form class="toolbar" id="uFilter" role="search">
-      <label class="sr-only" for="uq">Rechercher</label><input class="input" id="uq" name="q" type="search" placeholder="Nom, identifiant, e-mail, téléphone" value="${a.q}">
-      <select class="input" name="role" aria-label="Rôle"><option value="">Tous les rôles</option>${Object.entries(De).map(([o,l])=>r`<option value="${o}" ${a.role===o?w("selected"):""}>${l}</option>`)}</select>
-      <select class="input" name="status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(Je).map(([o,l])=>r`<option value="${o}" ${a.status===o?w("selected"):""}>${l}</option>`)}</select>
-      <select class="input" name="sellerStatus" aria-label="Statut vendeur"><option value="">Statut vendeur</option>${Object.entries(Xe).filter(([o])=>o!=="none").map(([o,l])=>r`<option value="${o}" ${a.sellerStatus===o?w("selected"):""}>${l}</option>`)}</select>
-      <button class="btn primary" type="submit">${u("search")} Filtrer</button>
+      <label class="sr-only" for="uq">Rechercher</label><input class="input" id="uq" name="q" type="search" placeholder="Nom, identifiant, e-mail, téléphone" value="${f.q}">
+      <select class="input" name="role" aria-label="Rôle"><option value="">Tous les rôles</option>${Object.entries(ROLE).map(([k, l]) => html`<option value="${k}" ${f.role === k ? raw("selected") : ""}>${l}</option>`)}</select>
+      <select class="input" name="status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(USTATUS).map(([k, l]) => html`<option value="${k}" ${f.status === k ? raw("selected") : ""}>${l}</option>`)}</select>
+      <select class="input" name="sellerStatus" aria-label="Statut vendeur"><option value="">Statut vendeur</option>${Object.entries(SELLER).filter(([k]) => k !== "none").map(([k, l]) => html`<option value="${k}" ${f.sellerStatus === k ? raw("selected") : ""}>${l}</option>`)}</select>
+      <button class="btn primary" type="submit">${ic("search")} Filtrer</button>
     </form>
-    <p class="small muted">${n.total} utilisateur(s)</p>
+    <p class="small muted">${r.total} utilisateur(s)</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>Utilisateur</th><th>Rôle</th><th>Statut</th><th>Vendeur</th><th>Commandes</th><th>Inscription</th></tr></thead><tbody>
-      ${n.users.map(o=>r`<tr class="clickable" data-user="${o.id}" tabindex="0"><td><strong>${o.username}</strong><div class="small muted">${o.email||""}${o.name?" · "+o.name:""}</div></td>
-        <td>${De[o.role]}</td><td><span class="status ${o.status}">${Je[o.status]}</span></td><td>${o.sellerStatus!=="none"?r`<span class="status ${o.sellerStatus}">${Xe[o.sellerStatus]}</span>`:"—"}</td>
-        <td>${o.orderCount}</td><td class="small">${P(o.createdAt,{time:!1})}</td></tr>`)}
-    </tbody></table></div>`),e.querySelector("#uFilter").addEventListener("submit",o=>{o.preventDefault();let l=_(o.currentTarget),i=new URLSearchParams({tab:"users",...Object.fromEntries(Object.entries(l).filter(([,c])=>c))});$("#/admin?"+i.toString())}),e.querySelectorAll("[data-user]").forEach(o=>{let l=()=>As(o.dataset.user,()=>U.users(e,s));o.addEventListener("click",l),o.addEventListener("keydown",i=>{i.key==="Enter"&&l()})})};async function As(e,s){let a;try{a=await f(`/api/admin/users/${e}`)}catch(i){b(i);return}let t=a.user,n=t.id===d.user.id,o=t.role==="admin",l=V(r`
-    <div class="row"><h2 class="grow-1">${t.username}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${u("x")}</button></div>
-    <p class="small muted">${t.name||""} · ${t.email||"sans e-mail"} · ${t.phone||"sans téléphone"}</p>
-    <div class="row"><span class="status">${De[t.role]}</span><span class="status ${t.status}">${Je[t.status]}</span>${t.sellerStatus!=="none"?r`<span class="status ${t.sellerStatus}">Vendeur : ${Xe[t.sellerStatus]}</span>`:""}${t.shopVerified?r`<span class="badge verified">Certifié</span>`:""}</div>
-    ${t.statusReason?r`<p class="small">Motif : ${t.statusReason}${t.suspendedUntil?" · jusqu’au "+P(t.suspendedUntil):""}</p>`:""}
-    ${t.shopName?r`<p class="small">Boutique : <strong>${t.shopName}</strong>${t.shopDescription?" – "+t.shopDescription:""}</p>`:""}
+      ${r.users.map((u) => html`<tr class="clickable" data-user="${u.id}" tabindex="0"><td><strong>${u.username}</strong><div class="small muted">${u.email || ""}${u.name ? " · " + u.name : ""}</div></td>
+        <td>${ROLE[u.role]}</td><td><span class="status ${u.status}">${USTATUS[u.status]}</span></td><td>${u.sellerStatus !== "none" ? html`<span class="status ${u.sellerStatus}">${SELLER[u.sellerStatus]}</span>` : "—"}</td>
+        <td>${u.orderCount}</td><td class="small">${fmtDate(u.createdAt, { time: false })}</td></tr>`)}
+    </tbody></table></div>`);
+    body.querySelector("#uFilter").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = formData(e.currentTarget);
+      const p = new URLSearchParams({ tab: "users", ...Object.fromEntries(Object.entries(d).filter(([, v]) => v)) });
+      go("#/admin?" + p.toString());
+    });
+    body.querySelectorAll("[data-user]").forEach((tr) => {
+      const open = () => userModal(tr.dataset.user, () => RENDER2.users(body, query));
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") open();
+      });
+    });
+  };
+  async function userModal(id, refresh) {
+    let d;
+    try {
+      d = await get(`/api/admin/users/${id}`);
+    } catch (e) {
+      toastError(e);
+      return;
+    }
+    const u = d.user;
+    const self = u.id === state.user.id;
+    const protectedAcc = u.role === "admin";
+    const m = openModal(html`
+    <div class="row"><h2 class="grow-1">${u.username}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${ic("x")}</button></div>
+    <p class="small muted">${u.name || ""} · ${u.email || "sans e-mail"} · ${u.phone || "sans téléphone"}</p>
+    <div class="row"><span class="status">${ROLE[u.role]}</span><span class="status ${u.status}">${USTATUS[u.status]}</span>${u.sellerStatus !== "none" ? html`<span class="status ${u.sellerStatus}">Vendeur : ${SELLER[u.sellerStatus]}</span>` : ""}${u.shopVerified ? html`<span class="badge verified">Certifié</span>` : ""}</div>
+    ${u.statusReason ? html`<p class="small">Motif : ${u.statusReason}${u.suspendedUntil ? " · jusqu’au " + fmtDate(u.suspendedUntil) : ""}</p>` : ""}
+    ${u.shopName ? html`<p class="small">Boutique : <strong>${u.shopName}</strong>${u.shopDescription ? " – " + u.shopDescription : ""}</p>` : ""}
     <div class="stats my-12">
-      <div class="stat"><div class="v">${a.activity.orders}</div><div class="k">Commandes</div></div>
-      <div class="stat"><div class="v">${k(a.activity.spent)}</div><div class="k">Dépensé</div></div>
-      <div class="stat"><div class="v">${a.activity.products}</div><div class="k">Produits</div></div>
-      <div class="stat"><div class="v">${a.activity.active_sessions}</div><div class="k">Sessions</div></div>
+      <div class="stat"><div class="v">${d.activity.orders}</div><div class="k">Commandes</div></div>
+      <div class="stat"><div class="v">${fcfa(d.activity.spent)}</div><div class="k">Dépensé</div></div>
+      <div class="stat"><div class="v">${d.activity.products}</div><div class="k">Produits</div></div>
+      <div class="stat"><div class="v">${d.activity.active_sessions}</div><div class="k">Sessions</div></div>
     </div>
-    <p class="small muted">Inscrit le ${P(t.createdAt)} · dernière connexion ${t.lastLoginAt?P(t.lastLoginAt):"jamais"}</p>
-    ${o||n?r`<p class="panel small">Les comptes administrateurs ne sont pas modifiables depuis l’interface (script <code>create-admin</code>).</p>`:r`
+    <p class="small muted">Inscrit le ${fmtDate(u.createdAt)} · dernière connexion ${u.lastLoginAt ? fmtDate(u.lastLoginAt) : "jamais"}</p>
+    ${protectedAcc || self ? html`<p class="panel small">Les comptes administrateurs ne sont pas modifiables depuis l’interface (script <code>create-admin</code>).</p>` : html`
       <h3 class="section-title">Actions</h3>
       <div class="row">
-        ${t.sellerStatus==="pending"?r`<button class="btn sm success" data-act="seller-approve">Approuver le vendeur</button><button class="btn sm" data-act="seller-reject">Refuser</button>`:""}
-        ${["rejected","revoked"].includes(t.sellerStatus)?r`<button class="btn sm" data-act="seller-approve">Rétablir vendeur</button>`:""}
-        ${t.role==="seller"?r`<button class="btn sm ${t.shopVerified?"":"success"}" data-act="${t.shopVerified?"unverify":"verify"}">${t.shopVerified?"Retirer la certification":"Certifier le vendeur"}</button><button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>`:""}
-        <button class="btn sm" data-act="message">${u("chat")} Écrire</button>
-        ${t.status!=="active"?r`<button class="btn sm success" data-act="activate">Réactiver</button>`:""}
-        ${t.status==="active"?r`<button class="btn sm" data-act="suspend">Suspendre</button>`:""}
-        ${t.status!=="banned"?r`<button class="btn sm danger" data-act="ban">Bannir</button>`:""}
+        ${u.sellerStatus === "pending" ? html`<button class="btn sm success" data-act="seller-approve">Approuver le vendeur</button><button class="btn sm" data-act="seller-reject">Refuser</button>` : ""}
+        ${["rejected", "revoked"].includes(u.sellerStatus) ? html`<button class="btn sm" data-act="seller-approve">Rétablir vendeur</button>` : ""}
+        ${u.role === "seller" ? html`<button class="btn sm ${u.shopVerified ? "" : "success"}" data-act="${u.shopVerified ? "unverify" : "verify"}">${u.shopVerified ? "Retirer la certification" : "Certifier le vendeur"}</button><button class="btn sm danger" data-act="seller-revoke">Retirer les droits vendeur</button>` : ""}
+        <button class="btn sm" data-act="message">${ic("chat")} Écrire</button>
+        ${u.status !== "active" ? html`<button class="btn sm success" data-act="activate">Réactiver</button>` : ""}
+        ${u.status === "active" ? html`<button class="btn sm" data-act="suspend">Suspendre</button>` : ""}
+        ${u.status !== "banned" ? html`<button class="btn sm danger" data-act="ban">Bannir</button>` : ""}
         <button class="btn sm" data-act="reset">Lien de réinitialisation</button>
-        <button class="btn sm danger" data-act="delete">${u("trash")} Supprimer</button>
+        <button class="btn sm danger" data-act="delete">${ic("trash")} Supprimer</button>
       </div>`}
-    ${a.orders.length?r`<h3 class="section-title">Commandes récentes</h3><div class="list">${a.orders.map(i=>r`<div class="list-row"><span class="grow">${i.reference}<span class="sub sub-line">${P(i.created_at)} · ${k(i.total)}</span></span><span class="status ${i.status}">${ve[i.status]}</span></div>`)}</div>`:""}
-    ${a.logs.length?r`<h3 class="section-title">Historique administratif</h3><div class="list">${a.logs.map(i=>r`<div class="list-row small"><span class="grow">${i.action}${i.details&&i.details.reason?" – "+i.details.reason:""}</span><span class="muted">${i.admin_username||""} · ${P(i.created_at)}</span></div>`)}</div>`:""}
-  `,{label:`Utilisateur ${t.username}`});l.el.querySelectorAll("[data-act]").forEach(i=>i.addEventListener("click",async()=>{let c=i.dataset.act;try{if(c==="message"){l.close(),Ls(t);return}if(c==="seller-approve")await B(`/api/admin/users/${e}/seller`,{action:"approve"});else if(c==="verify"||c==="unverify")await B(`/api/admin/users/${e}/verified`,{verified:c==="verify"});else if(c==="seller-reject"||c==="seller-revoke"){let p=await R({title:c==="seller-reject"?"Refuser la demande vendeur ?":"Retirer les droits vendeur ?",message:c==="seller-revoke"?"Ses produits seront masqués du catalogue.":"L’utilisateur sera notifié.",withReason:!0,confirmLabel:"Confirmer",danger:!0});if(!p)return;await B(`/api/admin/users/${e}/seller`,{action:c==="seller-reject"?"reject":"revoke",reason:p.reason})}else if(c==="activate")await B(`/api/admin/users/${e}/status`,{status:"active"});else if(c==="suspend"||c==="ban"){let p=await R({title:c==="ban"?`Bannir ${t.username} ?`:`Suspendre ${t.username} ?`,message:c==="ban"?"Le compte sera déconnecté et ne pourra plus se connecter. Ses produits seront masqués.":"Le compte sera déconnecté immédiatement. La suspension dure 7 jours (modifiable en réactivant).",withReason:!0,confirmLabel:c==="ban"?"Bannir":"Suspendre",danger:!0});if(!p)return;await B(`/api/admin/users/${e}/status`,c==="ban"?{status:"banned",reason:p.reason}:{status:"suspended",reason:p.reason,days:7})}else if(c==="reset"){let p=await q(`/api/admin/users/${e}/reset-link`);l.close();let g=V(r`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${p.expiresInHours} h, utilisable une seule fois (lien Supabase). Transmettez-le uniquement à ${t.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
-          <div class="field"><label for="rl">Lien</label><input id="rl" readonly value="${p.resetUrl}"></div>
-          <div class="modal-actions"><button class="btn" data-close>Fermer</button><button class="btn primary" type="button" id="copyRl">Copier</button></div>`,{label:"Lien de réinitialisation"});g.el.querySelector("#copyRl").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(p.resetUrl),m("Lien copié")}catch{g.el.querySelector("#rl").select()}});return}else if(c==="delete"){let p=await R({title:`Supprimer le compte ${t.username} ?`,message:"Les données personnelles seront effacées définitivement. Les commandes sont conservées de façon anonyme.",typeToConfirm:t.username,confirmLabel:"Supprimer définitivement",danger:!0});if(!p)return;await D(`/api/admin/users/${e}`,{confirm:p.typed})}m("Action enregistrée"),l.close(),s()}catch(p){b(p)}}))}U.products=async(e,s)=>{let a=s.get("status")||"",t=s.get("q")||"",n=await f(`/api/admin/products?limit=200${a?"&status="+a:""}${t?"&q="+encodeURIComponent(t):""}`);e.innerHTML=String(r`
-    <form class="toolbar" id="pFilter" role="search"><label class="sr-only" for="pq">Rechercher</label><input class="input" id="pq" name="q" type="search" placeholder="Titre ou marque" value="${t}">
-      <select class="input" name="status" aria-label="Statut"><option value="">Tous</option>${Object.entries(Gt).map(([i,c])=>r`<option value="${i}" ${a===i?w("selected"):""}>${c}</option>`)}</select>
-      <button class="btn" type="submit">Filtrer</button><button class="btn primary" type="button" id="newP">${u("plus")} Produit plateforme</button></form>
-    <p class="small muted">${n.total} produit(s)</p>
+    ${d.orders.length ? html`<h3 class="section-title">Commandes récentes</h3><div class="list">${d.orders.map((o) => html`<div class="list-row"><span class="grow">${o.reference}<span class="sub sub-line">${fmtDate(o.created_at)} · ${fcfa(o.total)}</span></span><span class="status ${o.status}">${OSTATUS[o.status]}</span></div>`)}</div>` : ""}
+    ${d.logs.length ? html`<h3 class="section-title">Historique administratif</h3><div class="list">${d.logs.map((l) => html`<div class="list-row small"><span class="grow">${l.action}${l.details && l.details.reason ? " – " + l.details.reason : ""}</span><span class="muted">${l.admin_username || ""} · ${fmtDate(l.created_at)}</span></div>`)}</div>` : ""}
+  `, { label: `Utilisateur ${u.username}` });
+    m.el.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", async () => {
+      const act = b.dataset.act;
+      try {
+        if (act === "message") {
+          m.close();
+          writeToUser(u);
+          return;
+        }
+        if (act === "seller-approve") await patch(`/api/admin/users/${id}/seller`, { action: "approve" });
+        else if (act === "verify" || act === "unverify") await patch(`/api/admin/users/${id}/verified`, { verified: act === "verify" });
+        else if (act === "seller-reject" || act === "seller-revoke") {
+          const c = await confirmDialog({ title: act === "seller-reject" ? "Refuser la demande vendeur ?" : "Retirer les droits vendeur ?", message: act === "seller-revoke" ? "Ses produits seront masqués du catalogue." : "L’utilisateur sera notifié.", withReason: true, confirmLabel: "Confirmer", danger: true });
+          if (!c) return;
+          await patch(`/api/admin/users/${id}/seller`, { action: act === "seller-reject" ? "reject" : "revoke", reason: c.reason });
+        } else if (act === "activate") await patch(`/api/admin/users/${id}/status`, { status: "active" });
+        else if (act === "suspend" || act === "ban") {
+          const c = await confirmDialog({ title: act === "ban" ? `Bannir ${u.username} ?` : `Suspendre ${u.username} ?`, message: act === "ban" ? "Le compte sera déconnecté et ne pourra plus se connecter. Ses produits seront masqués." : "Le compte sera déconnecté immédiatement. La suspension dure 7 jours (modifiable en réactivant).", withReason: true, confirmLabel: act === "ban" ? "Bannir" : "Suspendre", danger: true });
+          if (!c) return;
+          await patch(`/api/admin/users/${id}/status`, act === "ban" ? { status: "banned", reason: c.reason } : { status: "suspended", reason: c.reason, days: 7 });
+        } else if (act === "reset") {
+          const r = await post(`/api/admin/users/${id}/reset-link`);
+          m.close();
+          const mm = openModal(html`<h2>Lien de réinitialisation</h2><p class="muted">Valable ${r.expiresInHours} h, utilisable une seule fois (lien Supabase). Transmettez-le uniquement à ${u.username} (WhatsApp, e-mail). Il ne sera plus affiché.</p>
+          <div class="field"><label for="rl">Lien</label><input id="rl" readonly value="${r.resetUrl}"></div>
+          <div class="modal-actions"><button class="btn" data-close>Fermer</button><button class="btn primary" type="button" id="copyRl">Copier</button></div>`, { label: "Lien de réinitialisation" });
+          mm.el.querySelector("#copyRl").addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(r.resetUrl);
+              toast("Lien copié");
+            } catch {
+              mm.el.querySelector("#rl").select();
+            }
+          });
+          return;
+        } else if (act === "delete") {
+          const c = await confirmDialog({ title: `Supprimer le compte ${u.username} ?`, message: "Les données personnelles seront effacées définitivement. Les commandes sont conservées de façon anonyme.", typeToConfirm: u.username, confirmLabel: "Supprimer définitivement", danger: true });
+          if (!c) return;
+          await del(`/api/admin/users/${id}`, { confirm: c.typed });
+        }
+        toast("Action enregistrée");
+        m.close();
+        refresh();
+      } catch (e) {
+        toastError(e);
+      }
+    }));
+  }
+  RENDER2.products = async (body, query) => {
+    const status = query.get("status") || "";
+    const q = query.get("q") || "";
+    const r = await get(`/api/admin/products?limit=200${status ? "&status=" + status : ""}${q ? "&q=" + encodeURIComponent(q) : ""}`);
+    body.innerHTML = String(html`
+    <form class="toolbar" id="pFilter" role="search"><label class="sr-only" for="pq">Rechercher</label><input class="input" id="pq" name="q" type="search" placeholder="Titre ou marque" value="${q}">
+      <select class="input" name="status" aria-label="Statut"><option value="">Tous</option>${Object.entries(PSTATUS).map(([k, l]) => html`<option value="${k}" ${status === k ? raw("selected") : ""}>${l}</option>`)}</select>
+      <button class="btn" type="submit">Filtrer</button><button class="btn primary" type="button" id="newP">${ic("plus")} Produit plateforme</button></form>
+    <p class="small muted">${r.total} produit(s)</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>Produit</th><th>Vendeur</th><th>Prix</th><th>Stock</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
-    ${n.products.map(i=>r`<tr><td><div class="row nowrap">${I(i.image_url)?r`<img src="${I(i.image_url)}" alt="" width="40" height="40" class="mini-thumb" loading="lazy" decoding="async">`:""}<strong>${i.title}</strong></div></td>
-      <td class="small">${i.seller?i.seller.shopName:"Azriel Paradise"}</td><td>${k(i.price)}</td><td>${i.stock}</td><td><span class="status ${i.status}">${Gt[i.status]}</span></td>
+    ${r.products.map((p) => html`<tr><td><div class="row nowrap">${safeImg2(p.image_url) ? html`<img src="${safeImg2(p.image_url)}" alt="" width="40" height="40" class="mini-thumb" loading="lazy" decoding="async">` : ""}<strong>${p.title}</strong></div></td>
+      <td class="small">${p.seller ? p.seller.shopName : "Azriel Paradise"}</td><td>${fcfa(p.price)}</td><td>${p.stock}</td><td><span class="status ${p.status}">${PSTATUS[p.status]}</span></td>
       <td><div class="row nowrap">
-        <button class="btn sm" data-edit="${i.id}" aria-label="Modifier ${i.title}">${u("edit")}</button>
-        ${i.status!=="active"&&i.status!=="removed"?r`<button class="btn sm" data-st="active" data-id="${i.id}">Publier</button>`:""}
-        ${i.status==="active"?r`<button class="btn sm" data-st="hidden" data-id="${i.id}">Masquer</button>`:""}
-        ${i.status!=="blocked"&&i.status!=="removed"?r`<button class="btn sm danger" data-st="blocked" data-id="${i.id}">Bloquer</button>`:""}
-        <button class="btn sm danger" data-delp="${i.id}" aria-label="Supprimer ${i.title}">${u("trash")}</button></div></td></tr>`)}
-    </tbody></table></div>`);let o=()=>U.products(e,s);e.querySelector("#pFilter").addEventListener("submit",i=>{i.preventDefault();let c=_(i.currentTarget);$("#/admin?"+new URLSearchParams({tab:"products",...Object.fromEntries(Object.entries(c).filter(([,p])=>p))}))});let l=new Map(n.products.map(i=>[String(i.id),i]));e.querySelector("#newP").addEventListener("click",()=>Yt(null,o)),e.querySelectorAll("[data-edit]").forEach(i=>i.addEventListener("click",()=>Yt(l.get(i.dataset.edit),o))),e.querySelectorAll("[data-st]").forEach(i=>i.addEventListener("click",async()=>{let c;if(i.dataset.st==="blocked"){let p=await R({title:"Bloquer ce produit ?",message:"Il sera retiré du catalogue et le vendeur ne pourra pas le republier.",withReason:!0,confirmLabel:"Bloquer",danger:!0});if(!p)return;c=p.reason}y(i,async()=>{try{await B(`/api/admin/products/${i.dataset.id}/status`,{status:i.dataset.st,reason:c}),m("Statut modifié"),o()}catch(p){b(p)}})})),e.querySelectorAll("[data-delp]").forEach(i=>i.addEventListener("click",async()=>{await R({title:"Supprimer ce produit ?",message:"Suppression définitive s’il n’a jamais été commandé ; sinon il est retiré du catalogue et conservé dans l’historique des commandes.",confirmLabel:"Supprimer",danger:!0})&&y(i,async()=>{try{let p=await D(`/api/admin/products/${i.dataset.delp}`,{confirm:!0});m(p.message),o()}catch(p){b(p)}})}))};async function Yt(e,s){let a=await ee(),t=!e;e=e||{subcategory:"ordinary",stock:0};let n=V(r`<h2>${t?"Nouveau produit (plateforme)":"Modifier le produit"}</h2><form novalidate>
-    <div class="field"><label for="apTitle">Titre</label><input id="apTitle" name="title" required value="${e.title||""}"></div>
+        <button class="btn sm" data-edit="${p.id}" aria-label="Modifier ${p.title}">${ic("edit")}</button>
+        ${p.status !== "active" && p.status !== "removed" ? html`<button class="btn sm" data-st="active" data-id="${p.id}">Publier</button>` : ""}
+        ${p.status === "active" ? html`<button class="btn sm" data-st="hidden" data-id="${p.id}">Masquer</button>` : ""}
+        ${p.status !== "blocked" && p.status !== "removed" ? html`<button class="btn sm danger" data-st="blocked" data-id="${p.id}">Bloquer</button>` : ""}
+        <button class="btn sm danger" data-delp="${p.id}" aria-label="Supprimer ${p.title}">${ic("trash")}</button></div></td></tr>`)}
+    </tbody></table></div>`);
+    const refresh = () => RENDER2.products(body, query);
+    body.querySelector("#pFilter").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = formData(e.currentTarget);
+      go("#/admin?" + new URLSearchParams({ tab: "products", ...Object.fromEntries(Object.entries(d).filter(([, v]) => v)) }));
+    });
+    const byId = new Map(r.products.map((p) => [String(p.id), p]));
+    body.querySelector("#newP").addEventListener("click", () => productModal(null, refresh));
+    body.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => productModal(byId.get(b.dataset.edit), refresh)));
+    body.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", async () => {
+      let reason;
+      if (b.dataset.st === "blocked") {
+        const c = await confirmDialog({ title: "Bloquer ce produit ?", message: "Il sera retiré du catalogue et le vendeur ne pourra pas le republier.", withReason: true, confirmLabel: "Bloquer", danger: true });
+        if (!c) return;
+        reason = c.reason;
+      }
+      busy(b, async () => {
+        try {
+          await patch(`/api/admin/products/${b.dataset.id}/status`, { status: b.dataset.st, reason });
+          toast("Statut modifié");
+          refresh();
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    }));
+    body.querySelectorAll("[data-delp]").forEach((b) => b.addEventListener("click", async () => {
+      const c = await confirmDialog({ title: "Supprimer ce produit ?", message: "Suppression définitive s’il n’a jamais été commandé ; sinon il est retiré du catalogue et conservé dans l’historique des commandes.", confirmLabel: "Supprimer", danger: true });
+      if (c) busy(b, async () => {
+        try {
+          const r2 = await del(`/api/admin/products/${b.dataset.delp}`, { confirm: true });
+          toast(r2.message);
+          refresh();
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    }));
+  };
+  async function productModal(p, refresh) {
+    const cats = await loadCategories();
+    const isNew = !p;
+    p = p || { subcategory: "ordinary", stock: 0 };
+    const m = openModal(html`<h2>${isNew ? "Nouveau produit (plateforme)" : "Modifier le produit"}</h2><form novalidate>
+    <div class="field"><label for="apTitle">Titre</label><input id="apTitle" name="title" required value="${p.title || ""}"></div>
     <div class="form-grid two">
-      <div class="field"><label for="apCat">Catégorie</label><select id="apCat" name="category">${a.map(l=>r`<option value="${l.slug}" ${e.category===l.slug?w("selected"):""}>${l.name}</option>`)}</select></div>
-      <div class="field"><label for="apSub">Type</label><select id="apSub" name="subcategory">${[["ordinary","Ordinaire"],["phone","Téléphone"],["computer","Ordinateur"],["restricted","Sensible"]].map(([l,i])=>r`<option value="${l}" ${e.subcategory===l?w("selected"):""}>${i}</option>`)}</select></div>
-      <div class="field"><label for="apPrice">Prix (FCFA)</label><input id="apPrice" name="price" type="number" min="100" required value="${e.price||""}"></div>
-      <div class="field"><label for="apStock">Stock</label><input id="apStock" name="stock" type="number" min="0" required value="${e.stock??0}"></div>
-      <div class="field"><label for="apOld">Ancien prix</label><input id="apOld" name="old_price" type="number" min="100" value="${e.old_price||""}"></div>
-      <div class="field"><label for="apBrand">Marque</label><input id="apBrand" name="brand" value="${e.brand||""}"></div>
+      <div class="field"><label for="apCat">Catégorie</label><select id="apCat" name="category">${cats.map((c) => html`<option value="${c.slug}" ${p.category === c.slug ? raw("selected") : ""}>${c.name}</option>`)}</select></div>
+      <div class="field"><label for="apSub">Type</label><select id="apSub" name="subcategory">${[["ordinary", "Ordinaire"], ["phone", "Téléphone"], ["computer", "Ordinateur"], ["restricted", "Sensible"]].map(([v, l]) => html`<option value="${v}" ${p.subcategory === v ? raw("selected") : ""}>${l}</option>`)}</select></div>
+      <div class="field"><label for="apPrice">Prix (FCFA)</label><input id="apPrice" name="price" type="number" min="100" required value="${p.price || ""}"></div>
+      <div class="field"><label for="apStock">Stock</label><input id="apStock" name="stock" type="number" min="0" required value="${p.stock ?? 0}"></div>
+      <div class="field"><label for="apOld">Ancien prix</label><input id="apOld" name="old_price" type="number" min="100" value="${p.old_price || ""}"></div>
+      <div class="field"><label for="apBrand">Marque</label><input id="apBrand" name="brand" value="${p.brand || ""}"></div>
     </div>
-    <div class="field"><label for="apImg">URL de l’image</label><input id="apImg" name="image_url" type="url" value="${e.seller_id?"":e.image_url||""}" ${e.seller_id?w('disabled placeholder="Photos gérées par le vendeur"'):""}></div>
-    <div class="field"><label for="apDesc">Description</label><textarea id="apDesc" name="description">${e.description||""}</textarea></div>
-    <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`,{label:"Produit"}),o=n.el.querySelector("form");o.addEventListener("submit",l=>{l.preventDefault(),y(o.querySelector("[type=submit]"),async()=>{F(o);let i=_(o),c={title:i.title,category:i.category,subcategory:i.subcategory,price:Number(i.price),stock:Number(i.stock),brand:i.brand||void 0,description:i.description||void 0,old_price:i.old_price?Number(i.old_price):void 0};i.image_url&&(c.image_url=i.image_url);try{t?await q("/api/admin/products",c):await B(`/api/admin/products/${e.id}`,c),n.close(),m("Produit enregistré"),s()}catch(p){N(o,p)}})})}function Xt(e){return e.length?r`<div class="table-wrap"><table class="data"><thead><tr><th>Référence</th><th>Client</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead><tbody>
-    ${e.map(s=>r`<tr class="clickable" data-order="${s.id}" tabindex="0"><td><strong>${s.reference}</strong></td><td class="small">${s.customer_name}${s.username?r`<div class="muted">@${s.username}</div>`:""}</td>
-      <td>${k(s.total)}</td><td><span class="status ${s.status}">${ve[s.status]}</span></td><td class="small">${P(s.created_at)}</td></tr>`)}</tbody></table></div>`:r`<div class="list"><div class="list-row muted">Aucune commande</div></div>`}var et=()=>{};function es(e){e.querySelectorAll("[data-order]").forEach(s=>{let a=()=>ks(Number(s.dataset.order));s.addEventListener("click",a),s.addEventListener("keydown",t=>{t.key==="Enter"&&a()})})}U.orders=async(e,s)=>{let a=s.get("status")||"",t=s.get("q")||"",n=await f(`/api/admin/orders?limit=200${a?"&status="+a:""}${t?"&q="+encodeURIComponent(t):""}`);e.innerHTML=String(r`<form class="toolbar" id="oFilter" role="search"><label class="sr-only" for="oq">Rechercher</label><input class="input" id="oq" name="q" type="search" placeholder="Référence, client, téléphone" value="${t}">
-    <select class="input" name="status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(ve).map(([o,l])=>r`<option value="${o}" ${a===o?w("selected"):""}>${l}</option>`)}</select>
-    <button class="btn" type="submit">Filtrer</button></form><p class="small muted">${n.total} commande(s)</p>${Xt(n.orders)}`),e.querySelector("#oFilter").addEventListener("submit",o=>{o.preventDefault();let l=_(o.currentTarget);$("#/admin?"+new URLSearchParams({tab:"orders",...Object.fromEntries(Object.entries(l).filter(([,i])=>i))}))}),et=()=>U.orders(e,s),es(e)};async function ks(e){let s;try{s=(await f(`/api/admin/orders/${e}`)).order}catch(o){b(o);return}let a=qs[s.status]||[],t=V(r`
-    <div class="row"><h2 class="grow-1">${s.reference}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${u("x")}</button></div>
-    <div class="row"><span class="status ${s.status}">${ve[s.status]}</span><span class="status ${s.payment_status}">Paiement : ${s.payment_status}</span></div>
-    <p class="small">${s.customer_name} · ${s.customer_phone}${s.delivery_address?" · "+s.delivery_address:""}${s.customer?r`<br>Compte : @${s.customer.username}`:""}</p>
-    ${s.items.map(o=>r`<div class="summary-row small"><span>${o.title} × ${o.quantity}</span><span>${k(o.unit_price*o.quantity)}</span></div>`)}
-    <div class="summary-row small"><span>Livraison (${s.delivery_mode})</span><span>${k(s.shipping_fee)}</span></div>
-    <div class="summary-row total"><span>Total</span><span>${k(s.total)}</span></div>
-    ${s.notes?r`<p class="small">Remarque : ${s.notes}</p>`:""}
-    ${s.payments.length?r`<h3 class="section-title">Paiements</h3>${s.payments.map(o=>r`<div class="summary-row small"><span>${o.provider}${o.provider_ref?" · "+o.provider_ref:""}</span><span class="status ${o.status}">${o.status}</span></div>`)}`:""}
-    <h3 class="section-title">Historique</h3><ol class="timeline">${s.history.map(o=>r`<li><strong>${ve[o.to_status]}</strong><div class="small muted">${P(o.created_at)} · ${o.source}${o.changed_by_username?" (@"+o.changed_by_username+")":""}${o.note?" · "+o.note:""}</div></li>`)}</ol>
-    ${s.status==="pending_payment"?r`<form class="panel" id="payForm"><p class="small"><strong>Paiement Wave manuel :</strong> vérifiez d’abord dans votre compte Wave Business que ${k(s.total)} ont bien été reçus.</p>
+    <div class="field"><label for="apImg">URL de l’image</label><input id="apImg" name="image_url" type="url" value="${p.seller_id ? "" : p.image_url || ""}" ${p.seller_id ? raw('disabled placeholder="Photos gérées par le vendeur"') : ""}></div>
+    <div class="field"><label for="apDesc">Description</label><textarea id="apDesc" name="description">${p.description || ""}</textarea></div>
+    <div class="modal-actions"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`, { label: "Produit" });
+    const f = m.el.querySelector("form");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(f.querySelector("[type=submit]"), async () => {
+        clearErrors(f);
+        const d = formData(f);
+        const b = { title: d.title, category: d.category, subcategory: d.subcategory, price: Number(d.price), stock: Number(d.stock), brand: d.brand || void 0, description: d.description || void 0, old_price: d.old_price ? Number(d.old_price) : void 0 };
+        if (d.image_url) b.image_url = d.image_url;
+        try {
+          if (isNew) await post("/api/admin/products", b);
+          else await patch(`/api/admin/products/${p.id}`, b);
+          m.close();
+          toast("Produit enregistré");
+          refresh();
+        } catch (err) {
+          showErrors(f, err);
+        }
+      });
+    });
+  }
+  function ordersTable(orders2) {
+    if (!orders2.length) return html`<div class="list"><div class="list-row muted">Aucune commande</div></div>`;
+    return html`<div class="table-wrap"><table class="data"><thead><tr><th>Référence</th><th>Client</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead><tbody>
+    ${orders2.map((o) => html`<tr class="clickable" data-order="${o.id}" tabindex="0"><td><strong>${o.reference}</strong></td><td class="small">${o.customer_name}${o.username ? html`<div class="muted">@${o.username}</div>` : ""}</td>
+      <td>${fcfa(o.total)}</td><td><span class="status ${o.status}">${OSTATUS[o.status]}</span></td><td class="small">${fmtDate(o.created_at)}</td></tr>`)}</tbody></table></div>`;
+  }
+  var ordersRefresh = () => {
+  };
+  function bindOrderRows(root) {
+    root.querySelectorAll("[data-order]").forEach((tr) => {
+      const open = () => orderModal(Number(tr.dataset.order));
+      tr.addEventListener("click", open);
+      tr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") open();
+      });
+    });
+  }
+  RENDER2.orders = async (body, query) => {
+    const status = query.get("status") || "";
+    const q = query.get("q") || "";
+    const r = await get(`/api/admin/orders?limit=200${status ? "&status=" + status : ""}${q ? "&q=" + encodeURIComponent(q) : ""}`);
+    body.innerHTML = String(html`<form class="toolbar" id="oFilter" role="search"><label class="sr-only" for="oq">Rechercher</label><input class="input" id="oq" name="q" type="search" placeholder="Référence, client, téléphone" value="${q}">
+    <select class="input" name="status" aria-label="Statut"><option value="">Tous les statuts</option>${Object.entries(OSTATUS).map(([k, l]) => html`<option value="${k}" ${status === k ? raw("selected") : ""}>${l}</option>`)}</select>
+    <button class="btn" type="submit">Filtrer</button></form><p class="small muted">${r.total} commande(s)</p>${ordersTable(r.orders)}`);
+    body.querySelector("#oFilter").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = formData(e.currentTarget);
+      go("#/admin?" + new URLSearchParams({ tab: "orders", ...Object.fromEntries(Object.entries(d).filter(([, v]) => v)) }));
+    });
+    ordersRefresh = () => RENDER2.orders(body, query);
+    bindOrderRows(body);
+  };
+  async function orderModal(id) {
+    let o;
+    try {
+      o = (await get(`/api/admin/orders/${id}`)).order;
+    } catch (e) {
+      toastError(e);
+      return;
+    }
+    const next = NEXT[o.status] || [];
+    const m = openModal(html`
+    <div class="row"><h2 class="grow-1">${o.reference}</h2><button class="remove-x" type="button" data-close aria-label="Fermer">${ic("x")}</button></div>
+    <div class="row"><span class="status ${o.status}">${OSTATUS[o.status]}</span><span class="status ${o.payment_status}">Paiement : ${o.payment_status}</span></div>
+    <p class="small">${o.customer_name} · ${o.customer_phone}${o.delivery_address ? " · " + o.delivery_address : ""}${o.customer ? html`<br>Compte : @${o.customer.username}` : ""}</p>
+    ${o.items.map((i) => html`<div class="summary-row small"><span>${i.title} × ${i.quantity}</span><span>${fcfa(i.unit_price * i.quantity)}</span></div>`)}
+    <div class="summary-row small"><span>Livraison (${o.delivery_mode})</span><span>${fcfa(o.shipping_fee)}</span></div>
+    <div class="summary-row total"><span>Total</span><span>${fcfa(o.total)}</span></div>
+    ${o.notes ? html`<p class="small">Remarque : ${o.notes}</p>` : ""}
+    ${o.payments.length ? html`<h3 class="section-title">Paiements</h3>${o.payments.map((p) => html`<div class="summary-row small"><span>${p.provider}${p.provider_ref ? " · " + p.provider_ref : ""}</span><span class="status ${p.status}">${p.status}</span></div>`)}` : ""}
+    <h3 class="section-title">Historique</h3><ol class="timeline">${o.history.map((h) => html`<li><strong>${OSTATUS[h.to_status]}</strong><div class="small muted">${fmtDate(h.created_at)} · ${h.source}${h.changed_by_username ? " (@" + h.changed_by_username + ")" : ""}${h.note ? " · " + h.note : ""}</div></li>`)}</ol>
+    ${o.status === "pending_payment" ? html`<form class="panel" id="payForm"><p class="small"><strong>Paiement Wave manuel :</strong> vérifiez d’abord dans votre compte Wave Business que ${fcfa(o.total)} ont bien été reçus.</p>
       <div class="field"><label for="wref">Référence de la transaction Wave (recommandé)</label><input id="wref" name="reference" maxlength="100"></div>
-      <button class="btn success block" type="submit">Confirmer le paiement reçu</button></form>`:""}
-    ${a.length?r`<div class="modal-actions">${a.map(o=>r`<button class="btn ${o==="cancelled"?"danger":"primary"}" type="button" data-to="${o}">${o==="cancelled"?"Annuler la commande":"Passer à « "+ve[o]+" »"}</button>`)}</div>`:""}
-  `,{label:`Commande ${s.reference}`}),n=t.el.querySelector("#payForm");n&&n.addEventListener("submit",async o=>{if(o.preventDefault(),!!await R({title:"Confirmer le paiement ?",message:`Vous attestez avoir reçu ${k(s.total)} sur Wave pour ${s.reference}. Action journalisée.`,confirmLabel:"Confirmer"}))try{await q(`/api/admin/orders/${e}/confirm-payment`,_(n)),m("Paiement confirmé"),t.close(),et()}catch(i){b(i)}}),t.el.querySelectorAll("[data-to]").forEach(o=>o.addEventListener("click",async()=>{let l=o.dataset.to,i;if(l==="cancelled"){let c=await R({title:"Annuler la commande ?",message:"Les articles seront remis en stock. Le client sera notifié.",withReason:!0,reasonLabel:"Motif (communiqué au client)",confirmLabel:"Annuler la commande",danger:!0});if(!c)return;i=c.reason}y(o,async()=>{try{await B(`/api/admin/orders/${e}/status`,{status:l,note:i}),m("Statut mis à jour"),t.close(),et()}catch(c){b(c)}})}))}U.categories=async e=>{let{categories:s}=await f("/api/admin/categories");e.innerHTML=String(r`<form class="toolbar" id="catForm" novalidate>
+      <button class="btn success block" type="submit">Confirmer le paiement reçu</button></form>` : ""}
+    ${next.length ? html`<div class="modal-actions">${next.map((s) => html`<button class="btn ${s === "cancelled" ? "danger" : "primary"}" type="button" data-to="${s}">${s === "cancelled" ? "Annuler la commande" : "Passer à « " + OSTATUS[s] + " »"}</button>`)}</div>` : ""}
+  `, { label: `Commande ${o.reference}` });
+    const pf = m.el.querySelector("#payForm");
+    if (pf) pf.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const c = await confirmDialog({ title: "Confirmer le paiement ?", message: `Vous attestez avoir reçu ${fcfa(o.total)} sur Wave pour ${o.reference}. Action journalisée.`, confirmLabel: "Confirmer" });
+      if (!c) return;
+      try {
+        await post(`/api/admin/orders/${id}/confirm-payment`, formData(pf));
+        toast("Paiement confirmé");
+        m.close();
+        ordersRefresh();
+      } catch (err) {
+        toastError(err);
+      }
+    });
+    m.el.querySelectorAll("[data-to]").forEach((b) => b.addEventListener("click", async () => {
+      const to = b.dataset.to;
+      let note;
+      if (to === "cancelled") {
+        const c = await confirmDialog({ title: "Annuler la commande ?", message: "Les articles seront remis en stock. Le client sera notifié.", withReason: true, reasonLabel: "Motif (communiqué au client)", confirmLabel: "Annuler la commande", danger: true });
+        if (!c) return;
+        note = c.reason;
+      }
+      busy(b, async () => {
+        try {
+          await patch(`/api/admin/orders/${id}/status`, { status: to, note });
+          toast("Statut mis à jour");
+          m.close();
+          ordersRefresh();
+        } catch (e) {
+          toastError(e);
+        }
+      });
+    }));
+  }
+  RENDER2.categories = async (body) => {
+    const { categories } = await get("/api/admin/categories");
+    body.innerHTML = String(html`<form class="toolbar" id="catForm" novalidate>
       <div class="field toolbar-field"><label class="sr-only" for="cName">Nom</label><input class="input" id="cName" name="name" placeholder="Nom (ex. Accessoires)" required></div>
       <div class="field toolbar-field"><label class="sr-only" for="cSlug">Identifiant</label><input class="input" id="cSlug" name="slug" placeholder="identifiant (ex. accessoires)" required pattern="[a-z0-9-]+"></div>
-      <button class="btn primary" type="submit">${u("plus")} Ajouter</button></form>
-    <div class="list">${s.map(t=>r`<div class="list-row"><span class="grow"><span class="title">${t.name}</span><span class="sub sub-line">${t.slug} · ${t.product_count} produit(s) publiés</span></span>
-      <span class="status ${t.active?"active":"cancelled"}">${t.active?"Active":"Désactivée"}</span>
-      <button class="btn sm" type="button" data-cat="${t.id}" data-active="${t.active}">${t.active?"Désactiver":"Activer"}</button></div>`)}</div>`);let a=e.querySelector("#catForm");a.addEventListener("submit",t=>{t.preventDefault(),y(a.querySelector("[type=submit]"),async()=>{F(a);try{await q("/api/admin/categories",_(a)),d.categories=[],m("Catégorie ajoutée"),U.categories(e)}catch(n){N(a,n)}})}),e.querySelectorAll("[data-cat]").forEach(t=>t.addEventListener("click",()=>y(t,async()=>{try{await B(`/api/admin/categories/${t.dataset.cat}`,{active:t.dataset.active!=="1"}),d.categories=[],m("Catégorie mise à jour"),U.categories(e)}catch(n){b(n)}})))};U.reports=async e=>{let{reports:s}=await f("/api/admin/reports"),a={bug:"Technique",order:"Commande",payment:"Paiement",account:"Compte",seller:"Vendeur",other:"Autre"};e.innerHTML=s.length?String(r`<div class="stack">${s.map(t=>r`<div class="card">
-      <div class="row"><span class="status ${t.status}">${t.status==="open"?"Ouvert":"Traité"}</span><strong>${a[t.category]}</strong><span class="spacer"></span><span class="small muted">@${t.username||"supprimé"} · ${P(t.created_at)}</span></div>
-      <p>${t.message}</p>${t.page?r`<p class="small muted">Page : ${t.page}</p>`:""}${t.admin_note?r`<p class="small">Réponse : ${t.admin_note}</p>`:""}
-      ${t.status==="open"?r`<button class="btn sm success" type="button" data-resolve="${t.id}">Marquer comme traité</button>`:""}</div>`)}</div>`):String(S({iconName:"flag",title:"Aucun signalement",text:"Les problèmes signalés par les utilisateurs apparaîtront ici."})),e.querySelectorAll("[data-resolve]").forEach(t=>t.addEventListener("click",async()=>{let n=await R({title:"Clore ce signalement ?",message:"L’utilisateur recevra une notification avec votre réponse.",withReason:!0,reasonLabel:"Réponse",confirmLabel:"Clore"});if(n)try{await B(`/api/admin/reports/${t.dataset.resolve}`,{status:"resolved",note:n.reason}),m("Signalement traité"),U.reports(e)}catch(o){b(o)}}))};U.payments=async e=>{let{payments:s}=await f("/api/admin/payments");e.innerHTML=s.length?String(r`<div class="table-wrap"><table class="data"><thead><tr><th>Commande</th><th>Moyen</th><th>Référence</th><th>Montant</th><th>Statut</th><th>Confirmé par</th><th>Date</th></tr></thead><tbody>
-    ${s.map(a=>r`<tr><td>${a.reference}</td><td>${a.provider==="wave_manual"?"Wave (manuel)":"Wave (API)"}</td><td class="small">${a.provider_ref||"—"}</td><td>${k(a.amount)}</td><td><span class="status ${a.status}">${a.status}</span></td><td class="small">${a.confirmed_by_username?"@"+a.confirmed_by_username:a.provider==="wave"?"Webhook Wave":"—"}</td><td class="small">${P(a.updated_at)}</td></tr>`)}
-    </tbody></table></div>`):String(S({iconName:"card",title:"Aucun paiement",text:"Les paiements confirmés (webhook Wave ou confirmation manuelle) apparaîtront ici."}))};U.logs=async e=>{let{logs:s}=await f("/api/admin/logs?limit=200");e.innerHTML=s.length?String(r`<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Administrateur</th><th>Action</th><th>Cible</th><th>Détails</th></tr></thead><tbody>
-    ${s.map(a=>r`<tr><td class="small">${P(a.created_at)}</td><td>@${a.admin_username||"—"}</td><td>${a.action}</td><td class="small">${a.target_type||""} ${a.target_id||""}</td><td class="small">${a.details?Object.entries(a.details).filter(([,t])=>t!==null).map(([t,n])=>`${t} : ${Array.isArray(n)?n.join(", "):n}`).join(" · "):""}</td></tr>`)}
-    </tbody></table></div>`):String(S({iconName:"file",title:"Journal vide",text:"Chaque action administrative sera tracée ici."}))};var ts=r`<p class="small muted">Document de base à faire valider par un professionnel du droit (mentions légales, identité de l’éditeur, droit applicable).</p>`,Ms=[["MacBook Pro M4","MacBook Pro (16-inch, M4 Pro, Silver).jpg","AzureSaturn","CC0"],["iPhone 16 Pro Max","IPhone 16 Pro Max Desert Titanium Rear.png","Padgriffin","CC BY 4.0"],["iPhone 16 Pro","IPhone 16 Pro series.jpg","Jakub CA","CC BY 4.0"],["iPhone 16","Back view of iPhone 16 Ultramarine.jpg","メイド理世","CC BY-SA 4.0"],["iPhone 15 Pro Max","IPhone Pro (Max).jpg","Ka Kit Pang","CC BY-SA 4.0"],["iPhone 15 Pro","Apple iPhone 15 Pro.jpg","IPHONE 15","CC BY-SA 4.0"],["iPhone 15","Back of iPhone 15.jpg","ThePhotoGraphIc","CC BY-SA 4.0"],["AirPods Pro","AirPods Pro (2nd generation).jpg","Hajoon0102","CC BY-SA 4.0"],["AirPods Max","Apple airpods max with case.jpg","Arne Müseler","CC BY-SA 3.0 DE"],["iPad Pro","M4 iPad Pro series - 1.jpg","Kyu3a","CC BY-SA 4.0"],["Galaxy Book4","Samsung Galaxy Book.jpg","Ben Miller","CC BY 2.0"]];function ss(e,{page:s}){if(s==="credits"){M("Crédits photos"),e.innerHTML=String(r`${L("Crédits photos","#/about")}<div class="card narrow product-desc">
+      <button class="btn primary" type="submit">${ic("plus")} Ajouter</button></form>
+    <div class="list">${categories.map((c) => html`<div class="list-row"><span class="grow"><span class="title">${c.name}</span><span class="sub sub-line">${c.slug} · ${c.product_count} produit(s) publiés</span></span>
+      <span class="status ${c.active ? "active" : "cancelled"}">${c.active ? "Active" : "Désactivée"}</span>
+      <button class="btn sm" type="button" data-cat="${c.id}" data-active="${c.active}">${c.active ? "Désactiver" : "Activer"}</button></div>`)}</div>`);
+    const f = body.querySelector("#catForm");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      busy(f.querySelector("[type=submit]"), async () => {
+        clearErrors(f);
+        try {
+          await post("/api/admin/categories", formData(f));
+          state.categories = [];
+          toast("Catégorie ajoutée");
+          RENDER2.categories(body);
+        } catch (err) {
+          showErrors(f, err);
+        }
+      });
+    });
+    body.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => busy(b, async () => {
+      try {
+        await patch(`/api/admin/categories/${b.dataset.cat}`, { active: b.dataset.active !== "1" });
+        state.categories = [];
+        toast("Catégorie mise à jour");
+        RENDER2.categories(body);
+      } catch (e) {
+        toastError(e);
+      }
+    })));
+  };
+  RENDER2.reports = async (body) => {
+    const { reports } = await get("/api/admin/reports");
+    const CAT = { bug: "Technique", order: "Commande", payment: "Paiement", account: "Compte", seller: "Vendeur", other: "Autre" };
+    body.innerHTML = reports.length ? String(html`<div class="stack">${reports.map((r) => html`<div class="card">
+      <div class="row"><span class="status ${r.status}">${r.status === "open" ? "Ouvert" : "Traité"}</span><strong>${CAT[r.category]}</strong><span class="spacer"></span><span class="small muted">@${r.username || "supprimé"} · ${fmtDate(r.created_at)}</span></div>
+      <p>${r.message}</p>${r.page ? html`<p class="small muted">Page : ${r.page}</p>` : ""}${r.admin_note ? html`<p class="small">Réponse : ${r.admin_note}</p>` : ""}
+      ${r.status === "open" ? html`<button class="btn sm success" type="button" data-resolve="${r.id}">Marquer comme traité</button>` : ""}</div>`)}</div>`) : String(emptyState({ iconName: "flag", title: "Aucun signalement", text: "Les problèmes signalés par les utilisateurs apparaîtront ici." }));
+    body.querySelectorAll("[data-resolve]").forEach((b) => b.addEventListener("click", async () => {
+      const c = await confirmDialog({ title: "Clore ce signalement ?", message: "L’utilisateur recevra une notification avec votre réponse.", withReason: true, reasonLabel: "Réponse", confirmLabel: "Clore" });
+      if (c) {
+        try {
+          await patch(`/api/admin/reports/${b.dataset.resolve}`, { status: "resolved", note: c.reason });
+          toast("Signalement traité");
+          RENDER2.reports(body);
+        } catch (e) {
+          toastError(e);
+        }
+      }
+    }));
+  };
+  RENDER2.payments = async (body) => {
+    const { payments } = await get("/api/admin/payments");
+    body.innerHTML = payments.length ? String(html`<div class="table-wrap"><table class="data"><thead><tr><th>Commande</th><th>Moyen</th><th>Référence</th><th>Montant</th><th>Statut</th><th>Confirmé par</th><th>Date</th></tr></thead><tbody>
+    ${payments.map((p) => html`<tr><td>${p.reference}</td><td>${p.provider === "wave_manual" ? "Wave (manuel)" : "Wave (API)"}</td><td class="small">${p.provider_ref || "—"}</td><td>${fcfa(p.amount)}</td><td><span class="status ${p.status}">${p.status}</span></td><td class="small">${p.confirmed_by_username ? "@" + p.confirmed_by_username : p.provider === "wave" ? "Webhook Wave" : "—"}</td><td class="small">${fmtDate(p.updated_at)}</td></tr>`)}
+    </tbody></table></div>`) : String(emptyState({ iconName: "card", title: "Aucun paiement", text: "Les paiements confirmés (webhook Wave ou confirmation manuelle) apparaîtront ici." }));
+  };
+  RENDER2.logs = async (body) => {
+    const { logs } = await get("/api/admin/logs?limit=200");
+    body.innerHTML = logs.length ? String(html`<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Administrateur</th><th>Action</th><th>Cible</th><th>Détails</th></tr></thead><tbody>
+    ${logs.map((l) => html`<tr><td class="small">${fmtDate(l.created_at)}</td><td>@${l.admin_username || "—"}</td><td>${l.action}</td><td class="small">${l.target_type || ""} ${l.target_id || ""}</td><td class="small">${l.details ? Object.entries(l.details).filter(([, v]) => v !== null).map(([k, v]) => `${k} : ${Array.isArray(v) ? v.join(", ") : v}`).join(" · ") : ""}</td></tr>`)}
+    </tbody></table></div>`) : String(emptyState({ iconName: "file", title: "Journal vide", text: "Chaque action administrative sera tracée ici." }));
+  };
+
+  // ../frontend/js/views/legal.js
+  var DRAFT = html`<p class="small muted">Document de base à faire valider par un professionnel du droit (mentions légales, identité de l’éditeur, droit applicable).</p>`;
+  var CREDITS = [["MacBook Pro M4", "MacBook Pro (16-inch, M4 Pro, Silver).jpg", "AzureSaturn", "CC0"], ["iPhone 16 Pro Max", "IPhone 16 Pro Max Desert Titanium Rear.png", "Padgriffin", "CC BY 4.0"], ["iPhone 16 Pro", "IPhone 16 Pro series.jpg", "Jakub CA", "CC BY 4.0"], ["iPhone 16", "Back view of iPhone 16 Ultramarine.jpg", "メイド理世", "CC BY-SA 4.0"], ["iPhone 15 Pro Max", "IPhone Pro (Max).jpg", "Ka Kit Pang", "CC BY-SA 4.0"], ["iPhone 15 Pro", "Apple iPhone 15 Pro.jpg", "IPHONE 15", "CC BY-SA 4.0"], ["iPhone 15", "Back of iPhone 15.jpg", "ThePhotoGraphIc", "CC BY-SA 4.0"], ["AirPods Pro", "AirPods Pro (2nd generation).jpg", "Hajoon0102", "CC BY-SA 4.0"], ["AirPods Max", "Apple airpods max with case.jpg", "Arne Müseler", "CC BY-SA 3.0 DE"], ["iPad Pro", "M4 iPad Pro series - 1.jpg", "Kyu3a", "CC BY-SA 4.0"], ["Galaxy Book4", "Samsung Galaxy Book.jpg", "Ben Miller", "CC BY 2.0"]];
+  function legal(view2, { page }) {
+    if (page === "credits") {
+      setTitle("Crédits photos");
+      view2.innerHTML = String(html`${pageHead("Crédits photos", "#/about")}<div class="card narrow product-desc">
       <p>Photos de produits issues de Wikimedia Commons, sous licences libres, recadrées au format carré.</p>
-      <ul>${Ms.map(([a,t,n,o])=>r`<li><strong>${a}</strong> – <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.replace(/ /g,"_"))}" target="_blank" rel="noopener">${n}</a>, ${o}</li>`)}</ul>
-    </div>${qe()}`);return}if(s==="privacy"){M("Confidentialité"),e.innerHTML=String(r`${L("Politique de confidentialité","#/settings/privacy")}<div class="card narrow product-desc">${ts}
+      <ul>${CREDITS.map(([p, file, author, lic]) => html`<li><strong>${p}</strong> – <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}" target="_blank" rel="noopener">${author}</a>, ${lic}</li>`)}</ul>
+    </div>${footer()}`);
+      return;
+    }
+    if (page === "privacy") {
+      setTitle("Confidentialité");
+      view2.innerHTML = String(html`${pageHead("Politique de confidentialité", "#/settings/privacy")}<div class="card narrow product-desc">${DRAFT}
       <h2>Données collectées</h2>
       <p>Compte : nom d’utilisateur, e-mail, mot de passe (stocké uniquement sous forme chiffrée irréversible), prénom, nom, téléphone, photo de profil facultative. Commandes : nom, téléphone, adresse de livraison, articles, montants. Sécurité : historique des connexions (date, adresse IP, navigateur). Personnalisation (désactivable) : recherches et produits consultés.</p>
       <h2>Utilisation</h2>
@@ -756,32 +3659,362 @@ Preuve de paiement Wave jointe.`);e.innerHTML=String(r`
       <p>Un seul cookie, strictement nécessaire : la session de connexion. Les préférences d’affichage et le panier visiteur sont gardés dans votre navigateur. Aucun cookie publicitaire ni de mesure d’audience.</p>
       <h2>Vos droits</h2>
       <p>Depuis Paramètres : consulter et modifier vos informations, exporter vos données, effacer votre historique, retirer vos consentements, supprimer votre compte. Les commandes sont conservées de façon anonyme pour les obligations comptables.</p>
-    </div>${qe()}`);return}M("Conditions d’utilisation"),e.innerHTML=String(r`${L("Conditions générales d’utilisation","#/settings/help")}<div class="card narrow product-desc">${ts}
+    </div>${footer()}`);
+      return;
+    }
+    setTitle("Conditions d’utilisation");
+    view2.innerHTML = String(html`${pageHead("Conditions générales d’utilisation", "#/settings/help")}<div class="card narrow product-desc">${DRAFT}
     <h2>Objet</h2><p>Azriel Paradise met en relation des acheteurs avec des produits proposés par la plateforme et par des vendeurs validés. La livraison est disponible en Côte d’Ivoire.</p>
     <h2>Compte</h2><p>Vous êtes responsable de la confidentialité de votre mot de passe. Un compte peut être suspendu ou banni en cas de fraude, d’abus ou de non-respect des présentes conditions.</p>
     <h2>Commandes et prix</h2><p>Les prix sont indiqués en FCFA. Le total (articles et frais de livraison selon le mode choisi) est calculé par nos serveurs au moment de la commande. Une commande est confirmée après vérification du paiement Wave. Elle peut être annulée tant qu’elle est en attente de paiement.</p>
     <h2>Livraison</h2><p>Délais indicatifs : Avion Premium 3–7 jours, Avion Économique 10–30 jours (sans téléphones ni ordinateurs), Bateau Premium 30–45 jours, Bateau Économique 45–60 jours.</p>
     <h2>Vendeurs</h2><p>Les boutiques sont ouvertes après validation par l’administration. Le vendeur garantit l’exactitude de ses annonces et le respect des lois applicables, notamment en matière de propriété intellectuelle et de contrefaçon. L’administration peut masquer ou bloquer une annonce.</p>
     <h2>Assistance</h2><p>Support via WhatsApp et via « Signaler un problème » dans Paramètres > Aide.</p>
-  </div>${qe()}`)}var he=null,tt=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===!0,rs=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;function is(){ae||("serviceWorker"in navigator&&window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})}),window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(),he=e,as()}),window.addEventListener("appinstalled",()=>{he=null,document.getElementById("installBanner")?.remove(),m("Azriel Paradise est installée sur votre appareil.")}),rs()&&!tt()&&setTimeout(as,4e3),document.addEventListener("click",e=>{e.target.closest("[data-install]")&&(e.preventDefault(),Ps())}))}function ns(){return ae||tt()?"":`<button class="list-row" type="button" data-install>${z("download")}<span class="grow title">Installer l’application</span></button>`}async function Ps(){if(he){he.prompt();let{outcome:s}=await he.userChoice;s==="accepted"&&(he=null),document.getElementById("installBanner")?.remove();return}let e=rs();V(r`<h2>Installer Azriel Paradise</h2>
-    ${e?r`<ol class="install-steps">
+  </div>${footer()}`);
+  }
+
+  // ../frontend/js/install.js
+  var deferred = null;
+  var standalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  function initInstall() {
+    if (OFFLINE) return;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {
+        });
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      showBanner();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferred = null;
+      document.getElementById("installBanner")?.remove();
+      toast("Azriel Paradise est installée sur votre appareil.");
+    });
+    if (isIos() && !standalone()) setTimeout(showBanner, 4e3);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-install]")) {
+        e.preventDefault();
+        install();
+      }
+    });
+  }
+  function installButtonHtml() {
+    if (OFFLINE || standalone()) return "";
+    return `<button class="list-row" type="button" data-install>${icon("download")}<span class="grow title">Installer l’application</span></button>`;
+  }
+  async function install() {
+    if (deferred) {
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice;
+      if (outcome === "accepted") deferred = null;
+      document.getElementById("installBanner")?.remove();
+      return;
+    }
+    const ios = isIos();
+    openModal(html`<h2>Installer Azriel Paradise</h2>
+    ${ios ? html`<ol class="install-steps">
         <li>Touchez le bouton <strong>Partager</strong> (carré avec une flèche) en bas de Safari.</li>
         <li>Choisissez <strong>Sur l’écran d’accueil</strong>.</li>
-        <li>Touchez <strong>Ajouter</strong> : l’icône AP apparaît sur votre écran.</li></ol>`:r`<ol class="install-steps">
+        <li>Touchez <strong>Ajouter</strong> : l’icône AP apparaît sur votre écran.</li></ol>` : html`<ol class="install-steps">
         <li>Ouvrez le menu du navigateur (⋮ en haut à droite, ou l’icône d’installation dans la barre d’adresse).</li>
         <li>Choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</li>
         <li>Confirmez : l’icône AP apparaît sur votre téléphone ou votre ordinateur.</li></ol>`}
-    <div class="modal-actions"><button type="button" class="btn primary" data-close>Compris</button></div>`,{label:"Installer l’application"})}function as(){if(tt()||document.getElementById("installBanner"))return;try{if(localStorage.getItem("ap_install_dismissed"))return}catch{}let e=document.createElement("div");e.id="installBanner",e.className="install-banner",e.setAttribute("role","region"),e.setAttribute("aria-label","Installer l’application"),e.innerHTML=`<span class="install-logo" aria-hidden="true">AP</span>
+    <div class="modal-actions"><button type="button" class="btn primary" data-close>Compris</button></div>`, { label: "Installer l’application" });
+  }
+  function showBanner() {
+    if (standalone() || document.getElementById("installBanner")) return;
+    try {
+      if (localStorage.getItem("ap_install_dismissed")) return;
+    } catch {
+    }
+    const b = document.createElement("div");
+    b.id = "installBanner";
+    b.className = "install-banner";
+    b.setAttribute("role", "region");
+    b.setAttribute("aria-label", "Installer l’application");
+    b.innerHTML = `<span class="install-logo" aria-hidden="true">AP</span>
     <span class="grow"><strong>Azriel Paradise</strong><span class="small muted">Installez l’application sur votre appareil</span></span>
     <button class="btn primary sm" type="button" data-install>Installer</button>
-    <button class="remove-x" type="button" aria-label="Plus tard">${z("x")}</button>`,e.querySelector(".remove-x").addEventListener("click",()=>{e.remove();try{localStorage.setItem("ap_install_dismissed","1")}catch{}}),document.body.appendChild(e)}E("/",Mt,{navKey:"home"});E("/product/:id",Pt,{navKey:"home"});E("/search",Et,{navKey:"home"});E("/about",Dt,{navKey:"home"});E("/favorites",Ct,{navKey:"favorites"});E("/cart",Tt,{navKey:"cart"});E("/checkout",_t,{navKey:"cart"});E("/orders",Nt,{navKey:"account"});E("/orders/:id",Ze,{navKey:"account"});E("/notifications",Bt,{navKey:"account"});E("/login",It,{navKey:"account"});E("/register",Rt,{navKey:"account"});E("/forgot",zt,{navKey:"account"});E("/reset/:token",Ft,{navKey:"account"});E("/account",jt,{navKey:"account"});E("/settings",Ye,{navKey:"account"});E("/settings/:section",Ye,{navKey:"account"});E("/help",()=>{$("#/settings/help")},{navKey:"account"});E("/seller",Wt,{navKey:"account"});E("/seller/product/:id",Be,{navKey:"account"});E("/admin",Jt,{navKey:"account"});E("/legal/:page",ss,{navKey:"account"});E("/vendeurs",xt,{navKey:"home"});E("/boutique/:id",qt,{navKey:"home"});E("/messages",Lt,{navKey:"account"});E("/messages/:id",At,{navKey:"account"});E("/contact",kt,{navKey:"account"});E("/vendre",()=>{$(W(d.user)?"#/seller/product/new":d.user?"#/settings/seller":"#/login?next=%23%2Fvendre")},{navKey:"sell"});var te=document.getElementById("view"),st=0,Le=document.getElementById("pageLoader"),Ie=null;function Es(){clearTimeout(Ie),Le.classList.remove("done"),Ie=setTimeout(()=>Le.classList.add("on"),150)}function os(){clearTimeout(Ie),Le.classList.contains("on")&&(Le.classList.add("done"),Ie=setTimeout(()=>Le.classList.remove("on","done"),350))}async function ls(){let{path:e,query:s}=yt(),a=$t(e);Ae(),document.querySelectorAll(".modal").forEach(n=>n.remove()),document.body.style.overflow="";let t=++st;if(document.querySelectorAll("[data-nav]").forEach(n=>{a&&n.dataset.nav===a.navKey?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")}),!a){os(),te.innerHTML=String(r`<div class="empty-state"><h2>Page introuvable</h2><p>Cette adresse n’existe pas.</p><a class="btn primary" href="#/">Retour à l’accueil</a></div>`);return}te.classList.remove("view-enter"),te.offsetWidth,te.classList.add("view-enter"),Es();try{await a.handler(te,a.params,s)}catch(n){if(t!==st)return;console.error(n),te.innerHTML=String(r`<div class="empty-state"><h2>Un problème est survenu</h2><p>${n.message||"Réessayez dans un instant."}</p><a class="btn primary" href="#/">Accueil</a></div>`)}t===st&&(os(),Re(te),window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"}),cs&&te.focus({preventScroll:!0}),cs=!0)}var cs=!1;document.addEventListener("error",e=>{let s=e.target;if(!(s instanceof HTMLImageElement)||s.dataset.fallback)return;s.dataset.fallback="1";let a=document.createElement("span");a.className=s.closest(".line-item")?"ph img-fallback":"img-fallback",a.setAttribute("aria-hidden","true"),a.innerHTML=z("bag"),s.replaceWith(a)},!0);document.addEventListener("click",e=>{let s=e.target.closest("[data-back]");s&&(e.preventDefault(),wt(s.dataset.back||"#/"))});function ds(){let e=document.getElementById("cartCount");e.hidden=!d.cartCount,e.textContent=d.cartCount>99?"99+":String(d.cartCount),document.getElementById("cartNav").setAttribute("aria-label",d.cartCount?`Panier (${d.cartCount} article${d.cartCount>1?"s":""})`:"Panier");let s=document.getElementById("profileNav"),a=document.getElementById("profileNavIcon"),t=d.user;if(s.setAttribute("aria-label",t?`Profil de ${t.username}`:"Profil – se connecter"),s.querySelector(".lbl").textContent=t?"Profil":"Connexion",t){let l=I(t.avatarUrl);a.innerHTML=`<span class="avatar-mini">${l?`<img src="${me(l)}" alt="">`:me(we(t))}</span>`}else a.innerHTML=z("user");document.getElementById("msgBtn").hidden=!t,document.getElementById("sellNav").hidden=!W(t);let n=document.getElementById("notifBtn");n.hidden=!t;let o=n.querySelector(".dot-badge");d.unread?(o||(o=document.createElement("span"),o.className="dot-badge",n.appendChild(o)),o.textContent=d.unread>9?"9+":String(d.unread),n.setAttribute("aria-label",`Notifications (${d.unread} non lues)`)):(o&&o.remove(),n.setAttribute("aria-label","Notifications"))}dt(ds);var O=document.getElementById("menuSheet"),at=document.getElementById("overlay"),rt=document.getElementById("menuBtn");async function Cs(){let e=await ee(),s=d.info&&d.info.supportWhatsapp;document.getElementById("menuBody").innerHTML=String(r`<div class="list">
-    <a class="list-row" href="#/">${w(z("home"))}<span class="grow title">Accueil</span></a>
-    ${e.map(a=>r`<a class="list-row" href="#/?cat=${a.slug}"><span class="grow title">${a.name}</span><span class="chev">${w(z("chev"))}</span></a>`)}
-    <a class="list-row" href="#/?cat=promo"><span class="grow title">Promotions</span><span class="chev">${w(z("chev"))}</span></a>
-    <a class="list-row" href="#/vendeurs">${w(z("store"))}<span class="grow title">Vendeurs et boutiques</span><span class="chev">${w(z("chev"))}</span></a>
-    ${d.user?r`<a class="list-row" href="#/messages">${w(z("chat"))}<span class="grow title">Messages</span></a>`:""}
-    ${w(ns())}
+    <button class="remove-x" type="button" aria-label="Plus tard">${icon("x")}</button>`;
+    b.querySelector(".remove-x").addEventListener("click", () => {
+      b.remove();
+      try {
+        localStorage.setItem("ap_install_dismissed", "1");
+      } catch {
+      }
+    });
+    document.body.appendChild(b);
+  }
+
+  // ../frontend/js/app.js
+  route("/", home, { navKey: "home" });
+  route("/product/:id", product, { navKey: "home" });
+  route("/search", search, { navKey: "home" });
+  route("/about", about, { navKey: "home" });
+  route("/favorites", favorites, { navKey: "favorites" });
+  route("/cart", cart, { navKey: "cart" });
+  route("/checkout", checkout, { navKey: "cart" });
+  route("/orders", orders, { navKey: "account" });
+  route("/orders/:id", orderDetail, { navKey: "account" });
+  route("/notifications", notifications, { navKey: "account" });
+  route("/login", login, { navKey: "account" });
+  route("/register", register, { navKey: "account" });
+  route("/forgot", forgot, { navKey: "account" });
+  route("/reset/:token", reset, { navKey: "account" });
+  route("/account", account, { navKey: "account" });
+  route("/settings", settings, { navKey: "account" });
+  route("/settings/:section", settings, { navKey: "account" });
+  route("/help", () => {
+    go("#/settings/help");
+  }, { navKey: "account" });
+  route("/seller", seller, { navKey: "account" });
+  route("/seller/product/:id", sellerProduct, { navKey: "account" });
+  route("/admin", admin, { navKey: "account" });
+  route("/legal/:page", legal, { navKey: "account" });
+  route("/vendeurs", sellersPage, { navKey: "home" });
+  route("/boutique/:id", shopPage, { navKey: "home" });
+  route("/messages", inbox, { navKey: "account" });
+  route("/messages/:id", thread, { navKey: "account" });
+  route("/contact", contactTeam, { navKey: "account" });
+  route("/vendre", () => {
+    go(hasShop(state.user) ? "#/seller/product/new" : state.user ? "#/settings/seller" : "#/login?next=%23%2Fvendre");
+  }, { navKey: "sell" });
+  var view = document.getElementById("view");
+  var renderToken = 0;
+  var loader = document.getElementById("pageLoader");
+  var loaderTimer = null;
+  function startLoading() {
+    clearTimeout(loaderTimer);
+    loader.classList.remove("done");
+    loaderTimer = setTimeout(() => loader.classList.add("on"), 150);
+  }
+  function stopLoading() {
+    clearTimeout(loaderTimer);
+    if (!loader.classList.contains("on")) return;
+    loader.classList.add("done");
+    loaderTimer = setTimeout(() => loader.classList.remove("on", "done"), 350);
+  }
+  async function render2() {
+    const { path, query } = parseHash();
+    const r = match(path);
+    closeMenu();
+    document.querySelectorAll(".modal").forEach((m) => m.remove());
+    document.body.style.overflow = "";
+    const token = ++renderToken;
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      if (r && a.dataset.nav === r.navKey) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (!r) {
+      stopLoading();
+      view.innerHTML = String(html`<div class="empty-state"><h2>Page introuvable</h2><p>Cette adresse n’existe pas.</p><a class="btn primary" href="#/">Retour à l’accueil</a></div>`);
+      return;
+    }
+    view.classList.remove("view-enter");
+    void view.offsetWidth;
+    view.classList.add("view-enter");
+    startLoading();
+    try {
+      await r.handler(view, r.params, query);
+    } catch (e) {
+      if (token !== renderToken) return;
+      console.error(e);
+      view.innerHTML = String(html`<div class="empty-state"><h2>Un problème est survenu</h2><p>${e.message || "Réessayez dans un instant."}</p><a class="btn primary" href="#/">Accueil</a></div>`);
+    }
+    if (token !== renderToken) return;
+    stopLoading();
+    hydrateIcons(view);
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (rendered) view.focus({ preventScroll: true });
+    rendered = true;
+  }
+  var rendered = false;
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.fallback) return;
+    img.dataset.fallback = "1";
+    const ph = document.createElement("span");
+    ph.className = img.closest(".line-item") ? "ph img-fallback" : "img-fallback";
+    ph.setAttribute("aria-hidden", "true");
+    ph.innerHTML = icon("bag");
+    img.replaceWith(ph);
+  }, true);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-back]");
+    if (b) {
+      e.preventDefault();
+      back(b.dataset.back || "#/");
+    }
+  });
+  function updateChrome() {
+    const count = document.getElementById("cartCount");
+    count.hidden = !state.cartCount;
+    count.textContent = state.cartCount > 99 ? "99+" : String(state.cartCount);
+    document.getElementById("cartNav").setAttribute("aria-label", state.cartCount ? `Panier (${state.cartCount} article${state.cartCount > 1 ? "s" : ""})` : "Panier");
+    const nav = document.getElementById("profileNav");
+    const iconBox = document.getElementById("profileNavIcon");
+    const u = state.user;
+    nav.setAttribute("aria-label", u ? `Profil de ${u.username}` : "Profil – se connecter");
+    nav.querySelector(".lbl").textContent = u ? "Profil" : "Connexion";
+    if (u) {
+      const src = safeImg2(u.avatarUrl);
+      iconBox.innerHTML = `<span class="avatar-mini">${src ? `<img src="${esc(src)}" alt="">` : esc(initials(u))}</span>`;
+    } else {
+      iconBox.innerHTML = icon("user");
+    }
+    document.getElementById("msgBtn").hidden = !u;
+    document.getElementById("sellNav").hidden = !hasShop(u);
+    const bell = document.getElementById("notifBtn");
+    bell.hidden = !u;
+    let dot = bell.querySelector(".dot-badge");
+    if (state.unread) {
+      if (!dot) {
+        dot = document.createElement("span");
+        dot.className = "dot-badge";
+        bell.appendChild(dot);
+      }
+      dot.textContent = state.unread > 9 ? "9+" : String(state.unread);
+      bell.setAttribute("aria-label", `Notifications (${state.unread} non lues)`);
+    } else {
+      if (dot) dot.remove();
+      bell.setAttribute("aria-label", "Notifications");
+    }
+  }
+  subscribe(updateChrome);
+  var sheet = document.getElementById("menuSheet");
+  var overlay = document.getElementById("overlay");
+  var menuBtn = document.getElementById("menuBtn");
+  async function openMenu() {
+    const cats = await loadCategories();
+    const wa = state.info && state.info.supportWhatsapp;
+    document.getElementById("menuBody").innerHTML = String(html`<div class="list">
+    <a class="list-row" href="#/">${raw(icon("home"))}<span class="grow title">Accueil</span></a>
+    ${cats.map((c) => html`<a class="list-row" href="#/?cat=${c.slug}"><span class="grow title">${c.name}</span><span class="chev">${raw(icon("chev"))}</span></a>`)}
+    <a class="list-row" href="#/?cat=promo"><span class="grow title">Promotions</span><span class="chev">${raw(icon("chev"))}</span></a>
+    <a class="list-row" href="#/vendeurs">${raw(icon("store"))}<span class="grow title">Vendeurs et boutiques</span><span class="chev">${raw(icon("chev"))}</span></a>
+    ${state.user ? html`<a class="list-row" href="#/messages">${raw(icon("chat"))}<span class="grow title">Messages</span></a>` : ""}
+    ${raw(installButtonHtml())}
     <a class="list-row" href="#/about"><span class="grow title">À propos</span></a>
     <a class="list-row" href="#/settings/help"><span class="grow title">Aide et assistance</span></a>
-    ${s?r`<a class="list-row" target="_blank" rel="noopener" href="https://wa.me/${String(s).replace(/\D/g,"")}?text=${encodeURIComponent("Bonjour Azriel Paradise !")}"><span class="grow title">Contactez-nous sur WhatsApp</span></a>`:""}
-  </div>`),O.hidden=!1,requestAnimationFrame(()=>{O.classList.add("open"),at.classList.add("open")}),rt.setAttribute("aria-expanded","true"),setTimeout(()=>O.querySelector("[data-close-sheet]").focus(),50)}function Ae(){O.hidden||(O.classList.remove("open"),at.classList.remove("open"),rt.setAttribute("aria-expanded","false"),setTimeout(()=>{O.classList.contains("open")||(O.hidden=!0)},350))}rt.addEventListener("click",Cs);at.addEventListener("click",Ae);O.addEventListener("click",e=>{(e.target.closest("[data-close-sheet]")||e.target.closest("a"))&&Ae()});document.addEventListener("keydown",e=>{e.key==="Escape"&&Ae()});var fe=null;O.addEventListener("touchstart",e=>{O.querySelector(".sheet-body").scrollTop<=0&&(fe=e.touches[0].clientY)},{passive:!0});O.addEventListener("touchmove",e=>{if(fe===null)return;let s=e.touches[0].clientY-fe;s>0&&(O.style.transform=window.innerWidth>=720?`translate(-50%, ${s}px)`:`translateY(${s}px)`)},{passive:!0});O.addEventListener("touchend",e=>{if(fe===null)return;let s=e.changedTouches[0].clientY-fe;O.style.transform="",fe=null,s>90&&Ae()});ct(()=>{d.user&&(ue(),m("Votre session a expiré. Reconnectez-vous.","error"))});async function Ts(){let e=location.hash.replace(/^#\/?/,"");if(!/(^|&)(access_token|error_description)=/.test(e))return;let s=new URLSearchParams(e);if(history.replaceState(null,"",location.pathname+location.search),s.get("error_description")){m(s.get("error_description").replace(/\+/g," "),"error",8e3),location.hash="#/login";return}let a=s.get("access_token");if(s.get("type")==="recovery"){location.hash=`#/reset/${encodeURIComponent(a)}`;return}try{await q("/api/auth/session",{accessToken:a,refreshToken:s.get("refresh_token")||""}),m("Adresse e-mail confirmée : vous êtes connecté."),location.hash="#/account"}catch(t){m(t.message,"error",8e3),location.hash="#/login"}}async function _s(){if(ae){let n=document.createElement("div");n.className="offline-banner",n.setAttribute("role","note"),n.innerHTML=`${z("info")}<span><strong>Aperçu d’Azriel Paradise</strong> (fichier ouvert sans serveur) : catalogue, fiches produits, recherche, panier et réglages d’affichage fonctionnent. Comptes, commandes et administration sont disponibles sur la version en ligne.</span>`,document.body.insertBefore(n,document.getElementById("view")),document.body.classList.add("is-offline")}Re(document),J(),is();let e=document.getElementById("splash"),s=document.documentElement,a=s.dataset.motion==="reduce"||window.matchMedia("(prefers-reduced-motion: reduce)").matches&&s.dataset.motion!=="allow",t=!1;try{t=!!sessionStorage.getItem("ap_splash"),sessionStorage.setItem("ap_splash","1")}catch{}a||t?e.remove():setTimeout(()=>{e.classList.add("hidden"),setTimeout(()=>e.remove(),800)},1200),await Ts(),await Promise.all([mt(),X()]),J(),ds(),window.addEventListener("hashchange",ls),await ls(),K(),setInterval(()=>{d.user&&document.visibilityState==="visible"&&K().catch(()=>{})},12e4),document.addEventListener("visibilitychange",()=>{d.user&&document.visibilityState==="visible"&&K().catch(()=>{})})}_s();})();
+    ${wa ? html`<a class="list-row" target="_blank" rel="noopener" href="https://wa.me/${String(wa).replace(/\D/g, "")}?text=${encodeURIComponent("Bonjour Azriel Paradise !")}"><span class="grow title">Contactez-nous sur WhatsApp</span></a>` : ""}
+  </div>`);
+    sheet.hidden = false;
+    requestAnimationFrame(() => {
+      sheet.classList.add("open");
+      overlay.classList.add("open");
+    });
+    menuBtn.setAttribute("aria-expanded", "true");
+    setTimeout(() => sheet.querySelector("[data-close-sheet]").focus(), 50);
+  }
+  function closeMenu() {
+    if (sheet.hidden) return;
+    sheet.classList.remove("open");
+    overlay.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    setTimeout(() => {
+      if (!sheet.classList.contains("open")) sheet.hidden = true;
+    }, 350);
+  }
+  menuBtn.addEventListener("click", openMenu);
+  overlay.addEventListener("click", closeMenu);
+  sheet.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close-sheet]") || e.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+  var startY = null;
+  sheet.addEventListener("touchstart", (e) => {
+    if (sheet.querySelector(".sheet-body").scrollTop <= 0) startY = e.touches[0].clientY;
+  }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => {
+    if (startY === null) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 0) sheet.style.transform = window.innerWidth >= 720 ? `translate(-50%, ${dy}px)` : `translateY(${dy}px)`;
+  }, { passive: true });
+  sheet.addEventListener("touchend", (e) => {
+    if (startY === null) return;
+    const dy = e.changedTouches[0].clientY - startY;
+    sheet.style.transform = "";
+    startY = null;
+    if (dy > 90) closeMenu();
+  });
+  onUnauthorized(() => {
+    if (state.user) {
+      clearSession();
+      toast("Votre session a expiré. Reconnectez-vous.", "error");
+    }
+  });
+  async function handleAuthRedirect() {
+    const h = location.hash.replace(/^#\/?/, "");
+    if (!/(^|&)(access_token|error_description)=/.test(h)) return;
+    const p = new URLSearchParams(h);
+    history.replaceState(null, "", location.pathname + location.search);
+    if (p.get("error_description")) {
+      toast(p.get("error_description").replace(/\+/g, " "), "error", 8e3);
+      location.hash = "#/login";
+      return;
+    }
+    const at = p.get("access_token");
+    if (p.get("type") === "recovery") {
+      location.hash = `#/reset/${encodeURIComponent(at)}`;
+      return;
+    }
+    try {
+      await post("/api/auth/session", { accessToken: at, refreshToken: p.get("refresh_token") || "" });
+      toast("Adresse e-mail confirmée : vous êtes connecté.");
+      location.hash = "#/account";
+    } catch (e) {
+      toast(e.message, "error", 8e3);
+      location.hash = "#/login";
+    }
+  }
+  async function start() {
+    if (OFFLINE) {
+      const b = document.createElement("div");
+      b.className = "offline-banner";
+      b.setAttribute("role", "note");
+      b.innerHTML = `${icon("info")}<span><strong>Aperçu d’Azriel Paradise</strong> (fichier ouvert sans serveur) : catalogue, fiches produits, recherche, panier et réglages d’affichage fonctionnent. Comptes, commandes et administration sont disponibles sur la version en ligne.</span>`;
+      document.body.insertBefore(b, document.getElementById("view"));
+      document.body.classList.add("is-offline");
+    }
+    hydrateIcons(document);
+    initPrefs();
+    initInstall();
+    const splash = document.getElementById("splash");
+    const root = document.documentElement;
+    const reduce = root.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "allow";
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem("ap_splash");
+      sessionStorage.setItem("ap_splash", "1");
+    } catch {
+    }
+    if (reduce || seen) splash.remove();
+    else setTimeout(() => {
+      splash.classList.add("hidden");
+      setTimeout(() => splash.remove(), 800);
+    }, 1200);
+    await handleAuthRedirect();
+    await Promise.all([loadSession(), loadInfo()]);
+    initPrefs();
+    updateChrome();
+    window.addEventListener("hashchange", render2);
+    await render2();
+    refreshNotifications();
+    setInterval(() => {
+      if (state.user && document.visibilityState === "visible") refreshNotifications().catch(() => {
+      });
+    }, 12e4);
+    document.addEventListener("visibilitychange", () => {
+      if (state.user && document.visibilityState === "visible") refreshNotifications().catch(() => {
+      });
+    });
+  }
+  start();
+})();

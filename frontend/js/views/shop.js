@@ -2,7 +2,7 @@
 // passage de commande, commandes, notifications, a propos.
 import { get, post, put, del } from '../api.js';
 import { state, emit, toggleFavorite, addToCart, guestCart, setGuestQuantity, refreshCartCount, refreshNotifications, loadCategories, loadInfo } from '../store.js';
-import { html, raw, ic, esc, fcfa, fmtDate, safeImg, toast, toastError, pageHead, emptyState, busy, formData, showErrors, clearErrors, setTitle, confirmDialog } from '../ui.js';
+import { html, raw, ic, esc, fcfa, fmtDate, safeImg, productImage, toast, toastError, pageHead, emptyState, busy, formData, showErrors, clearErrors, setTitle, confirmDialog } from '../ui.js';
 import { categoryIcon, icon } from '../icons.js';
 import { go } from '../router.js';
 import { currentPrefs } from '../prefs.js';
