@@ -53,7 +53,7 @@ ajouter pour **Production** (et Preview si souhaité) les mêmes valeurs que dan
 
 | Variable | Nature |
 |---|---|
-| `DATABASE_URL` | **Secret** — URL PostgreSQL du pooler de transaction Supabase (`postgresql://…:6543/postgres`) |
+| `DATABASE_URL` | **Secret** — URL PostgreSQL du pooler de transaction Supabase, avec `?sslmode=require` obligatoire (`postgresql://…:6543/postgres?sslmode=require`) |
 | `SUPABASE_URL` | URL publique du projet Supabase |
 | `SUPABASE_ANON_KEY` | Clé publique Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Secret** — clé secrète Supabase (`sb_secret_…` ou JWT `service_role`) |
@@ -69,30 +69,31 @@ Facultatives : `SUPABASE_JWT_SECRET`, `ALLOWED_ORIGINS`, `PUBLIC_URL`, `WHATSAPP
 
 ### Option A — dépôt GitHub existant (recommandé)
 
-Le dépôt `https://github.com/overblack186-cyber/azriel-paradise.git` existe mais ne contient
-actuellement qu'un `README.md` sur `main`. La branche locale `security-hardening` contient le
-code complet + les dernières modifications non commitées (images optimisées, CSS/JS, migration
-SQL de sécurité). Il faut donc, **après accord et avec les droits GitHub** :
+Le dépôt `https://github.com/overblack186-cyber/azriel-paradise.git` contenait à l'origine
+uniquement un `README.md` sur `main`. Le code complet et toutes les adaptations Cloudflare ont
+été commités dans `d7236fb` sur `security-hardening` (worktree propre, aucun secret) et poussés
+sur GitHub :
 
-1. Commiter les modifications locales sur `security-hardening` (sans jamais inclure de secret).
-2. Pousser la branche vers GitHub, puis fusionner dans `main` (ou choisir `security-hardening`
-   comme branche de production Cloudflare).
-3. Dans Cloudflare → **Workers & Pages → Create → Pages → Connect to Git**, sélectionner le
-   dépôt et la branche de production.
+1. `git push -u origin security-hardening` : **effectué** (`d7236fb`).
+2. `main` est laissée intacte ; `security-hardening` est la branche de production Cloudflare.
+3. Projet Cloudflare Pages `azriel-paradise` connecté au dépôt
+   `overblack186-cyber/azriel-paradise`, branche de production `security-hardening`.
 4. Paramètres de compilation exacts :
    - **Framework preset** : `None`
-   - **Build command** : *(vide)*
+   - **Build command** : `npm --prefix backend ci --omit=dev --no-audit --no-fund`
+     (indispensable : `functions/api/[[path]].mjs` importe `backend/src/`, dont les dépendances
+     `hono`, `jose` et `postgres` ne sont pas versionnées dans `node_modules`)
    - **Build output directory** : `frontend`
    - **Root directory** : `/` (racine du dépôt, pour que `functions/` et `wrangler.toml` soient lus)
-   - **Environment variables** : les 4 variables ci-dessus
-5. Déployer puis vérifier `https://<projet>.pages.dev/api/health` et `/api/info`.
+   - **Environment variables** : les 4 variables ci-dessus (secrets Production)
+5. Déployer puis vérifier `https://azriel-paradise.pages.dev/api/health` et `/api/info`.
 
 ### Option B — déploiement direct depuis ce PC
 
 Après `npx wrangler login` et configuration des secrets (`npx wrangler pages secret put …`) :
 
 ```powershell
-npx wrangler pages deploy frontend --project-name azriel-paradise --branch main
+npx wrangler pages deploy frontend --project-name azriel-paradise --branch security-hardening
 ```
 
 ## Après la mise en ligne
